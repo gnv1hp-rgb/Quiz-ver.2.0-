@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>第2部 パート3: 末梢神経の分類</title>
+<style>body{font-family:sans-serif;margin:20px;line-height:1.6;} .question{margin-bottom:12px;} .options label{display:block;margin-left:20px;margin-bottom:4px;} button{margin-top:10px;padding:8px 16px;font-size:16px;} .results{background-color:#f9f9f9;border:1px solid #ccc;padding:10px;margin-top:10px;} a{color:blue;} </style>
+</head><body>
+<h1>第2部 パート3: 末梢神経の分類</h1>
+<p>はい／いいえで回答し、「採点」ボタンを押してください。</p>
+<div class='question'><p><strong>問1: 末梢神経系には脳神経および脊髄神経が含まれるか?</strong></p><div class='options'>
+<label><input type='radio' name='q0' value='yes'> はい</label>
+<label><input type='radio' name='q0' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問2: 末梢神経系は体性神経系と自律神経系に分類されるか?</strong></p><div class='options'>
+<label><input type='radio' name='q1' value='yes'> はい</label>
+<label><input type='radio' name='q1' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問3: 体性神経系は骨格筋および皮膚や関節の感覚を支配するか?</strong></p><div class='options'>
+<label><input type='radio' name='q2' value='yes'> はい</label>
+<label><input type='radio' name='q2' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問4: 自律神経系は内臓や血管などを支配するか?</strong></p><div class='options'>
+<label><input type='radio' name='q3' value='yes'> はい</label>
+<label><input type='radio' name='q3' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問5: 末梢神経の求心性線維は中枢へ感覚を伝え、遠心性線維は中枢から効果器へ運動指令を伝えるか?</strong></p><div class='options'>
+<label><input type='radio' name='q4' value='yes'> はい</label>
+<label><input type='radio' name='q4' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問6: 脊髄神経の前根は運動線維からなり、後根は感覚線維からなるか?</strong></p><div class='options'>
+<label><input type='radio' name='q5' value='yes'> はい</label>
+<label><input type='radio' name='q5' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問7: 後根神経節には感覚ニューロンの細胞体が存在するか?</strong></p><div class='options'>
+<label><input type='radio' name='q6' value='yes'> はい</label>
+<label><input type='radio' name='q6' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問8: 脳神経の中で純粋に感覚神経のみからなるのは第I、II、VIII脳神経であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q7' value='yes'> はい</label>
+<label><input type='radio' name='q7' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問9: 副交感線維を含む脳神経はIII、VII、IX、X番であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q8' value='yes'> はい</label>
+<label><input type='radio' name='q8' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問10: 末梢神経の髄鞘を形成するグリア細胞はシュワン細胞であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q9' value='yes'> はい</label>
+<label><input type='radio' name='q9' value='no'> いいえ</label>
+</div></div>
+<button onclick="grade()">採点</button>
+<div id='results' class='results'></div>
+<p><a href='index.html'>トップページへ戻る</a></p>
+<script>
+const questions = [
+{ correct: 'yes', explanation: "末梢神経系は脳神経と脊髄神経から構成されます。" },
+{ correct: 'yes', explanation: "末梢神経系は機能的に体性神経と自律神経に分けられます。" },
+{ correct: 'yes', explanation: "体性神経系は随意運動と体表の感覚を司ります。" },
+{ correct: 'yes', explanation: "自律神経系は心臓・消化管・血管など内臓の働きを調節します。" },
+{ correct: 'yes', explanation: "求心性線維は感覚線維、遠心性線維は運動線維を指します。" },
+{ correct: 'yes', explanation: "前根からは運動線維、後根からは感覚線維が出入りします。" },
+{ correct: 'yes', explanation: "後根神経節には一次感覚ニューロンの細胞体があります。" },
+{ correct: 'yes', explanation: "嗅神経、視神経、前庭蝸牛神経は感覚性のみです。" },
+{ correct: 'yes', explanation: "動眼神経、顔面神経、舌咽神経、迷走神経が副交感性線維を含みます。" },
+{ correct: 'yes', explanation: "末梢の髄鞘はシュワン細胞が形成します。" },
+];
+function grade(){ let total=0; let result=''; for(let i=0;i<questions.length;i++){ let selected=null; const radios=document.getElementsByName('q'+i); for(let r of radios){ if(r.checked){ selected=r.value; break; } } const q=questions[i]; const isCorrect=(selected===q.correct); if(isCorrect) total++; const correctText=(q.correct === 'yes' ? 'はい' : 'いいえ'); result+=`<p><strong>問${i+1}:</strong> ${isCorrect?'正解です！':'不正解です。'}<br>正解: ${correctText}<br>解説: ${q.explanation}</p>`; } result='<p><strong>正答数: '+total+' / '+questions.length+'</strong></p>'+result; document.getElementById('results').innerHTML=result; }
+</script></body></html>

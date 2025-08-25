@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>第2部 パート5: 大脳皮質の機能局在</title>
+<style>body{font-family:sans-serif;margin:20px;line-height:1.6;} .question{margin-bottom:12px;} .options label{display:block;margin-left:20px;margin-bottom:4px;} button{margin-top:10px;padding:8px 16px;font-size:16px;} .results{background-color:#f9f9f9;border:1px solid #ccc;padding:10px;margin-top:10px;} a{color:blue;} </style>
+</head><body>
+<h1>第2部 パート5: 大脳皮質の機能局在</h1>
+<p>はい／いいえで回答し、「採点」ボタンを押してください。</p>
+<div class='question'><p><strong>問1: 一次運動野は前頭葉の中心前回にあるか?</strong></p><div class='options'>
+<label><input type='radio' name='q0' value='yes'> はい</label>
+<label><input type='radio' name='q0' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問2: 一次体性感覚野は頭頂葉の中心後回にあるか?</strong></p><div class='options'>
+<label><input type='radio' name='q1' value='yes'> はい</label>
+<label><input type='radio' name='q1' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問3: 一次視覚野は後頭葉にあるか?</strong></p><div class='options'>
+<label><input type='radio' name='q2' value='yes'> はい</label>
+<label><input type='radio' name='q2' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問4: 一次聴覚野は側頭葉にあるか?</strong></p><div class='options'>
+<label><input type='radio' name='q3' value='yes'> はい</label>
+<label><input type='radio' name='q3' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問5: 運動性言語野（ブローカ野）は前頭葉下部にあるか?</strong></p><div class='options'>
+<label><input type='radio' name='q4' value='yes'> はい</label>
+<label><input type='radio' name='q4' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問6: 感覚性言語野（ウェルニッケ野）は側頭葉の上側頭回後部にあるか?</strong></p><div class='options'>
+<label><input type='radio' name='q5' value='yes'> はい</label>
+<label><input type='radio' name='q5' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問7: ブローカ野が損傷されると運動性失語が起こるか?</strong></p><div class='options'>
+<label><input type='radio' name='q6' value='yes'> はい</label>
+<label><input type='radio' name='q6' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問8: ウェルニッケ野が損傷されると言語の理解が困難になる感覚性失語が生じるか?</strong></p><div class='options'>
+<label><input type='radio' name='q7' value='yes'> はい</label>
+<label><input type='radio' name='q7' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問9: 右頭頂葉の損傷で左側の半側空間無視が起こることがあるか?</strong></p><div class='options'>
+<label><input type='radio' name='q8' value='yes'> はい</label>
+<label><input type='radio' name='q8' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問10: 前頭前野は思考や計画、人格形成など高次の実行機能を担うか?</strong></p><div class='options'>
+<label><input type='radio' name='q9' value='yes'> はい</label>
+<label><input type='radio' name='q9' value='no'> いいえ</label>
+</div></div>
+<button onclick="grade()">採点</button>
+<div id='results' class='results'></div>
+<p><a href='index.html'>トップページへ戻る</a></p>
+<script>
+const questions = [
+{ correct: 'yes', explanation: "一次運動野は中心前回にあり、随意運動を司る。" },
+{ correct: 'yes', explanation: "一次体性感覚野は中心後回に位置します。" },
+{ correct: 'yes', explanation: "一次視覚野は後頭葉内側面（鳥距溝周囲）にあります。" },
+{ correct: 'yes', explanation: "一次聴覚野は側頭葉上部の横側頭回にあります。" },
+{ correct: 'yes', explanation: "ブローカ野は左前頭葉下部（下前頭回）に位置します。" },
+{ correct: 'yes', explanation: "ウェルニッケ野は側頭葉上部の後部で言語理解に関与します。" },
+{ correct: 'yes', explanation: "ブローカ野障害では非流暢性失語（運動性失語）が生じます。" },
+{ correct: 'yes', explanation: "ウェルニッケ野損傷では流暢だが意味の通らない言語となる感覚性失語が起こります。" },
+{ correct: 'yes', explanation: "劣位半球（右）の頭頂葉損傷で左側の空間を無視する半側空間無視が発生することがあります。" },
+{ correct: 'yes', explanation: "前頭前野は意思決定や計画、社会的行動などを司ります。" },
+];
+function grade(){ let total=0; let result=''; for(let i=0;i<questions.length;i++){ let selected=null; const radios=document.getElementsByName('q'+i); for(let r of radios){ if(r.checked){ selected=r.value; break; } } const q=questions[i]; const isCorrect=(selected===q.correct); if(isCorrect) total++; const correctText=(q.correct === 'yes' ? 'はい' : 'いいえ'); result+=`<p><strong>問${i+1}:</strong> ${isCorrect?'正解です！':'不正解です。'}<br>正解: ${correctText}<br>解説: ${q.explanation}</p>`; } result='<p><strong>正答数: '+total+' / '+questions.length+'</strong></p>'+result; document.getElementById('results').innerHTML=result; }
+</script></body></html>

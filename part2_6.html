@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>第2部 パート6: 基底核と辺縁系</title>
+<style>body{font-family:sans-serif;margin:20px;line-height:1.6;} .question{margin-bottom:12px;} .options label{display:block;margin-left:20px;margin-bottom:4px;} button{margin-top:10px;padding:8px 16px;font-size:16px;} .results{background-color:#f9f9f9;border:1px solid #ccc;padding:10px;margin-top:10px;} a{color:blue;} </style>
+</head><body>
+<h1>第2部 パート6: 基底核と辺縁系</h1>
+<p>はい／いいえで回答し、「採点」ボタンを押してください。</p>
+<div class='question'><p><strong>問1: 大脳基底核は運動の調節に関与するか?</strong></p><div class='options'>
+<label><input type='radio' name='q0' value='yes'> はい</label>
+<label><input type='radio' name='q0' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問2: 基底核を構成する主な核には尾状核、被殻、淡蒼球が含まれるか?</strong></p><div class='options'>
+<label><input type='radio' name='q1' value='yes'> はい</label>
+<label><input type='radio' name='q1' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問3: 線条体とは尾状核と被殻の総称であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q2' value='yes'> はい</label>
+<label><input type='radio' name='q2' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問4: レンズ核とは被殻と淡蒼球を合わせた総称であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q3' value='yes'> はい</label>
+<label><input type='radio' name='q3' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問5: パーキンソン病では中脳の黒質緻密部のドーパミン作動ニューロンが変性するか?</strong></p><div class='options'>
+<label><input type='radio' name='q4' value='yes'> はい</label>
+<label><input type='radio' name='q4' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問6: 大脳辺縁系は情動や記憶に関与する構造の集まりであるか?</strong></p><div class='options'>
+<label><input type='radio' name='q5' value='yes'> はい</label>
+<label><input type='radio' name='q5' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問7: 大脳辺縁系を構成する代表的な部位には海馬と扁桃体が含まれるか?</strong></p><div class='options'>
+<label><input type='radio' name='q6' value='yes'> はい</label>
+<label><input type='radio' name='q6' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問8: 海馬は記憶の形成と固定に重要であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q7' value='yes'> はい</label>
+<label><input type='radio' name='q7' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問9: 扁桃体は恐怖や怒りなどの情動の制御に関与するか?</strong></p><div class='options'>
+<label><input type='radio' name='q8' value='yes'> はい</label>
+<label><input type='radio' name='q8' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問10: 大脳辺縁系は摂食行動や性行動、攻撃行動、恐怖反応などの本能行動に関与するか?</strong></p><div class='options'>
+<label><input type='radio' name='q9' value='yes'> はい</label>
+<label><input type='radio' name='q9' value='no'> いいえ</label>
+</div></div>
+<button onclick="grade()">採点</button>
+<div id='results' class='results'></div>
+<p><a href='index.html'>トップページへ戻る</a></p>
+<script>
+const questions = [
+{ correct: 'yes', explanation: "大脳基底核は随意運動の円滑な遂行に関与します。" },
+{ correct: 'yes', explanation: "基底核を構成する主要な核は尾状核、被殻、淡蒼球です。" },
+{ correct: 'yes', explanation: "線条体は尾状核と被殻を合わせた名称です。" },
+{ correct: 'yes', explanation: "レンズ核は被殻と淡蒼球を合わせた呼称です。" },
+{ correct: 'yes', explanation: "パーキンソン病では黒質のドーパミン神経が障害されます。" },
+{ correct: 'yes', explanation: "大脳辺縁系は情動や記憶の制御に重要です。" },
+{ correct: 'yes', explanation: "海馬や扁桃体は辺縁系の主要構成要素です。" },
+{ correct: 'yes', explanation: "海馬は短期記憶を長期記憶へ変換する役割を担います。" },
+{ correct: 'yes', explanation: "扁桃体は恐怖や怒りなど本能的な感情反応に関与します。" },
+{ correct: 'yes', explanation: "辺縁系は本能的な行動と情動に関連しています。" },
+];
+function grade(){ let total=0; let result=''; for(let i=0;i<questions.length;i++){ let selected=null; const radios=document.getElementsByName('q'+i); for(let r of radios){ if(r.checked){ selected=r.value; break; } } const q=questions[i]; const isCorrect=(selected===q.correct); if(isCorrect) total++; const correctText=(q.correct === 'yes' ? 'はい' : 'いいえ'); result+=`<p><strong>問${i+1}:</strong> ${isCorrect?'正解です！':'不正解です。'}<br>正解: ${correctText}<br>解説: ${q.explanation}</p>`; } result='<p><strong>正答数: '+total+' / '+questions.length+'</strong></p>'+result; document.getElementById('results').innerHTML=result; }
+</script></body></html>

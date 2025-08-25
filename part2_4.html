@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>第2部 パート4: 脳神経</title>
+<style>body{font-family:sans-serif;margin:20px;line-height:1.6;} .question{margin-bottom:12px;} .options label{display:block;margin-left:20px;margin-bottom:4px;} button{margin-top:10px;padding:8px 16px;font-size:16px;} .results{background-color:#f9f9f9;border:1px solid #ccc;padding:10px;margin-top:10px;} a{color:blue;} </style>
+</head><body>
+<h1>第2部 パート4: 脳神経</h1>
+<p>はい／いいえで回答し、「採点」ボタンを押してください。</p>
+<div class='question'><p><strong>問1: 脳神経は全部で12対であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q0' value='yes'> はい</label>
+<label><input type='radio' name='q0' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問2: 第Iから第XIIまでの脳神経の名称は順に嗅神経、視神経、動眼神経、滑車神経、三叉神経、外転神経、顔面神経、前庭蝸牛神経、舌咽神経、迷走神経、副神経、舌下神経であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q1' value='yes'> はい</label>
+<label><input type='radio' name='q1' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問3: 感覚線維を含まない純粋な運動性の脳神経はIII、IV、VI、XI、XII番であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q2' value='yes'> はい</label>
+<label><input type='radio' name='q2' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問4: 迷走神経は咽頭や心臓、肺、消化管など多くの内臓に分布するか?</strong></p><div class='options'>
+<label><input type='radio' name='q3' value='yes'> はい</label>
+<label><input type='radio' name='q3' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問5: 顔面神経は表情筋の運動、舌前2/3の味覚、および涙腺・顎下腺・舌下腺の分泌に関与するか?</strong></p><div class='options'>
+<label><input type='radio' name='q4' value='yes'> はい</label>
+<label><input type='radio' name='q4' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問6: 舌下神経は舌の運動を支配するか?</strong></p><div class='options'>
+<label><input type='radio' name='q5' value='yes'> はい</label>
+<label><input type='radio' name='q5' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問7: 三叉神経は眼神経、上顎神経、下顎神経の3枝からなるか?</strong></p><div class='options'>
+<label><input type='radio' name='q6' value='yes'> はい</label>
+<label><input type='radio' name='q6' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問8: 舌後1/3の味覚を司るのは舌咽神経であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q7' value='yes'> はい</label>
+<label><input type='radio' name='q7' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問9: 前庭蝸牛神経は聴覚と平衡感覚を脳に伝えるか?</strong></p><div class='options'>
+<label><input type='radio' name='q8' value='yes'> はい</label>
+<label><input type='radio' name='q8' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問10: 動眼神経の副交感神経作用により瞳孔縮小と水晶体の厚みの調節が行われるか?</strong></p><div class='options'>
+<label><input type='radio' name='q9' value='yes'> はい</label>
+<label><input type='radio' name='q9' value='no'> いいえ</label>
+</div></div>
+<button onclick="grade()">採点</button>
+<div id='results' class='results'></div>
+<p><a href='index.html'>トップページへ戻る</a></p>
+<script>
+const questions = [
+{ correct: 'yes', explanation: "脳神経はI〜XIIまで12対存在します。" },
+{ correct: 'yes', explanation: "脳神経はこの順番で名前が付いています。" },
+{ correct: 'yes', explanation: "動眼神経・滑車神経・外転神経・副神経・舌下神経は運動性のみです。" },
+{ correct: 'yes', explanation: "迷走神経は胸腹部の広範囲の内臓に副交感線維を送ります。" },
+{ correct: 'yes', explanation: "顔面神経の機能には運動・味覚・副交感支配があります。" },
+{ correct: 'yes', explanation: "舌下神経は舌筋を支配する純粋な運動神経です。" },
+{ correct: 'yes', explanation: "三叉神経は3つの枝に分かれます。" },
+{ correct: 'yes', explanation: "舌咽神経は舌後部の味覚を伝えます。" },
+{ correct: 'yes', explanation: "前庭蝸牛神経は内耳から聴覚と前庭感覚を伝えます。" },
+{ correct: 'yes', explanation: "動眼神経の副交感線維は瞳孔括約筋と毛様体筋を支配し、縮瞳と近くへの調節を行います。" },
+];
+function grade(){ let total=0; let result=''; for(let i=0;i<questions.length;i++){ let selected=null; const radios=document.getElementsByName('q'+i); for(let r of radios){ if(r.checked){ selected=r.value; break; } } const q=questions[i]; const isCorrect=(selected===q.correct); if(isCorrect) total++; const correctText=(q.correct === 'yes' ? 'はい' : 'いいえ'); result+=`<p><strong>問${i+1}:</strong> ${isCorrect?'正解です！':'不正解です。'}<br>正解: ${correctText}<br>解説: ${q.explanation}</p>`; } result='<p><strong>正答数: '+total+' / '+questions.length+'</strong></p>'+result; document.getElementById('results').innerHTML=result; }
+</script></body></html>

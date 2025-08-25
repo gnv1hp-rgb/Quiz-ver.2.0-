@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>第2部 パート7: 自律神経系</title>
+<style>body{font-family:sans-serif;margin:20px;line-height:1.6;} .question{margin-bottom:12px;} .options label{display:block;margin-left:20px;margin-bottom:4px;} button{margin-top:10px;padding:8px 16px;font-size:16px;} .results{background-color:#f9f9f9;border:1px solid #ccc;padding:10px;margin-top:10px;} a{color:blue;} </style>
+</head><body>
+<h1>第2部 パート7: 自律神経系</h1>
+<p>はい／いいえで回答し、「採点」ボタンを押してください。</p>
+<div class='question'><p><strong>問1: 自律神経系は交感神経系と副交感神経系に分けられるか?</strong></p><div class='options'>
+<label><input type='radio' name='q0' value='yes'> はい</label>
+<label><input type='radio' name='q0' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問2: 交感神経系の中枢は胸髄および上部腰髄 (T1〜L2) の側角に存在するか?</strong></p><div class='options'>
+<label><input type='radio' name='q1' value='yes'> はい</label>
+<label><input type='radio' name='q1' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問3: 副交感神経系の中枢は脳幹の副交感神経核および仙髄 (S2〜S4) にあるか?</strong></p><div class='options'>
+<label><input type='radio' name='q2' value='yes'> はい</label>
+<label><input type='radio' name='q2' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問4: 交感神経幹は脊柱の両側に沿って縦走するか?</strong></p><div class='options'>
+<label><input type='radio' name='q3' value='yes'> はい</label>
+<label><input type='radio' name='q3' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問5: 交感神経刺激時には瞳孔が拡大するか?</strong></p><div class='options'>
+<label><input type='radio' name='q4' value='yes'> はい</label>
+<label><input type='radio' name='q4' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問6: 副交感神経刺激時には心拍数が減少するか?</strong></p><div class='options'>
+<label><input type='radio' name='q5' value='yes'> はい</label>
+<label><input type='radio' name='q5' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問7: 交感神経刺激時には皮膚や内臓の血管が収縮するか?</strong></p><div class='options'>
+<label><input type='radio' name='q6' value='yes'> はい</label>
+<label><input type='radio' name='q6' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問8: 副交感神経刺激時には消化管の蠕動運動や分泌が促進されるか?</strong></p><div class='options'>
+<label><input type='radio' name='q7' value='yes'> はい</label>
+<label><input type='radio' name='q7' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問9: 発汗は交感神経によって支配されるか?</strong></p><div class='options'>
+<label><input type='radio' name='q8' value='yes'> はい</label>
+<label><input type='radio' name='q8' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問10: 自律神経系の最高中枢は視床下部であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q9' value='yes'> はい</label>
+<label><input type='radio' name='q9' value='no'> いいえ</label>
+</div></div>
+<button onclick="grade()">採点</button>
+<div id='results' class='results'></div>
+<p><a href='index.html'>トップページへ戻る</a></p>
+<script>
+const questions = [
+{ correct: 'yes', explanation: "自律神経系は機能的に交感神経と副交感神経に分かれます。" },
+{ correct: 'yes', explanation: "交感神経の節前ニューロンの細胞体はT1〜L2の側角に位置します。" },
+{ correct: 'yes', explanation: "副交感神経は頭部の脳神経核と仙髄由来です。" },
+{ correct: 'yes', explanation: "交感神経幹は椎骨の両側に連なる節の鎖です。" },
+{ correct: 'yes', explanation: "交感神経の作用で瞳孔散大筋が収縮し瞳孔が拡大します。" },
+{ correct: 'yes', explanation: "副交感神経（迷走神経）は心拍数を減少させます。" },
+{ correct: 'yes', explanation: "交感神経刺激で血管平滑筋が収縮し血圧が上昇します。" },
+{ correct: 'yes', explanation: "副交感神経は消化管の運動と分泌を活発にします。" },
+{ correct: 'yes', explanation: "エクリン汗腺は交感神経の刺激で発汗します。" },
+{ correct: 'yes', explanation: "視床下部は自律神経の中枢としてホルモン分泌や体温調節に関わります。" },
+];
+function grade(){ let total=0; let result=''; for(let i=0;i<questions.length;i++){ let selected=null; const radios=document.getElementsByName('q'+i); for(let r of radios){ if(r.checked){ selected=r.value; break; } } const q=questions[i]; const isCorrect=(selected===q.correct); if(isCorrect) total++; const correctText=(q.correct === 'yes' ? 'はい' : 'いいえ'); result+=`<p><strong>問${i+1}:</strong> ${isCorrect?'正解です！':'不正解です。'}<br>正解: ${correctText}<br>解説: ${q.explanation}</p>`; } result='<p><strong>正答数: '+total+' / '+questions.length+'</strong></p>'+result; document.getElementById('results').innerHTML=result; }
+</script></body></html>

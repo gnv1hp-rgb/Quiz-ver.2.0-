@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>第2部 パート2: 脊髄</title>
+<style>body{font-family:sans-serif;margin:20px;line-height:1.6;} .question{margin-bottom:12px;} .options label{display:block;margin-left:20px;margin-bottom:4px;} button{margin-top:10px;padding:8px 16px;font-size:16px;} .results{background-color:#f9f9f9;border:1px solid #ccc;padding:10px;margin-top:10px;} a{color:blue;} </style>
+</head><body>
+<h1>第2部 パート2: 脊髄</h1>
+<p>はい／いいえで回答し、「採点」ボタンを押してください。</p>
+<div class='question'><p><strong>問1: 成人では脊髄は第1腰椎と第2腰椎の間で終了するか?</strong></p><div class='options'>
+<label><input type='radio' name='q0' value='yes'> はい</label>
+<label><input type='radio' name='q0' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問2: 脊髄神経は31対であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q1' value='yes'> はい</label>
+<label><input type='radio' name='q1' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問3: 脊髄神経は頚神経8対、胸神経12対、腰神経5対、仙骨神経5対、尾骨神経1対からなるか?</strong></p><div class='options'>
+<label><input type='radio' name='q2' value='yes'> はい</label>
+<label><input type='radio' name='q2' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問4: 脊髄には頚膨大と腰膨大という膨大部が存在するか?</strong></p><div class='options'>
+<label><input type='radio' name='q3' value='yes'> はい</label>
+<label><input type='radio' name='q3' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問5: 馬尾とは脊髄円錐より下方で脊柱管内を走る神経根の束であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q4' value='yes'> はい</label>
+<label><input type='radio' name='q4' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問6: 脊髄前角には骨格筋を支配する運動ニューロンの細胞体が存在するか?</strong></p><div class='options'>
+<label><input type='radio' name='q5' value='yes'> はい</label>
+<label><input type='radio' name='q5' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問7: 脊髄後角は感覚情報を中枢に中継する部位であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q6' value='yes'> はい</label>
+<label><input type='radio' name='q6' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問8: 脊髄の白質は前索、側索、後索に区分されるか?</strong></p><div class='options'>
+<label><input type='radio' name='q7' value='yes'> はい</label>
+<label><input type='radio' name='q7' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問9: 脊髄の中央を貫く管状の構造は中心管と呼ばれるか?</strong></p><div class='options'>
+<label><input type='radio' name='q8' value='yes'> はい</label>
+<label><input type='radio' name='q8' value='no'> いいえ</label>
+</div></div>
+<div class='question'><p><strong>問10: アキレス腱反射の中枢となる脊髄レベルは第1〜第2仙髄であるか?</strong></p><div class='options'>
+<label><input type='radio' name='q9' value='yes'> はい</label>
+<label><input type='radio' name='q9' value='no'> いいえ</label>
+</div></div>
+<button onclick="grade()">採点</button>
+<div id='results' class='results'></div>
+<p><a href='index.html'>トップページへ戻る</a></p>
+<script>
+const questions = [
+{ correct: 'yes', explanation: "成人の脊髄はおよそL1-L2で脊髄円錐として終わります。" },
+{ correct: 'yes', explanation: "頚神経8対、胸神経12対、腰神経5対、仙骨神経5対、尾骨神経1対で計31対です。" },
+{ correct: 'yes', explanation: "脊髄神経はそのとおりの構成です。" },
+{ correct: 'yes', explanation: "上肢や下肢への神経支配が増える部分が頚膨大と腰膨大です。" },
+{ correct: 'yes', explanation: "脊髄円錐から続く多数の神経根が馬尾と呼ばれます。" },
+{ correct: 'yes', explanation: "脊髄前角には下位運動ニューロンの細胞体があり、骨格筋を支配します。" },
+{ correct: 'yes', explanation: "脊髄後角には感覚ニューロンとのシナプスがあり、感覚情報を伝えます。" },
+{ correct: 'yes', explanation: "脊髄の白質は走行方向により前索・側索・後索に分けられます。" },
+{ correct: 'yes', explanation: "脊髄の中央には脳室と連続する中心管があります。" },
+{ correct: 'yes', explanation: "アキレス腱反射は仙髄S1〜S2に中枢があります。" },
+];
+function grade(){ let total=0; let result=''; for(let i=0;i<questions.length;i++){ let selected=null; const radios=document.getElementsByName('q'+i); for(let r of radios){ if(r.checked){ selected=r.value; break; } } const q=questions[i]; const isCorrect=(selected===q.correct); if(isCorrect) total++; const correctText=(q.correct === 'yes' ? 'はい' : 'いいえ'); result+=`<p><strong>問${i+1}:</strong> ${isCorrect?'正解です！':'不正解です。'}<br>正解: ${correctText}<br>解説: ${q.explanation}</p>`; } result='<p><strong>正答数: '+total+' / '+questions.length+'</strong></p>'+result; document.getElementById('results').innerHTML=result; }
+</script></body></html>
