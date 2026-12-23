@@ -1,0 +1,869 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>義肢装具 第3巻｜義手・切断・操作訓練</title><style>body{margin:0;padding:0 clamp(10px,3.5vw,28px) max(22px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;background:white}@media(prefers-color-scheme:dark){body{background:#101f2a}}</style><style>
+#ot3{--primary3:#006d67;--sea:#0d5d5a;--night:#163646;--mut:#506777;--pale:#e8f5f2;--fog:#f1f6f8;--border3:#d2e1e5;--rust:#984323;--paper:#fff;--warm:#fff2de;--canvas3:#edf4f6;color:var(--night);font:400 16px/1.62 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;max-width:990px;margin:0 auto;overflow-wrap:anywhere;text-align:left;letter-spacing:.01em;background:var(--paper);font-variant-numeric:tabular-nums;color-scheme:light}
+#ot3 *{box-sizing:border-box;min-width:0}
+#ot3 [hidden]{display:none!important}
+#ot3 button,#ot3 select,#ot3 input{font:inherit;color:inherit;min-height:44px;margin:0;cursor:pointer;touch-action:manipulation;max-width:100%}
+#ot3 button,#ot3 select{font-weight:600;font-size:14px;border:1px solid var(--border3);background:var(--paper);border-radius:12px;line-height:1.35;padding:6px 9px;transition:background .14s}
+#ot3 select{width:100%;font-size:16px}
+#ot3 button:disabled{opacity:.43;cursor:default}
+#ot3 button:not(:disabled):active{transform:translateY(1px)}
+#ot3 button[aria-pressed=true],#ot3 button.act{color:white;background:var(--primary3);border-color:var(--primary3)}
+#ot3 input[type=range]{display:block;width:100%;padding:0;accent-color:var(--primary3);touch-action:pan-y}
+#ot3 :focus-visible{outline:3px solid #d78227;outline-offset:2px}
+#ot3 .mast,#ot3 .chapter,#ot3 .play,#ot3 .line,#ot3 .hookline,#ot3 .rowQ{display:flex;align-items:center;gap:8px}
+#ot3 .mast{gap:12px;padding:14px 0}
+#ot3 .mark{background:var(--night);color:#fff;display:grid;place-items:center;width:49px;height:49px;border-radius:16px 16px 16px 3px;font-size:23px;font-weight:700;flex-shrink:0;border-bottom:5px solid #59cabc}
+#ot3 .eyebrow,#ot3 .cap{font-size:12px;letter-spacing:.08em;color:var(--sea);font-weight:600}
+#ot3 .title3{font-size:clamp(18px,4vw,24px);font-weight:700;line-height:1.45}
+#ot3 .seg,#ot3 nav{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:5px}
+#ot3 nav{background:var(--fog);border-radius:14px;padding:4px}
+#ot3 nav button{background:transparent;border-color:transparent;padding:4px 1px}
+#ot3 .chapter{margin:11px 0;gap:6px}
+#ot3 .chapter button{font-size:23px;flex:0 0 44px;padding:0}
+#ot3 .chapter select{font-weight:600;color:var(--night);background:var(--fog);border-color:transparent}
+#ot3 #lab{display:grid;grid-template-columns:1fr;gap:16px}
+#ot3 .seg button{padding:5px 3px}
+#ot3 #which:empty,#ot3 #tools3:empty,#ot3 #link3:empty,#ot3 #stops3:empty{display:none}
+#ot3 #which{margin-bottom:8px}
+#ot3 #stage{position:relative;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 52% 42%,#fcfefe 0%,#ebf3f5 70%,#ddebed 100%);isolation:isolate}
+#ot3 #stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#28536a27 .7px,transparent .85px);background-size:18px 18px;z-index:-1}
+#ot3 canvas{display:block}
+#ot3 #main3{width:100%;height:clamp(281px,89vw,414px);touch-action:none;cursor:grab}
+#ot3 #main3:active{cursor:grabbing}
+#ot3 #left3{position:absolute;left:6px;top:6px;min-height:44px;border-color:#a9c4c7;background:#fffffff5;color:#17485a;font-size:13px;line-height:1.15;padding:6px 9px}
+#ot3 #left3[aria-pressed=true]{background:#12655f;color:#fff}
+#ot3 #stage.big #main3{height:clamp(330px,103vw,482px)}
+#ot3 .tag{position:absolute;bottom:7px;left:7px;font-size:12px;line-height:1.45;color:#34576a;background:#ffffffeb;padding:3px 7px;border-radius:7px;pointer-events:none;max-width:85%}
+#ot3 .tag:empty{display:none}
+#ot3 .play{gap:10px;margin-top:7px}
+#ot3 .play button{flex:0 0 auto;min-width:62px}
+#ot3 .play #run3{min-width:86px}
+#ot3 .seg,#ot3 .play{margin-bottom:7px}
+#ot3 #stops3 button{font-size:13px}
+#ot3 #stops3 button[aria-pressed=true]{background:var(--pale);color:var(--sea);border-color:#6cb3a9}
+#ot3 #output3,#ot3 .reason,#ot3 .note,#ot3 .answerQ{border-radius:12px;background:var(--pale);line-height:1.6;padding:11px 13px;font-size:15px;margin:8px 0;color:var(--night)}
+#ot3 #output3{min-height:67px}
+#ot3 .small,#ot3 footer{font-size:13px;line-height:1.65;color:var(--mut)}
+#ot3 b,#ot3 strong{font-weight:650}
+#ot3 .hookline{margin:3px 0 13px;gap:10px}
+#ot3 #detail3{width:50%;height:115px;background:var(--fog);border-radius:12px}
+#ot3 #hookInfo{flex:1;font-size:14px}
+#ot3 #hookInfo b{display:block;color:var(--sea);font-size:17px}
+#ot3 .reason{background:var(--fog);margin-top:13px}
+#ot3 p{margin:6px 0 10px}
+#ot3 h2,#ot3 h3{color:var(--night);margin:12px 0 6px;line-height:1.5;font-size:17px}
+#ot3 h2{font-size:20px}
+#ot3 .note{background:var(--warm)}
+#ot3 .note b{color:var(--rust)}
+#ot3 .line{justify-content:space-between}
+#ot3 .line button{flex:none}
+#ot3 .pair,#ot3 .indexgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+#ot3 .pair button{text-align:left}
+#ot3 #index3 button{display:flex;text-align:left;align-items:center;gap:13px;padding:14px 12px;font-size:16px}
+#ot3 #index3 .num{color:var(--primary3);font-size:19px;font-weight:650}
+#ot3 #index3 .small{display:block;font-weight:400}
+#ot3 .block,#ot3 .opt,#ot3 .jump{display:block;width:100%;margin:7px 0}
+#ot3 .jump{text-align:left;color:var(--sea);font-size:15px;line-height:1.6}
+#ot3 .opt{text-align:left;font-size:15px;padding:10px 12px}
+#ot3 a{color:var(--primary3);text-underline-offset:3px}
+#ot3 .anchor{font-size:14px;display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+#ot3 #lesson3{margin-top:14px;border-top:1px solid var(--border3);padding-top:6px}
+#ot3 .facts{display:grid;grid-template-columns:minmax(0,1fr)}
+#ot3 .fact{padding:12px 0;border-bottom:1px solid var(--border3);font-size:15px}
+#ot3 .fact b{display:block;margin-bottom:3px;color:var(--sea)}
+#ot3 summary{cursor:pointer;padding:11px 0;min-height:44px;font-weight:600}
+#ot3 footer{border-top:1px solid var(--border3);margin-top:18px;padding:6px 0 16px}
+#ot3 .qList button{display:block;width:100%;text-align:left;margin-top:7px;padding:10px;font-size:15px}
+#ot3 .qList .small{display:block;margin-bottom:3px}
+#ot3 .rowQ{margin:8px 0}
+#ot3 .rowQ button{flex:1}
+#ot3 .ok,#ot3 button.ok{color:var(--primary3);background:var(--pale);border-color:var(--primary3);opacity:1}
+#ot3 .err,#ot3 button.err{color:var(--rust);background:var(--warm);opacity:1}
+#ot3 button.opt:disabled{opacity:1}
+#ot3 .opts{margin-top:10px}
+#ot3 .thin{height:6px;border-radius:4px;background:var(--border3);margin:7px 0 13px}
+#ot3 .thin i{display:block;height:100%;border-radius:4px;background:var(--primary3)}
+#ot3 .slice{max-width:370px;margin:0 auto;display:block}
+#ot3 .mask{display:block;min-height:25px;font-weight:600;color:var(--sea)}
+@media(min-width:740px){
+ #ot3 #lab{grid-template-columns:1.18fr 1fr;gap:24px}
+ #ot3 .graphic{align-self:start}
+ #ot3 #main3{height:390px}
+ #ot3 .chapter select{max-width:480px}
+ #ot3 .chapter{justify-content:center}
+ #ot3 .facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+ #ot3 .qList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #ot3 #quiz3{max-width:760px;margin:auto}
+}
+@media(max-width:549px){#ot3 .indexgrid{grid-template-columns:1fr}}
+@media(max-width:370px){#ot3 .eyebrow{font-size:11px;letter-spacing:0}#ot3 .mark{width:40px;height:43px}#ot3 .mast{gap:8px}#ot3 .seg button,#ot3 #bar button{font-size:13px}#ot3 .chapter select{padding:5px;font-size:16px}#ot3 .line{flex-wrap:wrap}}
+@media(prefers-color-scheme:dark){#ot3{--primary3:#19786f;--sea:#82ded0;--night:#e1f0f7;--mut:#b9cdd5;--pale:#163f40;--fog:#1c323f;--border3:#3d5b68;--rust:#ffbd8e;--paper:#101f2a;--warm:#472e20;color-scheme:dark}#ot3 .mark{background:#1a695f}#ot3 a,#ot3 .ok,#ot3 button.ok,#ot3 #index3 .num{color:var(--sea)}}
+#ot3 #bodyControl{padding:1px 0}
+#ot3 #bar{scroll-margin-top:4px}
+#ot3 #zoomBar{margin-top:5px}
+#ot3 #lab .line b{color:var(--sea)}
+@media(max-width:739px){
+ #ot3 #lab{display:flex;flex-direction:column;gap:0}
+ #ot3 .graphic,#ot3 #side{display:contents}
+ #ot3 #seeHook{order:2;margin-top:5px}
+ #ot3 #tools3{order:3}
+ #ot3 #link3{order:4}
+ #ot3 #zoomBar,#ot3 #hint3{order:1}
+ #ot3 #lab:has(#bodyControl) #tools3{display:contents}
+ #ot3 #bodyControl{order:1;margin:3px 0 6px}
+ #ot3 #lab:has(#bodyControl) #tools3>.note,#ot3 #lab:has(#bodyControl) #tools3>.small,#ot3 #lab:has(#bodyControl) #tools3>.line,#ot3 #angle3{order:3}
+ #ot3 #lab:has(#bodyControl) #hint3,#ot3 #lab:has(#bodyControl) #zoomBar{order:2}
+ #ot3 #bodyControl h3{display:none}
+ #ot3 #seeHook .cap{display:none}
+ #ot3 #detail3{height:104px}
+ #ot3 #lab:has(#bodyControl) #output3{order:1}
+ #ot3 #lab:has(#bodyControl) .play,#ot3 #lab:has(#bodyControl) #stops3{order:0}
+ #ot3 #tools3 #bodyControl .small{font-size:12px}
+}
+@media(max-width:355px){#ot3 #stops3{gap:3px}#ot3 #stops3 button{font-size:12px;padding:5px 0}}
+#ot3 #link3 button:not(.jump){display:block;width:100%;text-align:left}
+#ot3 #link3 button span{display:block}
+#ot3 .chapter select{padding-right:4px}
+#ot3 #lab #main3{scroll-margin-top:6px}
+</style><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer"><style>#ot3 .volume-links{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--borderot,var(--border3));padding-top:env(safe-area-inset-top,0)}#ot3 .volume-links a{font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--sea);gap:7px;line-height:1.32}#ot3 .volume-links a:hover{text-decoration:underline}#ot3 .student-note{background:#fff6e7;border-radius:4px 12px 12px 4px;border-left:4px solid #bd7128;color:#623d18;margin:0 0 12px;padding:0 14px;line-height:1.6}#ot3 .student-note summary{padding:10px 0;min-height:44px;font-weight:700;line-height:24px;font-size:15px;color:inherit;cursor:pointer}#ot3 .student-note div{padding:0 0 13px;font-size:1rem;line-height:1.6;letter-spacing:0;overflow-wrap:anywhere}@media(prefers-color-scheme:dark){#ot3 .student-note{background:#382d20;border-color:#d99a56;color:#ffe2bf}}@media print{#ot3 .student-note>div{display:block!important}#ot3 .volume-links{display:none}}</style></head><body>
+<div id="ot3" lang="ja">
+<div class="volume-links"><a href="../" aria-label="義肢装具ノートの巻一覧"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>巻一覧</a><a href="../vol2/">第2巻　上肢装具を開く</a></div><header class="mast"><div class="mark">03</div><div><div class="eyebrow">作業療法士 国家試験ノート　/　義肢装具</div><div class="title3">義手・切断・操作訓練</div></div></header><details class="student-note" open><summary>本学学生用　資料の取り扱い</summary><div>本資料は、2月までの国家試験対策の予備資料です。正式資料ではありませんので、本学学生以外で広めることはしないようにしてください。不要に広まっていた場合、予告なくサイトを閉じさせていただきます</div></details>
+<nav id="bar" aria-label="学習メニュー"><button data-nav="6">操作 3D</button><button data-nav="3">分解 3D</button><button data-nav="0">全10章</button><button data-nav="10">過去問</button></nav>
+<div id="index3" hidden></div>
+<div id="book3">
+<div class="chapter"><button id="prev" aria-label="前の章">‹</button><select id="chapterSel" aria-label="章を選ぶ"></select><button id="next" aria-label="次の章">›</button></div>
+<div id="lab">
+<div class="graphic">
+<div class="seg" id="which"></div>
+<div id="stage">
+<canvas id="main3" role="img" aria-label="義手の3Dモデル"></canvas>
+<button id="left3" hidden>左手を確認</button><div class="tag" id="tag3"></div>
+</div>
+<div class="play" id="playbar"><button id="run3" class="act">▶ 再生</button><input type="range" min="0" max="1000" value="0" step="1" id="tm3" aria-label="動作の再生位置"><button id="speed3">1倍</button></div>
+<div id="stops3" class="seg"></div>
+<div id="output3" aria-live="polite"></div>
+<div id="zoomBar" class="seg"><button id="turn3">視点</button><button id="zoom3">拡大</button><button id="lines3">経路</button><button id="reset3">元に戻す</button></div>
+<div id="hint3" class="small"></div>
+</div>
+<div id="side">
+<div id="seeHook"><div class="cap">手先具の拡大</div><div class="hookline"><canvas id="detail3" role="img" aria-label="フックの開閉とゴムの動き"></canvas><div id="hookInfo"></div></div></div>
+<div id="tools3"></div>
+<div class="reason" id="link3"></div>
+</div>
+</div>
+<div id="lesson3"></div>
+<div id="quiz3" hidden></div>
+</div>
+<footer><details><summary>教材の範囲・参考資料・学習記録</summary><div id="info3"></div></details></footer>
+</div>
+<script>
+(()=>{"use strict";
+const notes=[{"id":1,"lead":"切断した場所を指で示し、自分の関節でどこまで動かせるかを考える。","rows":[["切断と離断","骨の途中で切り離すのが狭義の切断、関節で切り離すのが離断。前腕切断では自分の肘が残り、上腕切断では肘の機能も義手で補う。"],["残った長さを測る","上腕の断端長は肩峰から断端末、前腕は上腕骨外側上顆から断端末までを測る。"],["割合に直す","片側切断の例では、断端長 ÷ 非切断側の同じ部位の長さ × 100。上腕は肩峰から上腕骨外側上顆まで、前腕は外側上顆から橈骨茎状突起までが分母。"],["上腕の計算例","断端長10 cm、反対側の上腕長25 cmなら40％。上腕の短断端に当たる。"],["断端を観察する","長さに加え、皮膚の状態、痛み、関節可動域、筋力、希望する作業を確認する。"]],"trap":"40％は残った割合。失った割合の60％を選ばない。手先具までの長さを測るときは母指先端も目安にする。","refs":[["日本義肢装具学会「身体機能検査表・上腕義手」","https://www.jspo.jp/sosiki/gisyutekigouA-1.pdf"],["日本義肢装具学会「身体機能検査表・前腕義手」","https://jspo.jp/sosiki/gisyutekigouA-2.pdf"],["戸田光紀「新しい義手の適合判定」","https://www.jstage.jst.go.jp/article/jspo/40/2/40_105/_pdf/-char/en#page=3"]]},{"id":2,"lead":"同じ前腕切断でも、何をしたいか、何を力源にするかで選択が変わる。","rows":[["装飾用義手","自然な外観と上肢の長さを補う。物を軽く押さえる補助に使う場面もある。"],["作業用義手","作業に合わせた手先具を選ぶ。例えば曲鈎は荷物の持ち手に掛け、双嘴鈎はねじで対象物を挟む。"],["能動義手","肩や肩甲帯の運動でケーブルを引き、手先具などを操作する。身体が力源になる。"],["筋電義手","断端で検出した筋電位を操作信号とし、バッテリーとモーターでハンドなどを動かす。"],["使い分け","フックは先が見やすく、細かな物を扱いやすい。電動ハンドは腕の位置による開閉の制約が比較的少ない。"]],"trap":"「前腕・上腕」は切断部位、「能動・筋電」は操作方式。前腕の筋電義手も、上腕の能動義手もある。","refs":[["国立障害者リハビリテーションセンター「はじめての義手」","https://www.rehab.go.jp/application/files/7516/8385/1600/WEB_20230511.pdf#page=5"],["厚生労働省掲載「整形外科医に必要な義肢装具の知識」","https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/hojokin/dl/28_14060101-02.pdf#page=14"],["田中「能動義手の役割と臨床における位置付け」","https://www.jstage.jst.go.jp/article/jspo/40/2/40_100/_pdf/-char/ja"]]},{"id":3,"lead":"前腕能動義手の図では、肩の帯からフックまでを順にたどる。","rows":[["ハーネスとハンガー","ハーネスは肩や背中に掛ける帯。腋窩付近で帯とケーブルの端をつなぐ金具がハンガー。"],["クロス・バー","上腕後面のカフや三頭筋パッドで、ケーブルハウジングの近位側を支える。"],["ベース・プレート","前腕ソケットの開口部より遠位外側に取り付ける板状の土台。第60回午前33の図では③。"],["リテーナー","ハウジングを支える金具。ベース・プレートにはまり、ケーブルの向きの変化に合わせて回る。"],["手継手と手先具","手継手は前腕部と手先具をつなぐ。物に触れてつまむのはフックやハンドなどの手先具。"],["ボールターミナル","フック側でケーブル端を制御レバーにつなぐ。牽引がフックの回転に変わる位置を見よう。"]],"trap":"外筒を支える部品と、中を動くケーブルの端に付く部品を見分ける。前腕の板と、板にはまる金具も別の部品。","refs":[["厚生労働省「第60回 作業療法士国家試験」午前33","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_01.pdf#page=24"],["日本義肢装具学会「義手装着適合検査表・前腕義手」","https://jspo.jp/sosiki/gisyutekigouC-2.pdf"],["UCLA「Control System Components」図と各部の機能","https://www.oandplibrary.org/reference/uclamanual/UCLA-03.pdf#page=15"]]},{"id":4,"lead":"残った肘の動きと、継手を取り付けられる長さの両方を考える。","rows":[["ソケットの役割","断端を収め、力を義手に伝える。骨の出っ張り、軟部組織、残存関節の動きに合わせて形を選ぶ。"],["前腕極短断端","自分の肘が十分に曲がらない場合は、ソケットと前腕部を分けたスプリットソケットと倍動肘ヒンジ継手で、前腕部の振れ幅を増やす。"],["前腕の回旋を生かす","回内・回外が残る場合、上腕カフとたわみ式肘継手で懸垂し、回旋を生かす方法がある。"],["顆上支持","ミュンスター型などは上腕骨の顆部を包み込んで懸垂する。ソケットが肘の動きをどこまで許すかも見る。"],["肘離断・上腕長断端","肘を組み込む余地が少ないため、側方に軸を置く能動単軸肘ヒンジ継手が候補になる。"],["上腕短断端・標準断端","断端末から肘までに空間が取れると、能動肘ブロック継手を組み込める。"]],"trap":"倍動肘ヒンジは残った肘の動きを増幅する。上腕切断で失った肘を置き換える継手とは目的が違う。","refs":[["陳隆明「義手の可能性」図4〜7","https://www.jstage.jst.go.jp/article/jjrmc/47/1/47_1_33/_pdf#page=4"],["日本義肢装具学会「身体機能検査表・上腕義手」","https://www.jspo.jp/sosiki/gisyutekigouA-1.pdf"],["日本義肢装具学会「身体機能検査表・前腕義手」","https://jspo.jp/sosiki/gisyutekigouA-2.pdf"]]},{"id":5,"lead":"ケーブルを引くとき、動く部分と、それを支える部分を分けて追う。","rows":[["8字ハーネス","背中で交差する帯が義手を吊り、操作の力も伝える。反対側の腋窩を回るループが引く力の支えになる。"],["9字ハーネス","自己懸垂できる顆上支持式ソケットと組み合わせる例がある。支持用の帯を減らし、操作に必要な部分を残す。"],["内索と外筒","内索がコントロールケーブル。外筒がケーブルハウジング。外筒の中を内索が滑ると、フックのレバーが引かれる。"],["前腕の単式","主ケーブルが担当するのは手先具の開閉。肘は自分の筋で曲げ伸ばしする。"],["上腕の複式","肘に合わせて外筒を上腕部と前腕部に分ける。肘が自由なときは主ケーブルの牽引で前腕部が持ち上がる。"],["ロック用ケーブル","上腕義手の肘継手の前面を通る別のケーブル。肘を固定するか、動かせる状態にするかを切り替える。"]],"trap":"「複式」は1本の主ケーブルが肘と手先具の2機能を分担する意味。ロック用ケーブルの本数を数える問題ではない。","refs":[["厚生労働省掲載「整形外科医に必要な義肢装具の知識」","https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/hojokin/dl/28_14060101-02.pdf#page=14"],["日本義肢装具学会「義手装着適合検査表・前腕義手」","https://jspo.jp/sosiki/gisyutekigouC-2.pdf"],["日本義肢装具学会「義手装着適合検査表・上腕義手」","https://jspo.jp/sosiki/gisyutekigouC-1.pdf"]]},{"id":6,"lead":"肩を同じように前へ動かしても、肘ロックの状態で動く場所が変わる。","rows":[["肩甲骨外転","肩甲骨が胸郭に沿って外側・前方へ滑る。前鋸筋が働き、長胸神経が支配する。"],["肩関節屈曲","上腕を前に上げる動き。三角筋前部線維（腋窩神経）などが働き、肩甲骨外転とともに牽引を生む。"],["肘を曲げる","上腕義手で肘の固定を解除し、主ケーブルを引く。前腕部が持ち上がり、手先具が口元に近づく。"],["角度を保つ","主ケーブルの張力を保ちながら、切断側の肩甲骨下制と肩関節伸展などでロック用ケーブルを短く引く。再び同様に操作すると解除できる。"],["指先を開く","肘を固定して主ケーブルを引くと、随意開き式フックが開く。物を挟んで牽引を緩めると、ゴムの力で閉じる。"]],"trap":"随意閉じ式では牽引で閉じる。問題文に「開き式」「閉じ式」のどちらがあるかを先に確認する。","refs":[["森田「義手の訓練方法のポイントと指導のコツ」上腕能動義手","https://www.jstage.jst.go.jp/article/jspo/29/4/29_227/_pdf/-char/ja#page=4"],["田中「能動義手の役割と臨床における位置付け」","https://www.jstage.jst.go.jp/article/jspo/40/2/40_100/_pdf/-char/ja"],["StatPearls「上肢の筋」肩甲帯・肩関節の項","https://www.ncbi.nlm.nih.gov/sites/books/NBK482410/?report=reader"]]},{"id":7,"lead":"肘90°でフックが開ききらない。身体、部品、装着状態のどこを確かめるか。","rows":[["身体の動き","切断側に加え、反対側の肩甲骨外転の筋力と肩関節の可動域を見る。反対側の片麻痺なども牽引不足の手掛かりになる。"],["部品の動き","手先具単体では十分に開くかを確認する。ゴムの抵抗やケーブルの摩擦が大きいと、同じだけ開くにも大きな力が要る。"],["装着状態","ソケットのずれや痛み、帯のゆとり、ケーブルのたるみや急な曲がりを確認する。たるんだ内索は、引き始めに動きが伝わりにくい。"],["伝達効率は力で比べる","手先具単体で開く力 ÷ ケーブル経由で開く力 × 100。経由したときに余分な力が要るほど値が下がる。"],["操作効率は幅で比べる","装着して自分で開いた幅 ÷ 手先具単体の最大開き幅 × 100。肘90°、口の前、会陰部の前など肢位を変えて調べる。"]],"trap":"最大開き幅が6 cmで、装着して4.5 cm開けば操作効率は75％。この値だけで筋力低下か機械的な抵抗かは決まらない。","refs":[["日本義肢装具学会「義手操作適合検査表・上腕義手」","https://www.jspo.jp/sosiki/gisyutekigou-Inspectionslip_9.pdf"],["日本義肢装具学会「新基準補足説明」操作効率","https://www.jspo.jp/sosiki/gisyutekigou-hosoku.pdf"],["日本義肢装具学会「義手装着適合検査表・上腕義手」","https://jspo.jp/sosiki/gisyutekigouC-1.pdf"]]},{"id":8,"lead":"前腕のどの筋から信号を取ると、ハンドが開くか。2か所の電極を使う例で考える。","rows":[["開く信号","橈側の背側にある長・短橈側手根伸筋を使う例。手関節を背屈・橈屈する筋で、橈骨神経系が支配する。"],["閉じる信号","尺側の掌側にある尺側手根屈筋を使う例。手関節を掌屈・尺屈する筋で、尺骨神経が支配する。"],["筋電位の分離","それぞれの筋を別々に働かせ、狙った信号だけを出せるかを確かめる。肘や肩の位置を変えても同じ操作ができるかを見る。"],["ハンドが動くまで","皮膚表面の電極で筋電位を捉え、制御装置がモーターを動かす。汗やソケットのずれで電極の接触状態も変わる。"]],"trap":"筋電位は命令の信号。力を出すのはモーター。電極の位置と信号の割り当ては残る筋や機種に合わせて決める。","refs":[["大庭ら「動画で学ぶ義足・義手」筋電義手","https://www.jstage.jst.go.jp/article/jspo/30/4/30_205/_pdf"],["前腕の筋と神経の断面解剖","https://pmc.ncbi.nlm.nih.gov/articles/PMC8630951/"],["StatPearls「尺側手根屈筋」","https://www.ncbi.nlm.nih.gov/books/NBK526051/"]]},{"id":9,"lead":"物をつかめたら、どこへ運んで、いつ離すかまで一つの作業として見る。","rows":[["開く・つかむ・離す","随意開き式なら、先にフックを開き、物を挟んで力を緩める。置き場所で支えを得てから再び開く。"],["難しさを変える","厚みのある角柱から丸い物や薄い紙へ。机の上で横に移す練習から、高さの違う台への移動に進む。"],["上腕義手での運搬","物を保持したまま肘を曲げるとき、牽引を強めすぎるとフックが開くことがある。肘を固定する時点と牽引量を観察する。"],["瓶のふたを開ける","義手で瓶の胴を保持し、反対の手でふたを回す。滑る場合は滑り止めを併用し、必要な把持力を減らす。"],["歯磨きの準備","義手で歯ブラシを保持し、反対の手でペーストを出す。上腕義手なら作業しやすい高さで肘を固定する。"]],"trap":"固定する役と細かく操作する役を分ける。本人の目標、片手で行う方法、道具や環境を変える方法も含めて選ぶ。","refs":[["森田「義手の訓練方法のポイントと指導のコツ」上腕能動義手","https://www.jstage.jst.go.jp/article/jspo/29/4/29_227/_pdf/-char/ja#page=4"],["国立障害者リハビリテーションセンター「はじめての義手」","https://www.rehab.go.jp/application/files/7516/8385/1600/WEB_20230511.pdf#page=5"],["田中「能動義手の役割と臨床における位置付け」","https://www.jstage.jst.go.jp/article/jspo/40/2/40_100/_pdf/-char/ja"]]}],exams=[[61,"a",7,"3","肘90°で開き切らないフック",7,"右上腕義手の肘を90°で固定した。ケーブルを直接引くとフックは開くが、装着して操作すると開き切らない。身体側で確認する項目はどれか。",["右手関節の背屈筋力","左肩甲帯の筋力","左手指の屈曲筋力"],1,"8字ハーネスを介して反対側の肩甲帯も力源になる。フック単体の動きと、身体からケーブルを引けるかを分けて評価する。",11],[61,"a",39,"3","筋電義手の動力と把持力",8,"筋電義手で、筋電位が担う役割はどれか。",["電動ハンドの動作を指示する","モーターの駆動電力を供給する","ケーブルを直接牽引する"],0,"筋電位は制御信号。バッテリーの電力でモーターを駆動するため、一般に能動義手より強い把持力を得やすい。",24],[61,"b",35,"3","倍動肘ヒンジ継手の適応",4,"残された肘の小さな屈曲運動を、義手前腕部のより大きな屈曲に変える継手が向く例はどれか。",["標準的な長さの上腕断端","手関節離断で肘機能が良好","前腕極短断端で肘の屈曲が制限"],2,"倍動肘ヒンジ継手は残る肘の運動を利用する。肘のない上腕切断に使う能動肘ブロック継手とは入力が異なる。",24],[60,"a",33,"3","前腕能動義手の部品を識別",3,"ソケット上で、ケーブルハウジングを保持する金具の土台となる板はどれか。",["リテーナー","ベース・プレート","ハーネス"],1,"板状の土台がベース・プレート。その上でハウジングを保持する金具がリテーナー。身体に掛ける帯はハーネス。",24],[60,"b",4,"3","先天性上肢欠損と姿勢",1,"先天性の片側上肢欠損がある成人で、長期的な体幹の左右差をみる項目はどれか。",["脊柱の側弯","骨断端の過成長","断端神経腫の圧痛"],0,"作業中の肩の高さや脊柱の左右差を観察する。上肢の長さや重さの左右差に伴う二次的な姿勢変化も評価の対象となる。",9],[59,"a",5,"2","肩甲骨外転のMMTを読む",7,"右上腕切断。肩甲骨外転のMMTは右5、左3。義手の手先具を開くとき、左側で確認したい主働筋はどれか。",["大菱形筋","肩甲挙筋","前鋸筋"],2,"前鋸筋は肩甲骨を胸郭に沿って前外側へ動かす。左の肩甲骨外転が弱いと、ハーネスを介して十分な牽引を得にくい。",9],[59,"b",31,"1","肘離断と適合検査の選択",7,"肘離断で能動肘ヒンジ継手を使う場合、原問の適合判定で検査対象から外れるのはどれか。",["ソケットの適合","回旋力に対する安定性","ケーブルの操作効率"],1,"肘離断では上腕骨遠位部が残り、継手の構造も異なる。原問では回旋力に対する安定性の検査を除く。肩の回旋可動域の評価とは区別する。",23],[58,"b",25,"5","筋電制御の方式",8,"筋電義手の開閉制御で、採取できる筋電信号が1か所に限られるときの考え方はどれか。",["単一電極で開閉を制御する方式もある","電極が2か所そろうまで開閉はできない","開閉には必ず肩のハーネスを加える"],0,"伸筋側と屈筋側を使い分ける方式が代表的だが、1か所の信号を利用する方式もある。機種と制御設定を確認する。",21],[58,"b",37,"2","上腕切断後の断端管理",1,"上腕切断の術後に創が残る時期、優先することはどれか。",["肩を外転位で固定し続ける","ソケットに高い負荷をかける","創部を保護し治癒を促す"],2,"創の状態が義手装着の準備を左右する。創の観察と保護を優先しながら、医療チームの指示に沿って拘縮予防を進める。",25],[57,"b",6,"2","前腕切断後の義手装着訓練",9,"創治癒後に義手の装着練習を行う。幻肢や断端の変化について適切な説明はどれか。",["幻肢は必ず消失する","幻肢の感覚が軽くなることがある","断端の周径が必ず一定になる"],1,"義手を装着して対象物を操作する練習は、幻肢の軽減に役立つ場合がある。幻肢の有無と痛みの程度は別に確認する。",null],[57,"b",30,"3","肘を曲げるための肩の動き",5,"上腕義手で肘を最大まで曲げる際、肩を以前より大きく前に出す必要がある。まず調べたいものはどれか。",["コントロールケーブルの長さと遊び","手先具の表面素材","手継手の回旋抵抗"],0,"ケーブルに余分な遊びがあると、引き始めの動きが肘の屈曲につながらない。肩の可動域と必要な牽引量を分けて確かめる。",null],[57,"b",32,"3","切断部位から義手を選ぶ",2,"上腕と肘が残り、橈骨と尺骨の長さが約35％残存している。基本となる義手の区分はどれか。",["上腕義手","肘義手","前腕義手"],2,"橈骨と尺骨は前腕の骨。前腕の途中の切断では前腕義手を基本とし、断端長や肘機能に応じて継手などを選ぶ。",null],[56,"b",5,"5","断端長と能動肘継手",4,"上腕長30 cmに対して断端長12 cm。肘の屈曲と固定を操作したい場合、代表的な選択はどれか。",["軟性たわみ式継手","能動単軸肘ブロック継手","倍動肘ヒンジ継手"],1,"12÷30×100で40％残存。上腕の短断端で肘関節を失っており、肘の機能を義手側に設ける。",null],[56,"b",38,"5","小児の切断と幻肢",1,"小児の後天性四肢切断について、国試で扱う一般的な傾向はどれか。",["幻肢の出現頻度は成人より低い","幻肢の出現頻度は成人より高い","小児に幻肢は生じない"],0,"成人より出現頻度が低いという傾向であり、小児でも起こり得る。年齢に応じた表現で、感覚と痛みを分けて尋ねる。",null],[55,"a",4,"2","上腕の断端長率を計算",1,"片側上腕切断で断端長15 cm、反対側の上腕長25 cm、上肢長75 cm。上腕の残存率はどれか。",["20％","40％","60％"],2,"断端長を反対側の上腕長で割る。15÷25×100＝60％。肩から指先までの長さを分母にすると前腕と手が含まれる。",null],[55,"b",9,"3","随意開き式フックの抵抗",6,"同じ随意開き式フックで、閉じる方向に働くゴムの張力だけが弱くなるとどうなるか。",["開くのに必要な力は大きくなり、把持力は低下する","開くのに必要な力は小さくなり、把持力も低下する","開くのに必要な力は小さくなり、把持力は高くなる"],1,"ケーブルは開く方向、ゴムは閉じる方向に働く。ゴムの弱さは開き切らないことの説明になりにくい。身体からの牽引も確認する。",null],[55,"b",82,"2・4","幻肢を感じる部位",1,"上腕切断後の幻肢について、比較的はっきり感じやすいのはどこか。",["失った手や指先","上腕の近位部だけ","反対側の肩甲帯"],0,"失った四肢があるように感じるのが幻肢。指先など末梢部を明瞭に感じる場合があり、その部位に痛みを感じるときは幻肢痛と呼ぶ。",null],[54,"a",33,"3","能動義手と筋電義手を比較",2,"肩甲帯の牽引力が小さくても、断端から筋電信号を安定して得られる。強い把持力を得る候補はどれか。",["装飾用グローブのみの義手","肩の牽引力で閉じる能動フック","モーターで閉じる筋電ハンド"],2,"筋電ハンドはモーターの力で閉じる。把持力に加え、重量、操作性、充電、実際に扱う道具も検討する。",null],[54,"b",6,"2","前腕短断端と両手動作",4,"前腕短断端で肘の自動屈曲がわずかに残る。手先具を腹部に近づけるため、残る屈曲を拡大する組合せはどれか。",["スプリットソケットと倍動肘ヒンジ継手","上腕ソケットと能動肘ブロック継手","手部ソケットと屈曲手継手"],0,"分割したソケットと倍動機構を組み合わせ、短い前腕断端の動きよりも義手前腕部が大きく曲がるようにする。",null],[53,"b",33,"3","両手動作での義手の役割",9,"片側の能動フックで封筒にカードを入れる。練習の初期に取り組みやすい役割分担はどれか。",["義手でカードを1枚ずつめくり、健手は休める","義手で封筒を支え、健手でカードを差し込む","義手で封筒の口を指先でこすり開く"],1,"フックで物を安定させ、触覚と細かな調整が必要な工程を健手が担う。課題や習熟度で役割分担は変わる。",null],[52,"a",5,"4","作業目標に応じた肘継手",4,"上腕短断端で作業場所まで手先具を運び、肘の位置を保って開閉したい。肘の角度を随意に固定できるのはどれか。",["遊動式の肘ヒンジ継手","軟性たわみ式継手","能動肘ブロック継手"],2,"能動肘ブロック継手では、肘角度を決めてロックした後に手先具を操作できる。作業物に合う手先具の選択は別に考える。",null],[52,"b",5,"5","前腕横断面と閉じる筋電信号",8,"手関節の背屈をイメージすると開く設定。掌屈をイメージして閉じる信号を拾う筋の例はどれか。",["尺側手根屈筋","総指伸筋","腕橈骨筋"],0,"尺側手根屈筋は前腕の掌側・尺側にあり、掌屈と尺屈に作用する。開く信号には長・短橈側手根伸筋などが使える。",null],[52,"b",26,"5","肩甲帯を含む切断",1,"上肢に加えて肩甲骨や鎖骨の一部まで切除する切断はどれか。",["肩関節離断","肩甲胸郭間切断","上腕切断"],1,"肩甲胸郭間切断はフォークォーター切断とも呼ばれ、肩甲帯を含む。肩関節離断では肩甲骨が残る。",null],[51,"a",5,"5","能動義手で調理を補助",9,"片側の上腕能動義手で食材を扱う。フックの機能を生かしやすい工程はどれか。",["野菜の表面の柔らかさを触り分ける","食材を安定させて健手で下ごしらえする","薄い皮を指腹でつまみ分ける"],1,"フックを補助手として使い、食材の動きを抑える。まず刃物を使わない模擬課題で位置と固定を確かめる。",null],[51,"b",33,"3","断端管理と創の観察",1,"弾力包帯による断端管理を固定式ギプス法と比べる。包帯の特徴はどれか。",["毎回同じ圧を再現しやすい","外力から断端を強く保護する","取り外して皮膚や創を観察しやすい"],2,"弾力包帯は着脱でき、皮膚の確認が容易。一方、巻き方で圧が変わるため、偏りやずれに注意する。",null],[50,"a",31,"3","上腕義手装着後の肩ROM",7,"上腕義手の装着後、上腕を体の前方から水平まで挙げられる。主に確認した運動と角度はどれか。",["肩関節屈曲90°","肩関節外転90°","肩関節伸展90°"],0,"前方挙上は屈曲。原問の判定基準は装着時の肩関節屈曲90°以上。ソケットの縁やハーネスによる制限も確認する。",24],[50,"b",8,"1・4","手先具が口元に届かない",7,"左上腕義手でスプーンを口へ運べない。ケーブルを引く身体運動として、左肩の屈曲とともに確認するものはどれか。",["右肩甲骨の内転","右肩甲骨の外転","右前腕の回内"],1,"切断側の肩屈曲と反対側の肩甲骨外転が牽引に関わる。口元への到達と、その位置でのフック開閉は別々に観察する。",12],[50,"b",9,"5","短い上腕断端の構成",4,"肘離断と比べて、上腕短断端で肘ブロック継手を配置しやすい理由はどれか。",["自分の肘を十分曲げられる","肩甲帯の運動が不要になる","義手の肘軸までに部品を置く余地がある"],2,"上腕断端の先端と義手の肘軸の間に必要な長さを確保できる。原問の断端条件は直前の問8と共通。",13],[49,"a",7,"1","上腕義手のソケット",4,"標準的な上腕断端を包み、義手と身体をつなぐ部品はどれか。",["差し込み式上腕ソケット","前腕用ミュンスター式ソケット","屈曲手継手"],0,"ソケットは断端を受ける部分。上腕用と前腕用で包む部位も、残る関節を動かすための形も異なる。",12],[49,"a",34,"4","切断部位とソケットの対応",4,"ミュンスター式ソケットで義手の懸垂に利用する部位はどこか。",["肩峰の上方","上腕骨の内・外側上顆周辺","手根骨の掌側"],1,"ミュンスター式は前腕義手のソケット。肘周囲の骨の形を利用して抜け落ちを防ぐ。",26],[49,"b",32,"3・4","ケーブルとソケットの役割",3,"身体の動きによる引く力を手先具まで伝えるのはどれか。",["ソケット","手継手","コントロールケーブル"],2,"ハーネスで受けた動きをケーブルが伝える。ソケットは断端と義手の接点で、手継手は前腕部と手先具をつなぐ。",24],[48,"a",31,"3","電動式と能動式の操作負担",2,"強いつまみ力が必要な道具を扱うとき、電動式で身体側の負担を減らせる理由はどれか。",["モーターで把持力を生み出せる","指先の触覚が必ず戻る","肩の可動域が増える"],0,"電動式は外部の動力を使う。能動式では手先具の形式に応じ、ゴムやケーブルの張力が操作のしやすさに影響する。",25],[48,"b",6,"4","ケーブル末端の部品",3,"ワイヤーの末端を手先具などに連結する回り端子を何と呼ぶか。",["ハウジング","ターミナル","ベース・プレート"],1,"ターミナルはケーブルの端にある連結部。ワイヤーを通す外装や、その外装を固定する土台と位置を比べる。",12],[48,"b",7,"4","フックの開大不足と外装",5,"ケーブルハウジングが必要以上に長く、手先具の開大が不足する。原因を確かめるために見る箇所はどれか。",["肘継手のロックとその解除に必要な角度","手継手の回旋範囲と手先具の長さ","外装の長さとケーブルの有効な移動量"],2,"外装の長さと経路は実際に引ける量を左右する。原問の調整は外装の短縮。開大不足では身体側の要因もあり、同じ調整を一律には当てはめない。",13],[47,"a",7,"3","体の正面で使いやすい手継手",4,"両側前腕義手で、服の前のファスナーへフックを向けやすくする機構はどれか。",["手先具の取り付け角度を掌屈方向に変える","肘を伸展位のまま固定する","手先具を前腕の長軸上に固定する"],0,"屈曲手継手で手先具を体側へ傾けると、正中近くの操作をしやすくなる。前腕の長軸まわりの回旋とは異なる。",null],[47,"a",34,"1・4","開大不足の原因を切り分ける",7,"随意開き式フックを開き切れない。牽引の力源となる身体の機能と、動きを伝える部品の両方を調べる組合せはどれか。",["前腕支持部の形状と肘ロックの位置","肩甲帯の筋力とケーブルハウジングの長さ","手継手の回旋抵抗とフックの全長"],1,"十分な牽引力を生めるか、十分な移動量を伝えられるかを分ける。原問では肩甲帯筋力の低下と長過ぎる外装が該当する。",null],[47,"b",7,"2","肘ロックの切り替え",6,"複式の上腕能動義手で、肩を後ろに引き肩甲帯を下げて前方のケーブルを引いた。目的はどれか。",["手先具を回旋する","フックを最大まで開く","肘の固定と解除を切り替える"],2,"肩関節伸展や肩甲帯下制などを組み合わせてロック用ケーブルを操作する。手先具を開く牽引とは経路が違う。",null],[46,"a",26,"3・4","幻肢痛と生活状況",1,"切断後、失った指先に痛みを感じる。どんなときに痛みが増すかを直接調べる質問はどれか。",["緊張やストレスで痛みが変わるか","義手の手先具を回転できるか","切断前はどちらの手で書字していたか"],0,"幻肢痛は心理的ストレスの影響を受けることもある。痛みがある場所、強さ、時間帯や活動との関係も記録する。",16],[46,"b",6,"4・5","ワイヤーとハウジング",3,"義手を作動させたとき、固定された外装の内側を滑るものはどれか。",["ベース・プレート","ケーブルのワイヤー","リテーナー"],1,"外装がハウジング、その中を動くのがワイヤー。土台と保持金具は外装を支え、ワイヤーに対する支点を作る。",7],[46,"b",7,"1","装着時の開き幅を比較",7,"手先具だけの最大開き幅が60 mm、装着して肘90°での開き幅が51 mm。単体に対する開き幅の割合はどれか。",["15％","51％","85％"],2,"51÷60×100＝85％。開く力や把持力を測る検査とは異なる。比較するときは肘角度と測定位置もそろえる。",8],[45,"a",5,"1","開大不足の観察手順",5,"フック単体では十分に開くが、装着して引くと開かない。牽引の伝達を確認するため、注目するのはどれか。",["肩の動きとワイヤーの移動量の関係","把持物の直径とフックの形の関係","手継手の回旋角度と固定位置の関係"],0,"肩を動かし始めてからワイヤーが動くまでの遊び、外装の経路、終点での開き幅を順に比べる。",5],[45,"a",28,"2・3","肘継手と残存関節",4,"前腕切断で自分の肘が十分に動く。肘の動きに追従して上腕カフと前腕部をつなぐのはどれか。",["能動肘ブロック継手","遊動式の単軸肘ヒンジ継手","屈曲手継手"],1,"残る肘を利用する前腕義手では、肘の動きに追従するヒンジを使える。屈曲手継手が動かすのは手先具の向き。",19],[45,"b",29,"5","把持練習の難易度",9,"随意開き式フックで初めてつかむ物を選ぶ。形が安定し、力加減の影響を受けにくいのはどれか。",["薄い紙コップ","熟した果物","軽い木製ブロック"],2,"硬く形が安定した物で、開く、位置を合わせる、閉じる、放すという順序を学ぶ。次に変形しやすい物へ進む。",21],[44,"a",19,"2・4","前腕義手と三頭筋カフ",3,"前腕能動義手の図で、上腕の後面を包む帯状の部品はどれか。",["三頭筋カフ","ターミナル","ベース・プレート"],0,"三頭筋カフは上腕後面に位置する。義手の部品は、肩、上腕、前腕、手先のどこにあるかで絞り込む。",17],[44,"a",59,"4","肩と義手の肘を別々にみる",7,"義手の肘を最大まで曲げる際の肩屈曲角度を測った。何を評価しているか。",["肘ロックの耐荷重","フックの最大把持力","肘を動かすのに必要な身体運動の大きさ"],2,"肘が同じ角度まで曲がっても、必要な肩の動きが過大なら操作しにくい。装着後の肩の最大可動域とは別の検査。",32],[44,"a",60,"2・3","前腕切断と弾力包帯",1,"弾力包帯で断端を管理する際、しわやずれをこまめに確認する主な理由はどれか。",["幻肢を必ず消失させるため","局所に圧が集中するのを防ぐため","肘を常に曲げたまま保つため"],1,"しわやずれによる局所の圧迫は皮膚トラブルにつながる。皮膚の確認と巻き直しを含めて管理する。",32],[43,"a",17,"4","短い前腕と屈曲制限",4,"肘が残っているが屈曲範囲が小さい。倍動肘ヒンジ継手を選ぶ前に確認したいのはどれか。",["残る肘の自動屈曲範囲と操作に使える力","前腕の回内角度と手継手の回旋抵抗","反対側の手関節の背屈角度と握力"],0,"倍動機構は残る動きを入力にして屈曲範囲を広げる。自動運動が得られるか、目的の位置まで届くかを確認する。",17],[43,"a",18,"3","片手動作と自助具",9,"片側前腕切断で義手を外して食事をする。片手で皿が動かないようにする工夫はどれか。",["食具の柄を長くする","コップに太い柄を付ける","皿の下に滑り止めを敷く"],2,"もう片方の手で皿を押さえる役割を、台と皿の間の摩擦で代償する。動作のどこに支えが必要かに注目する。",18],[43,"a",61,"3","肘ロックと手先具の練習",6,"複式ケーブルで上腕義手を操作する。目的の肘角度に達したあと、その角度を保ってフックを開く手順はどれか。",["肘のロックを解除して重力で伸ばす","肘をロックし、主ケーブルを引く","肘のロック用ケーブルだけを繰り返し引く"],1,"主ケーブルの働きは肘の固定状態によって変わる。肘を固定した後は、主ケーブルの牽引を手先具の開大に使える。",37],[42,"a",18,"5","前腕義手の組み立て",3,"自分の肘を十分に使える前腕切断例。標準的な前腕能動義手に、通常組み込まないものはどれか。",["能動肘ブロック継手","前腕ソケット","手先具の操作ケーブル"],0,"前腕切断では自分の肘を生かせる。失った肘の代わりとなるブロック継手は、主に上腕義手などで使用する。",14],[42,"a",61,"3・5","肘の能動屈曲と肩の運動",7,"『義手の肘を自力で120°まで曲げた』とある。これに加え、肘を曲げるための身体側の動きを表すのはどれか。",["フックを閉じたときの先端の間隔","義手の前腕部を回す力","そのとき必要だった肩の屈曲角度"],2,"肘がどこまで動いたかは出力、肩をどれだけ動かしたかは入力。両者を区別すると、操作にかかる負担が見える。",32],[42,"a",62,"1・2","前腕義手の力の伝達",5,"肩甲帯の動きで随意開き式フックを開くとき、力の伝わる順序はどれか。",["フック→ハーネス→ケーブル","ハーネス→ケーブル→フック","ケーブル→フック→ハーネス"],1,"身体運動をハーネスが受け、ケーブルを介して手先具へ伝える。手継手は手先具の取り付けや向きに関わる。",32],[41,"a",22,"5","上腕義手の適合と懸垂",7,"義手に下向きの力がかかったとき、懸垂の安定性をみる指標はどれか。",["断端に対するソケットのずれ","フックの開き幅","肘を曲げるための肩屈曲角度"],0,"下向きの負荷で義手がどれだけずれるかをみる。手先具の開大や肘の屈曲は別の適合項目として評価する。",17],[41,"a",61,"1","上腕断端の評価",1,"片側上腕切断で能動義手を検討する。断端の皮膚・感覚とともに、反対側で確認したい機能はどれか。",["手関節の受動的な掌屈角度","肩甲帯の筋力と可動性","指の二点識別覚"],1,"反対側の肩甲帯もハーネスを介した操作に参加する。断端の状態、幻肢の有無、両側の肩周囲機能を合わせて評価する。",33],[41,"a",62,"1","前腕義手の操作効率",5,"身体を動かしてもフックに動きが伝わりにくい。ケーブル経路に関する観察として適切なのはどれか。",["上腕カフの幅と断端周径を測る","肘の他動屈曲角度と伸展角度を測る","ハーネスの遊び、ワイヤーの走行、外装の長さを確認する"],2,"身体から手先具まで順に追い、どの区間で動きが失われるかを確かめる。懸垂の安定性と伝達の効率は別に記録する。",33]],links={"41":["https://www.mhlw.go.jp/topics/2006/04/dl/tp0419-4-2am.pdf",null,"https://www.mhlw.go.jp/topics/2006/04/dl/tp0419-4-2-kaitou.pdf"],"42":["https://www.mhlw.go.jp/topics/2007/04/dl/tp0427-2e.pdf",null,"https://www.mhlw.go.jp/topics/2007/04/dl/tp0427-2g.pdf"],"43":["https://www.mhlw.go.jp/topics/2008/04/dl/tp0418-7f.pdf",null,"https://www.mhlw.go.jp/topics/2008/04/dl/tp0418-7h.pdf"],"44":["https://www.mhlw.go.jp/topics/2009/04/dl/tp0422-4f.pdf",null,"https://www.mhlw.go.jp/topics/2009/04/dl/tp0422-4e.pdf"],"45":["https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_01.pdf","https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_03.pdf","https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_05.pdf","https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_02.pdf","https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_04.pdf"],"46":["https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_01.pdf","https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_03.pdf","https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_05.pdf","https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_02.pdf","https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_04.pdf"],"47":["https://www.mhlw.go.jp/topics/2012/04/dl/tp_siken_47_sagyo_am1.pdf","https://www.mhlw.go.jp/topics/2012/04/dl/tp_siken_47_sagyo_pm1.pdf","https://www.mhlw.go.jp/topics/2012/04/dl/tp_siken_47_sagyo.pdf",null,null,"https://www.mhlw.go.jp/topics/2012/04/tp0420-06.html"],"48":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06f.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06h.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06j.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06g.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06i.pdf"],"49":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2a.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2c.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2e.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2b.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2d.pdf"],"50":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2am_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2pm_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2am_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2pm_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp150511-06.html"],"51":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2am_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2pm_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2am_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2pm_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp160411-06.html"],"52":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp170425-08_09.html"],"53":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp180511-08_09.html"],"54":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp190415-08_09.html"],"55":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp200414-08_09.html"],"56":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp210416-08_09.html"],"57":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-08_09.html"],"58":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-08_09.html"],"59":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-08_09.html"],"60":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-08_09.html"],"61":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-08_09.html"]};
+const {sin,cos,PI,max,min,abs,sqrt,round,pow,ceil,floor}=Math, tau=2*PI,rad=PI/180;
+const clamp=(n,a=0,b=1)=>min(b,max(a,n)),mix=(a,b,t)=>a+(b-a)*t,blend=(a,b,t)=>a.map((q,i)=>mix(q,b[i],t)),plus=(a,b)=>a.map((q,i)=>q+b[i]),sub=(a,b)=>a.map((q,i)=>q-b[i]),mul=(a,t)=>a.map(q=>q*t),unit=a=>mul(a,1/(Math.hypot(...a)||1)),cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d],smooth=t=>clamp(t)*clamp(t)*(3-2*clamp(t)),step=(t,a,b)=>smooth((t-a)/(b-a));
+const axisX=[1,0,0],axisY=[0,1,0],axisZ=[0,0,1],zero=[0,0,0];
+const range=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)),arc=(n,fn)=>range(n+1,i=>fn(i/n));
+function curve(p,n=4){let out=[];for(let i=0;i<p.length-1;i++){let [a,b,c,d]=[p[max(i-1,0)],p[i],p[i+1],p[min(i+2,p.length-1)]];for(let j=0;j<n;j++){
+ let t=j/n;out.push(b.map((v,k)=>v+.5*t*(c[k]-a[k]+t*(2*a[k]-5*v+4*c[k]-d[k]+t*(-a[k]+3*v-3*c[k]+d[k])))))}}out.push(p.at(-1));return out}
+function mesh(fast=false){
+ const V=[],T=[],pins={},shift={},traces=[],n=fast?12:20;
+ let g=0,offset=zero;
+ function group(id,pt,delta=zero){g=id;offset=delta;shift[id]=delta;if(pt)pins[id]=plus(pt,delta)}
+ function add(p,v){V.push([p[0]+offset[0],p[1]+offset[1],p[2]+offset[2],...v]);return V.length-1}
+ function quad(a,b,c,d,col){T.push([a,b,c,col,g],[c,d,a,col,g])}
+ function join(a,b,col){for(let i=0;i<a.length;i++){let j=(i+1)%a.length;quad(a[i],a[j],b[j],b[i],col)}}
+ function cap(p,col){let u=unit(cross(sub(p[1],p[0]),sub(p[2],p[0]))),a=p.map(v=>add(v,u));for(let i=2;i<a.length;i++)T.push([a[0],a[i-1],a[i],col,g])}
+ function loft(f,rs,col,k=n,open=false){let last,prev;
+  for(let i=0;i<rs.length;i++){
+   const [d,r,s=r,x=0,y=0]=rs[i],lo=rs[max(i-1,0)],hi=rs[min(rs.length-1,i+1)];
+   const ring=range(k,j=>f(d,x+r*cos(tau*j/k),y+s*sin(tau*j/k)));
+   let U=range(k,j=>{let a=tau*j/k;const q=([d,r,s=r,x=0,y=0])=>f(d,x+r*cos(a),y+s*sin(a));
+    return add(ring[j],unit(cross(sub(ring[(j+1)%k],ring[(j+k-1)%k]),sub(q(hi),q(lo)))))});
+   if(last)join(last,U,col);else if(!open)cap(ring,col);last=U;prev=ring
+  }if(!open)cap(prev,col)
+ }
+ function ball(c,r,col,ry=r,rz=r,k=fast?9:14){loft((a,b,d)=>plus(c,[b,a,d]),arc(max(5,k>>1),t=>{let a=(t-.5)*3.136;return [ry*sin(a),r*cos(a),rz*cos(a)]}),col,k,true)}
+ function tube(path,r,col,s=r,guide=null,k=fast?7:10){
+  let prev,tan,base;
+  for(let i=0;i<path.length;i++){
+   let o=path[i],u=unit(sub(path[min(i+1,path.length-1)],path[max(0,i-1)]));
+   if(!i)base=guide||(abs(u[0])<.88?axisX:axisY);
+   let v=unit(cross(u,base));if(Math.hypot(...v)<.1)v=unit(cross(u,axisZ));base=unit(cross(v,u));
+   let ring=[],ix=range(k,j=>{let a=j*tau/k,dx=cos(a),dy=sin(a);let p=plus(o,plus(mul(base,r*dx),mul(v,s*dy)));ring.push(p);return add(p,unit(plus(mul(base,s*dx),mul(v,r*dy))))});
+   if(i===0)cap(ring,col);else join(prev,ix,col);
+   if(i===path.length-1)cap(ring,col);prev=ix
+  }
+ }
+ function box(f,t,x,y,l,w,h,col){let P=range(8,i=>f(t+(i&4?l:-l)/2,x+(i&2?w:-w)/2,y+(i&1?h:-h)/2));for(let ids of [[0,1,3,2],[4,5,7,6],[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6]])cap(ids.map(i=>P[i]),col)}
+ function trace(p,type=0){traces.push([p.map(v=>plus(v,offset)),type,g])}
+ return {V,T,pins,shift,traces,group,loft,ball,tube,box,trace}
+}
+const cMetal=0xb7d2dd,cGold=0xffa42f,cDark=0x234454,cTeal=0x18888a,cRub=0xef6354,cSkin=0xe6b393,cShell=0xe6eeee,cBand=0x1e5265,cEdge=0x69cbc1,cLock=0x9163cd;
+function project(canvas,m,opts){
+ const {yaw,pitch,moveX=0,moveY=0,zoom=1,focus=0,highlight=0,fast=false,fit=null,only=0,roll=0}=opts;
+ const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return null;
+ const d=min(fast?1.32:2.45,fast?630/W:1220/W,max(1.65,window.devicePixelRatio||1));
+ const w=round(W*d),h=round(H*d),len=w*h;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const ctx=canvas.getContext('2d'),image=ctx.createImageData(w,h),pix=image.data,depth=new Float32Array(len).fill(-1e6),ids=new Uint8Array(len);
+ const a=cos(yaw),b=sin(yaw),c=cos(pitch),e=sin(pitch),f=cos(roll),g=sin(roll);
+ function cam([x,y,z]){
+  let X=x*a-z*b,Z=z*a+x*b,Y=y*c-Z*e;return [X*f-Y*g,Y*f+X*g,Z*c+y*e]
+ }
+ const vv=m.V.map(v=>{
+  let [x,y,z]=cam(v),[u,o,k]=cam([v[3],v[4],v[5]]);if(k<0){k=-k;o=-o;u=-u}
+  let l=.69+.377*max(0,-.44*u-.56*o+.702*k)-.085*o+.065*abs(u),hi=pow(max(0,-.24*u-.33*o+.912*k),22);
+  return [x,y,z,l,hi]
+ });
+ let x1=1e6,x2=-1e6,y1=1e6,y2=-1e6;
+ function bound(q){x1=min(x1,q[0]);x2=max(x2,q[0]);y1=min(y1,q[1]);y2=max(y2,q[1])}
+ if(fit)fit.map(cam).forEach(bound);else if(only){for(let tr of m.T)if(only.includes(tr[4]))for(let i=0;i<3;i++)bound(vv[tr[i]])}else vv.forEach(bound);
+ let scale=min((w-28*d)/max(1,x2-x1),(h-26*d)/max(1,y2-y1),7*d)*zoom;
+ let cx=(x2+x1)/2,cy=(y2+y1)/2;
+ if(focus&&m.pins[focus]){[cx,cy]=cam(m.pins[focus]);scale=min(max(scale,min(w,h)/(opts.span||148)),7*d)}
+ let tx=w/2-cx*scale+moveX*d,ty=h/2-cy*scale+moveY*d;
+ for(let v of vv){v[0]=tx+v[0]*scale;v[1]=ty+v[1]*scale}
+ for(let t of m.T){
+  const id=t[4];if(only&&!only.includes(id))continue;
+  let A=vv[t[0]],B=vv[t[1]],C=vv[t[2]],x=A[0],y=A[1],z=A[2],bx=B[0]-x,by=B[1]-y,cx=C[0]-x,cy=C[1]-y,det=bx*cy-cx*by;
+  if(abs(det)<.0001)continue;
+  let L=max(0,ceil(min(x,B[0],C[0]))),R=min(w-1,floor(max(x,B[0],C[0]))),U=max(0,ceil(min(y,B[1],C[1]))),D=min(h-1,floor(max(y,B[1],C[1])));
+  if(R<L||D<U)continue;
+  let col=t[3],spec=col===cMetal?93:col===cBand?7:col===cSkin?9:23,hi=highlight===id&&id>0;
+  if(hi)col=0xff8931;
+  let red=col>>16,green=col>>8&255,blue=col&255;
+  if(highlight&&!hi){let lum=(red+green+blue)*.145+96; red=.26*red+lum-10;green=.26*green+lum;blue=.26*blue+lum+4}
+  let iz=1/det,bz=B[2]-z,cz=C[2]-z;
+  for(let j=U;j<=D;j++)for(let i=L,p=j*w+L;i<=R;i++,p++){
+   let v=((i-x)*cy-(j-y)*cx)*iz,s=((j-y)*bx-(i-x)*by)*iz;
+   if(v<-.00001||s<-.00001||v+s>1.00001)continue;
+   let q=z+v*bz+s*cz;if(q<=depth[p])continue;depth[p]=q;ids[p]=id;
+   let o=1-v-s,l=A[3]*o+B[3]*v+C[3]*s,sh=spec*(A[4]*o+B[4]*v+C[4]*s),k=p*4;
+   pix[k]=red*l+sh;pix[k+1]=green*l+sh;pix[k+2]=blue*l+sh+2;pix[k+3]=255
+  }
+ }
+ for(let p=w+1;p<len-w-1;p++){
+  let z=depth[p];if(z< -99999)continue;
+  let rim=z-min(depth[p-1],depth[p+1],depth[p-w],depth[p+w])>4/scale;
+  let ao=max(depth[p-1],depth[p+1],depth[p-w],depth[p+w])-z>3/scale;
+  if(rim||ao){let k=p*4,l=rim?.76:.85;pix[k]*=l;pix[k+1]*=l;pix[k+2]*=l}
+ }
+ ctx.setTransform(1,0,0,1,0,0);ctx.putImageData(image,0,0);ctx.setTransform(d,0,0,d,0,0);
+ function screen(p){let q=cam(p);return [(tx+q[0]*scale)/d,(ty+q[1]*scale)/d]}
+ function hit(x,y){for(let R=0;R<=15*d;R+=2)for(let a=0;a<tau;a+=.29){let j=round(y*d+R*sin(a)),i=round(x*d+R*cos(a));if(i>=0&&j>=0&&i<w&&j<h&&ids[j*w+i])return ids[j*w+i]}return 0}
+ return {ctx,W,H,screen,hit,scale:scale/d}
+}
+// All coordinates in one articulated 3D frame. +z posterior, +x the user's right.
+function state(s){
+ let up=s.up,t=s.t,parts=s.mode==='parts',x=parts?s.spread:0;
+ let reach=up?step(t,.02,.24)-step(t,.32,.46):0,
+ locked=up&&t>=.33&&t<.885,
+ latch=up?(step(t,.25,.33)-step(t,.33,.41)+step(t,.81,.885)-step(t,.885,.96)):0;
+ let engage=up?step(t,.46,.63)-step(t,.66,.8):step(t,.05,.48)-step(t,.55,.96);
+ let drive=max(reach,engage),el=up?step(t,.02,.24)-step(t,.89,1):0;
+ let load=s.force*(1-.28*s.stiff),pull=clamp(drive*load-s.slack);
+ let open=clamp(engage*load-s.slack),flex=up?el:0;
+ if(s.mode==='fit'){el=flex=0;locked=true;drive=engage=step(t,.05,.48)-step(t,.55,.96);latch=0;pull=open=clamp(drive*load-s.slack);flex=1;reach=0}
+ let grab=s.mode==='adl',near=grab?step(t,.44,.64):0;
+ if(grab){engage=step(t,.02,.28)-step(t,.62,.82);open=max(.27*near,engage);drive=engage;pull=engage}
+ let angle=parts?.08:up?(.11+reach*.24+engage*.26*s.force-latch*.26):(.10+.37*drive*s.force);
+ let elbow=parts?.19:up?.07+(PI/2-.07)*flex:(grab?.94+.22*step(t,.83,1):s.elbow*rad);
+ if(s.mode==='fit')elbow=s.elbow*rad;
+ if(parts){drive=.12;open=.28;pull=.1;latch=0;locked=false}
+ return {drive,pull,open,angle,elbow,up,x,latch,locked,engage,flex,grab,near,parts}
+}
+function scene(s,fast=false){
+ let M=mesh(fast),{group,loft,ball,tube,box,trace}=M;
+ let q=state(s),{drive,pull,open,angle,elbow,up,x,latch,locked,grab,near,parts}=q;
+ M.q=q;
+ let cut=s.mode==='cut',armCut=cut&&s.cutUp,plain=cut||s.mode==='kind'&&s.kind!==2,kind=s.mode==='kind'?s.kind:2;
+ if(grab)angle=.1+.37*step(s.t,.02,.28);if(cut){angle=.17;elbow=.52}if(s.mode==='kind')angle=.07;
+ let A=drive*23*(up&&q.flex<.98?1:s.force),base=[185+A,17+28*latch,-A*1.32],left=[-185-A,17,-A*1.32];
+ function frame(p,a,abd=0){let c=cos(a),v=sin(a),l=cos(abd),h=sin(abd);return(d,b=0,r=0)=>[p[0]+b*l+(d*c+r*v)*h,p[1]+(d*c+r*v)*l-b*h,p[2]-d*v+r*c]}
+ if(s.mode==='kind')base=[185,17,0];
+ const abd=up&&s.mode==="sim"||up&&s.mode==="path"?latch*.095:0;
+ const U=frame(base,angle,abd),E=U(278),F=frame(E,angle+elbow,abd),G=frame([0,0,0],0);
+ const shift=(a,b,c)=>[a*x,b*x,c*x];
+ function ring(f,t,w,r,h,col,k=18){loft(f,[[t-w/2,r*.967,h*.967],[t-w*.32,r,h],[t+w*.32,r,h],[t+w/2,r*.967,h*.967]],col,k)}
+ const bolt=(p,normal,r=5)=>{tube([p,plus(p,mul(normal,3))],r,cDark);tube([plus(p,mul(normal,3)),plus(p,mul(normal,5))],r*.67,cMetal,r*.67,null,6)};
+ function hand(f,d,col,side,grip=0){
+  // The thumb faces anteriorly on both sides. Positive local p is always toward the palm.
+  if(side!=='left'&&side!=='right')throw Error('Specify the hand');
+  const leftHand=side==='left',sign=leftHand?1:-1,ph=(t,p=0,r=0)=>f(t+d,p*sign,r);
+  const digits=[],palm=ph(53),nails=[];
+  group(19,palm);
+  loft(ph,[[0,20,28],[19,19,34],[44,17,40,1,-2],[60,15,40,0,0],[74,14,38],[82,12,32],[87,7,21,0,-5]],col,20);
+  // Thenar eminence and web of thumb.
+  loft(ph,[[8,10,10,5,-15],[23,14,17,9,-20],[39,14,17,11,-22],[55,10,13,13,-23],[64,3,7,10,-21]],col,16);
+  let nail=(p,v,back,r)=>{let n=unit(back),u=unit(v),w=unit(cross(u,n));
+   let at=plus(p,mul(n,r*.92));nails.push(at);
+   let nailFrame=(a,b,c)=>plus(at,plus(mul(u,a),plus(mul(n,b),mul(w,c))));
+   loft(nailFrame,[[-r*.81,.35,r*.33],[-r*.52,.91,r*.66],[r*.36,1,r*.66],[r*.72,.61,r*.51],[r*.8,.2,r*.33]],0xf4cbb5,9)
+  };
+  for(let j=0;j<4;j++){
+   const r0=[-29,-9.6,9.6,28.4][j],l0=[80,83,79,71][j],L=[70,78,73,58][j],width=[9,9.2,8.55,7.9][j];
+   const a=leftHand?[14,18,22,26][j]*rad:(3+grip*(48+j*3))*rad;
+   const b=a+(leftHand?19+j*2:4+grip*(64+j*2))*rad;
+   const c=b+(leftHand?9+j:2+grip*16)*rad;
+   let t=l0,p=0,r=r0,P=[ph(t,p,r)];
+
+   for(let i=0;i<3;i++){
+    let k=[a,b,c][i],l=L*[.47,.30,.23][i];
+    t+=l*cos(k);p+=l*sin(k);r+=((j-1.5)*1.36)*(1-grip)-.85*j*grip;
+    let q=ph(t,p,r);P.push(q);
+
+   }
+   for(let i=0;i<3;i++){
+    let u=P[i],v=P[i+1],rr=width*(1-.105*i);
+    tube([u,v],rr,col,rr*.96,null,fast?8:12);
+    ball(u,rr+.22,col,rr+.2,rr+.25);
+   }
+   const tip=P.at(-1),rw=width*.79;
+   ball(tip,rw,col);digits.push(P);
+   if(col===cSkin)nail(blend(P[2],tip,.7),sub(tip,P[2]),sub(ph(sin(c),-cos(c)),ph(0)),rw)
+  }
+  let close=leftHand?.20:grip;
+  let thumb=[ph(20,9,-21),ph(38,21+5*close,-35+6*close),ph(57,29+13*close,-43+8*close),ph(81-18*close,32+20*close,-51+21*close)];
+  tube(curve(thumb,3),10.6,col,10.2,null,fast?8:12);
+  ball(thumb[1],11.8,col);ball(thumb[2],10.8,col);ball(thumb[3],10.1,col);
+  M.hand={side,sign,palm,thumb,digits,nails,wrist:ph(0),anterior:unit(sub(ph(0,0,-1),ph(0))),palmar:unit(sub(ph(0,1),ph(0)))};
+  group(0)
+ }
+ if(!parts&&!cut&&s.mode!=='kind'&&s.mode!=='hinge'){
+  // Back and shoulders. The left loop bears the harness.
+  group(0);loft(G,[[-26,54,50],[-17,120,64],[-5,162,76],[20,177,88],[68,170,98],[127,155,97],[215,132,88],[300,132,82],[364,144,89],[382,141,87]],0x92b9c6,26);
+  loft(G,[[-101,43,45],[-48,52,52],[-24,58,55],[-11,94,60]],cSkin);
+  ring(G,-20,11,76,57,cBand);
+  // Head
+  const H=frame([0,-164,-5],0);
+  loft(H,[[-85,22,27],[-73,55,64],[-38,74,87],[8,74,91],[48,64,75,0,-12],[77,48,57,0,-28],[93,25,34,0,-42]],cSkin);
+  loft(H,[[-95,5,10],[-85,50,62],[-57,73,87],[-22,79,95],[10,76,85,0,10],[44,66,62,0,21],[65,46,42,0,25]],0x394552,24);
+  for(let side of [-1,1])ball(H(20,side*71,0),10,cSkin,20,13);
+  ball(H(27,0,-93),12,cSkin,13,13);
+  for(let sign of [-1,1]){ball(H(9,sign*28,-86),4,cDark,3,3);tube([H(-2,sign*16,-89),H(-5,sign*38,-80)],3,0x664333)}
+  tube([H(56,-14,-84),H(57,0,-85),H(56,14,-84)],1.8,0x994e45);
+  let L=frame(left,.12+drive*.10),W=frame(L(278),.30+drive*.1);
+  for(let u of [U,L]){
+   loft(u,[[-32,8,18],[-19,42,49],[7,53,58],[55,48,57],[90,42,47],[120,40,45]],0x749fab);
+   ring(u,113,9,42,47,cBand);
+   if(u===L||!up)loft(u,[[87,39,42],[150,42,48],[188,39,44],[238,32,36],[277,33,35]],cSkin)
+  }
+  ball(L(278),34,cSkin,33,35);
+  loft(W,[[0,33,33],[42,36,40],[105,32,36],[177,25,29],[241,20,28]],cSkin);
+  hand(W,237,cSkin,'left',.14);
+  for(let sg of [-1,1]){let u=sg>0?U:L;
+   tube(curve([[0,-20,40],[sg*73,-17,56],[sg*131,-7,48],u(8,0,52)]),2,cBand)}
+  if(!up){ball(E,34,cSkin);loft(F,[[0,31,34],[50,36,39],[100,29,35]],cSkin)}
+ }
+ if(s.mode==='hinge'){
+   group(0);loft(U,[[78,43,47],[150,39,43],[255,33,36],[278,32,33]],cSkin);ball(E,33,cSkin);
+   let bend=s.t*.63,first=frame(E,angle+bend),second=frame(E,angle+bend*(s.double?2:1));
+   ring(U,185,77,45,51,cBand);ring(U,153,7,46,53,cEdge);ring(U,218,7,46,53,cEdge);
+   loft(first,[[0,35,36],[42,31,35],[79,26,25]],cSkin);
+   ring(first,54,63,40,41,cTeal);
+   let Q=frame(first(89),angle+bend*(s.double?2:1));
+   loft(Q,[[0,35,38],[50,33,36],[140,25,29]],cShell);
+   ring(Q,138,14,25,28,cBand);tube([Q(148),Q(181)],14,cMetal);
+   tube(curve([Q(172),Q(217),Q(235,0,-23),Q(225,0,-42),Q(201,0,-43)]),7,cMetal);
+   for(let side of [1,-1]){
+    tube([U(187,45*side),U(278,46*side),first(88,46*side)],10,cMetal);
+    tube([first(88,46*side),Q(66,36*side)],9,cBand);
+    for(let loc of [U(278,46*side),first(88,46*side)]){tube([loc,plus(loc,[side*12,0,0])],15,cDark);bolt(plus(loc,[side*12,0,0]),[side,0,0],9)}
+   }
+   M.hinge=[U(169),E,first(88),Q(168)];return M
+ }
+ if(cut){
+   group(0);
+   let fun=armCut?U:F,l=s.len/100*(armCut?278:245);
+   if(!armCut){loft(U,[[0,48,58],[80,44,53],[150,43,48],[260,34,35],[278,32,33]],cSkin);ball(E,32,cSkin)}
+   let r=armCut?47-l*.05:38-l*.07;
+   loft(fun,[[0,armCut?48:32,armCut?57:34],[l*.33,r+5,r+8],[l*.78,r,r+4],[l*.92,r*.87,r*.94],[l,r*.35,r*.4]],cSkin);
+   M.cutEnd=fun(l);M.measureBase=fun(0);
+   M.measure=[fun(0,84,0),fun(l,84,0),fun(armCut?278:245,84,0)];return M
+ }
+ if(plain){
+  let c=kind===0?cSkin:cShell;
+  loft(F,[[0,40,44],[34,42,46],[170,30,35],[242,22,27]],c);ring(F,232,13,25,30,cDark);
+  if(kind===1){tube([F(235),F(275)],13,cMetal);tube(curve([F(270),F(325),F(347,0,-15),F(351,0,-44),F(335,0,-66),F(307,0,-65)]),10,cMetal);ball(F(307,0,-65),10,cDark)}
+  else{hand(F,245,c,'right',kind===3?1-open:.14);if(kind===3){ring(F,244,11,25,30,cEdge);box(F,112,33,0,64,13,32,cDark);box(F,115,40,0,23,4,19,cTeal);ring(F,35,9,43,47,cTeal)}}
+  return M
+ }
+ let joint=[-26,58,103],B=U(81,15,61),K=blend(joint,B,.84);K[1]+=16+28*(1-pull);K[2]=100-A*.55;
+ const ctrl=[joint,[35,70,106],[90,86,101],K];
+ group(1,[87,-3,67],shift(-105,-78,35));
+ let strap=(p,g=axisX)=>{tube(curve(p,4),15,cBand,3,g,10);tube(curve(p,4),10,0x346f80,3.4,g,8)};
+ strap([joint,[-75,9,80],[-128,-29,28],[-144,-16,-56],[-141,57,-90],[-151,114,-61],[-159,123,0],[-134,101,73],[-86,86,98],joint],[1,-1,0]);
+ strap([joint,[54,16,98],[117,-18,68],U(-30,-18,8),U(-13,0,-52),U(58,4,-63),...(up?[U(111,-13,-58),U(170,-22,-48),U(225,-24,-36)]:[U(141,0,-49)])],[.55,1,0]);
+ strap(ctrl,axisY);
+ ball(joint,16,cDark,16,7);bolt(plus(joint,[0,0,6]),axisZ,7);
+ let hanger=plus(K,[6,9,1]);
+ group(2,hanger,shift(43,-72,74));
+ tube([plus(K,[-3,-13,0]),plus(K,[11,9,0]),plus(K,[-1,17,0]),plus(K,[-15,-7,0]),plus(K,[-3,-13,0])],4,cMetal);
+ tube([K,hanger,plus(hanger,[9,8,-3])],4,cMetal);
+ let enter=U(176,28,48),exit=F(107,44,13),mid=F(107,40,12);
+ if(!up){
+  group(3,U(163,0,48),shift(-34,-6,-58));
+  ring(U,175,88,48,52,cBand,26);for(let t of [137,210])ring(U,t,7,49,53,cEdge);
+  group(4,enter,shift(-60,-12,115));
+  tube([U(174,-19,52),U(174,7,56),U(174,34,45)],7,cMetal);
+  tube([U(158,28,48),U(197,28,48)],9,cDark);for(let t of [158,191])tube([U(t,28,48),U(t+5,28,48)],9,cMetal);
+  group(10,U(252,45,0),shift(86,20,-100));
+  for(let i of [-1,1]){
+   tube([U(182,46*i,0),U(238,43*i,0),E.map((v,j)=>v+(j?0:44*i)),F(61,44*i,0)],13,cBand,5,axisZ);
+   for(let p of [U(201,i*49,0),F(54,i*46,0)])bolt(p,[i,0,0],7)
+  }
+ }else{
+  group(9,U(114,40,0),shift(-22,-4,-73));
+  loft(U,[[66,55,62],[104,50,55],[164,46,51],[213,40,44],[244,34,36]],cTeal,26);
+  for(let j of [81,129,175])ring(U,j,7,55-j*.046,62-j*.055,j===81?cEdge:cBand);
+  group(14,F(0,49,0),shift(0,24,-15));
+  tube([U(215),E],32,cDark);tube([F(0,-43,0),F(0,43,0)],40,cDark,40,axisZ,24);
+  tube([F(0,43,0),F(0,51,0)],32,cMetal,32,axisZ,24);
+  tube([F(0,51,0),F(0,54,0)],24,locked?cGold:cTeal,24,axisZ,20);bolt(F(0,54,0),axisX,12);
+  group(15,U(211,-27,-37),shift(52,-42,-178));
+  let lc=curve([U(59,4,-63),U(108,-19,-56),U(212,-27,-37),U(247,-34,-31),U(271,-36,-28)]);
+  tube(lc,4,cLock);trace(lc,1);ball(lc.at(-1),7,cLock);
+  enter=U(144,32,47);exit=F(141,41,12);
+ }
+ group(up?16:9,F(144,32,0),shift(0,84,-75));
+ loft(F,up?[[15,33,34],[42,42,43],[92,40,42],[174,32,35],[235,27,29]]:[[30,44,46],[45,46,47],[78,43,46],[121,39,42],[175,31,34],[235,27,29]],cTeal,26);
+ if(!up){loft(F,[[29,41,43],[45,39,41],[80,34,36]],cDark,24,true);ring(F,36,14,46,48,cBand);ring(F,46,5,47,49,cEdge)}
+ else ring(F,42,12,43,44,cEdge);
+ ring(F,222,6,29,31,cEdge);ring(F,231,8,28,30,cBand);
+ for(let side of [1,-1])tube(curve([F(65,43*side,-9),F(120,38*side,-11),F(180,30*side,-9),F(209,28*side,-5)]),1.7,cEdge);
+ const rF=up?U:F;
+ if(up)mid=U(144,31,43);
+ group(7,mid,shift(88,78,53));
+ const bracket=up?((d,y,z)=>U(150+d,30+z*.64+y*.77,41+z*.77-y*.64)):((d,y,z)=>F(106+d,38+z-d*.11,12+y));
+ box(bracket,0,0,0,67,21,6,cMetal);box(bracket,0,0,3,38,13,4,cDark);
+ for(let t of [-25,25])bolt(bracket(t,0,3),sub(bracket(0,0,1),bracket(0,0,0)),4);
+ group(8,bracket(1,0,10),shift(144,61,124));
+ let clip=[bracket(-14,0,10),bracket(12,0,10)];tube(clip,10,cMetal);for(let t of [-11,7])tube([bracket(t,0,10),bracket(t+4,0,10)],11,cBand);
+ if(!up)exit=clip[1];else enter=clip[0];
+ let shell=up?[curve([enter,U(183,51,24),U(207,51,-14),U(226,51,-31)]),curve([F(76,51,-29),F(94,50,-12),exit])]:[curve([enter,U(213,42,43),U(265,59,40),F(28,63,37),F(74,55,21),exit])];
+ group(6,shell[0][floor(shell[0].length*.55)],shift(87,0,197));
+ for(let path of shell){
+  tube(path,6,cDark);for(let t=1;t<path.length;t+=3)tube([path[t-1],blend(path[t-1],path[t],.42)],6.4,0x63849a)
+ }
+ group(11,F(253,29,0),shift(0,154,-34));
+ for(let [u,w,r,c] of [[239,12,29,cMetal],[251,14,30,cDark],[261,8,28,cMetal],[270,12,20,cBand]])ring(F,u,w,r,r,c,24);
+ for(let j=0;j<14;j++)tube([F(247,30*cos(tau*j/14),30*sin(tau*j/14)),F(254,30*cos(tau*j/14),30*sin(tau*j/14))],1.2,cMetal);
+ let pivot=288,ang=open*.695;
+ let mobile=(t,d,b=0)=>F(pivot+t*cos(ang)-d*sin(ang),b,d*cos(ang)+t*sin(ang));
+ const lever=mobile(3,43,20);
+ group(12,F(370,0,-26),shift(0,221,6));
+ tube([F(266),F(295)],16,cMetal);tube([F(pivot,-21),F(pivot,21)],15,cDark);
+ bolt(F(pivot,21),axisX,9);
+ tube([F(pivot,12),mobile(3,30,20),lever],7,cMetal);
+ let stationary=[[0,0],[25,-10],[57,-26],[91,-27],[115,-19],[125,-8],[126,-4]].map(([k,y])=>F(pivot+k,-3,y));
+ let movable=[[0,0],[28,8],[58,10],[96,8],[122,5],[126,4]].map(([k,y])=>mobile(k,y,3));
+ for(let path of [stationary,movable]){
+  tube(curve(path,3),8,cMetal,6,axisX,12);ball(path.at(-1),6.6,cMetal);tube(curve(path.slice(-3),3),6,0x517383,5,axisX)
+ }
+ group(13,mobile(28,15,0),shift(60,236,153));
+ for(let k=0;k<2;k++){
+  let p=F(312+k*7,0,-18),v=mobile(25+k*7,16);
+  tube(arc(20,t=>plus(blend(p,v,.5+.5*cos(t*tau)),[14*sin(t*tau),0,0])),4.5,cRub)
+ }
+ group(17,lever,shift(54,175,100));ball(lever,8,cGold);tube([plus(lever,[-1,-7,0]),lever],4,cDark);
+ group(5,blend(exit,lever,.53),shift(-43,18,259));
+ let delta=parts?0:s.slack*(1-drive),c1=curve([hanger,plus(blend(hanger,enter,.5),[8,58*delta,13+12*delta]),enter]);
+ if(up){group(16,F(145,31,0),shift(0,84,-75));tube([F(73,32,-21),F(76,51,-29)],9,cMetal);bolt(F(76,51,-29),axisX)}
+ group(5,blend(exit,lever,.53),shift(-43,18,259));let wires=up?[c1,shell[0],[shell[0].at(-1),shell[1][0]],shell[1]]:[c1,shell[0]];
+ wires.push(curve([exit,plus(blend(exit,lever,.54),[13+delta*51,0,8]),lever]));
+ for(let p of wires){tube(p,3.3,cGold);trace(p)}
+ if(grab){
+  let p=F(386+157*(1-near),0,1+34*(1-step(near,.66,1)));group(18,p);tube([plus(p,[-59,0,0]),plus(p,[59,0,0])],19,0xbe8150,19,axisY,18);
+  tube([plus(p,[51,0,0]),plus(p,[62,0,0])],19.5,cGold)
+ }
+ M.hook=F(337,0,29);M.shoulder=U(0);M.joint=E;M.hanger=hanger;
+ return M
+}
+const partSet=up=>up?[1,2,9,7,8,6,5,14,15,16,11,12,13,17]:[1,2,3,4,10,6,5,9,7,8,11,12,13,17];
+const foreNames=['','8字ハーネス','ハンガー','上腕カフ','クロス・バー','操作ケーブル','ハウジング','ベース・プレート','リテーナー','ソケット','たわみ継手','手継手','能動フック','ゴムバンド','能動肘ブロック','ロック用ケーブル','前腕部','ボールターミナル','円柱'];
+const partName=(id,up)=>id===9?(up?'上腕ソケット':'前腕ソケット'):foreNames[id];
+const partInfo=[
+'','非切断側の腋窩を通るループを支点に、懸垂と操作を担う。背中の交差部から肩上方と上腕後方へ帯をたどる。','背中から伸びるコントロールストラップと内索をつなぐ。ハーネス全体と区別する。','上腕後面の三頭筋パッドを含む。ハウジングの近位端を支え、継手を介してソケットとつながる。','上腕後面でハウジングの近位端を支持する横棒。前腕側のベース・プレートと位置を比べよう。','牽引力を伝える内索。ハウジングの内側を滑り、フックのレバーを引く。上腕義手では肘屈曲にも使う。','ケーブルを包む外筒。前腕義手では肘をまたいで連続し、上腕義手の複式では肘の前で分かれる。','リテーナーを取り付ける板。前腕義手では前腕ソケットの外側、上腕義手では上腕支持部の後外側にある。','ベース・プレートの上でハウジングを保持する留め具。内索が中を滑る。','断端を収め、身体と義手の間で力を伝える。適合では断端への圧迫と抜けを確認する。','上腕カフから前腕ソケットへつながる。残った肘で曲げ伸ばしを行える構成例。','前腕部と手先具をつなぐ。作業に合うフックの向きを選ぶ。回旋や交換の方式は継手による。','随意開き式の例。ケーブルがレバーを引くと可動鈎が固定鈎から離れる。','フックを閉じる力を生む。張力が大きいほど開くのに力が必要。','上腕切断で失われた肘の働きを補う。ロックを外すと主ケーブルで肘を曲げられる。','上腕部の前内側を通る例。主ケーブルとは別に、肩甲骨下制と肩関節伸展・外転などで引き、肘の固定と解除を切り替える。','肘継手から手継手までの部分。肘の前方を通った主ケーブルが近位のリフトレバーで前腕部を引き上げる。','主ケーブルの先端でフックのレバーにつながる球形の金具。ここに牽引が伝わる。'];
+function paint(cv,s,fast=false,detail=null){
+ let m=scene(s,fast),q=m.q,{parts,up}=q,cut=s.mode==='cut',kind=s.mode==='kind',onBody=!parts&&!cut&&!kind&&s.mode!=='hinge';
+ let a=s.part,hi=parts&&!s.quiz?a:0,only=parts&&s.solo?[a]:0;
+ let fit=onBody?[[-128,-260,0],[0,-260,0],[-232,699,-80],[30,610,-100],[240,288,-561],[85,100,100],[222,723,-74],[-240,8,40],[110,0,106]]:cut?m.measure.concat([[115,-34,0],[255,8,0],[100,260,15],[190,290,60],[115,264,-32],[135,395,-137]]):null;
+ if(onBody&&s.mode==='fit'&&s.elbow>100)fit.push([238,-133,-450]);
+ if(s.mode==='hinge')fit=[[122,75,20],[230,55,-33],[244,616,-16],[186,308,-375],[128,400,12]];
+ if(cut&&s.cutUp)fit=[...m.measure,[120,-16,0],[230,0,61],[139,300,30],[253,280,0]];
+ if(kind&&s.kind===2)only=[9,11,12,13,17];
+ if(s.leftClose&&onBody){fit=null;only=[19]}
+ let view=project(cv,m,{...s,fast,fit,highlight:hi,only,focus:parts&&s.near&&!only?a:onBody&&s.close?11:0,span:parts?([1,5,6].includes(a)?436:([3,9,10,16].includes(a)?273:177)):410});
+ if(!view)return;
+ let {screen,ctx:c,W,H}=view;
+ function path(points,color,width,dash=[],off=0){
+  c.setLineDash(dash);c.lineDashOffset=off;c.lineCap='round';c.lineJoin='round';c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=color;c.lineWidth=width;c.stroke();c.setLineDash([])
+ }
+ function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill()}
+ function label(p,tx,ty,name,clr){
+  c.font='600 13px "Hiragino Sans",sans-serif';
+  let w=c.measureText(name).width+19,x=clamp(tx,4,W-w-4),y=clamp(ty,5,H-29);
+  path([p,[x+w/2,y+12]],'#ffffffed',3.5);path([p,[x+w/2,y+12]],clr,1.3);
+  dot(...p,4.6,'#fff');dot(...p,3,clr);c.fillStyle=clr;c.beginPath();c.roundRect(x,y,w,25,8);c.fill();
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(name,x+w/2,y+12.5)
+ }
+ if(s.mode==='hinge'){let [a,b,o,d]=m.hinge.map(screen);path([a,b,o,d],'#1a3f59',5);path([a,b,o],'#ffc269',2.8);path([o,d],'#58e7d6',2.8);label(b,b[0]-99,b[1]-44,'自分の肘','#924414');label(o,o[0]+30,o[1]+18,'前腕部','#16675e')}
+ if(cut){
+  let [a,b,z]=m.measure.map(screen);path([screen(m.cutEnd),b],'#ae4829',1.35,[3,3]);path([screen(m.measureBase),a],'#567381',1.2,[3,3]);path([a,z],'#567381',1.6,[4,4]);path([a,b],'#ae4829',3);for(let p of [a,b,z])dot(...p,4,'#94412a');
+  label(b,b[0]+25,b[1]-14,s.len+'％','#9b4429')
+ }
+ if(parts&&!s.quiz&&a&&m.pins[a]&&!only){
+  let p=screen(m.pins[a]);
+  if(s.spread>.04){let origin=screen(sub(m.pins[a],m.shift[a]));path([p,origin],'#935024',1.5,[5,4]);dot(...origin,3,'#935024')}
+  label(p,p[0]<W*.48?W-140:7,p[1]+(p[1]<H*.45?22:-45),partName(a,up),'#93401b')
+ }
+ if(onBody&&s.leftClose&&s.guide){
+  let h=m.hand,tip=screen(h.thumb.at(-1)),pinky=screen(h.digits[3][2]),sg=tip[0]<pinky[0];
+  label(tip,sg?6:W-63,max(54,tip[1]-48),'母指','#136866');
+  label(pinky,sg?W-63:6,pinky[1]-18,'小指','#305773')
+ }
+ if(onBody&&s.guide&&!s.leftClose){
+   let phase=q.pull*50;
+   for(let [pts,ty] of m.traces){
+    let p=pts.map(screen);path(p,'#142d3ddb',4);path(p,ty?'#c2a0ff':'#ffae3e',2.8);path(p,'#fff8da',1.85,[3,11],ty?q.latch*22:phase)
+   }
+   if(!s.close&&s.zoom<1.24){
+    let S=screen(m.shoulder),el=screen(m.joint);
+    label(S,S[0]<W*.5?S[0]-104:S[0]+22,max(54,S[1]-56),q.latch>.2?'肩を下げる':q.drive>.26?'肩を前へ':'肩甲帯','#136866');
+    if(up)label(el,el[0]<W*.5?el[0]-90:el[0]-95,el[1]+26,q.locked?'肘を固定':'肘は自由',q.locked?'#773ca1':'#27537a');
+   }
+ }
+ if(detail&&onBody&&detail.clientWidth>0){
+  const pt=m.hook,rot=PI/2-q.angle-q.elbow;
+  project(detail,m,{yaw:PI/2,pitch:0,roll:-rot,fast,only:[11,12,13,17,18],fit:arc(14,k=>plus(pt,[0,110*cos(tau*k)*sin(rot)+77*sin(tau*k)*cos(rot),-110*cos(tau*k)*cos(rot)+77*sin(tau*k)*sin(rot)]))})
+ }
+ return view
+}
+const root=document.getElementById('ot3'),$=id=>root.querySelector('#'+id),all=sel=>Array.from(root.querySelectorAll(sel));
+const E=(id,html)=>$(id).innerHTML=html,T=(id,txt)=>$(id).textContent=txt,show=(id,ok)=>$(id).hidden=!ok,press=(e,on)=>e.setAttribute('aria-pressed',String(!!on));
+const bn=(data,title,active,cls='')=>'<button '+data+' class="'+cls+'"'+(active===undefined?'':' aria-pressed="'+active+'"')+'>'+title+'</button>';
+const anchor=(url,t)=>'<a class="anchor" target="_blank" rel="noopener noreferrer" href="'+url+'">'+t+' ↗</a>';
+const nav=(i,t)=>bn('data-nav="'+i+'"',t,undefined,'jump');
+const titles=['目次','切断と断端長','義手の種類','部品の分解','ソケットと肘継手','ハーネスとケーブル','身体から義手へ','適合判定','筋電義手','操作訓練とADL','国試演習'];
+const subMenu=['','断端が何％残るかを測る','同じ前腕で4種類を比べる','金具を外して役割を答える','自分の肘と義手の振れ幅を比べる','内索と外筒の違いを追う','肩を動かして肘とフックを操作','開き切らない原因を探る','電極を選んでハンドを動かす','フックで円柱をつかむ','公式の原問と自作3択で復習'];
+const modes=['','cut','kind','parts','hinge','path','sim','fit','kind','adl','exam'];
+const num=x=>('0'+x).slice(-2);
+const S={chapter:6,mode:'sim',up:false,part:7,spread:.68,guide:true,zoom:1,close:false,moveX:0,moveY:0,yaw:.94,pitch:.065,t:.5,speed:1,elbow:65,force:1,slack:0,stiff:0,quiz:false,near:false,solo:false,leftClose:false,distal:false,len:40,cutUp:false,kind:0,double:true,view:0};
+let playing=false,last=0,anim=0,raf=0,vw,progress={},stored=false,partQuizID=0,stepFocus=-1;
+const key3='ot-book3-record-1';
+try{let q=JSON.parse(localStorage.getItem(key3)||'{}');if(q&&typeof q==='object')progress=q;stored=true}catch{}
+function save(){try{localStorage.setItem(key3,JSON.stringify(progress))}catch{stored=false}}
+const seq=()=>(S.mode==='sim'||S.mode==='path')&&S.up?[[0,'伸展'],[.245,'屈曲'],[.42,'固定'],[.65,'開く'],[.807,'閉じる'],[1,'解除']]:S.mode==='adl'?[[0,'開始'],[.34,'開く'],[.64,'挟む'],[.82,'握る'],[1,'運ぶ']]:S.mode==='hinge'?[[0,'伸展'],[.5,'途中'],[1,'屈曲']]:S.mode==='parts'?[[0,'組立'],[.5,'途中'],[1,'分解']]:[[0,'開始'],[.5,'開く'],[1,'閉じる']];
+function handDrive(){
+ if(!$('bodyInput'))return;
+ let arm=S.up,locked=arm&&state(S).locked;
+ let g=state(S).drive;
+ $('bodyInput').value=round(clamp(g)*100);
+ T('pullLab',g<.04?'緩む':g>.95?'大きく引く':'途中');
+ if(arm)all('[data-work]').forEach(b=>press(b,(b.dataset.work==='1')===locked))
+}
+const pos=()=>S.mode==='parts'?S.spread:S.t;
+const track=n=>{if(S.mode==='parts')S.spread=n;else S.t=n};
+function preset(){
+ Object.assign(S,{zoom:1,moveX:0,moveY:0,near:false,solo:false,close:false,leftClose:false,view:0,yaw:S.mode==='parts'?1.04:S.mode==='kind'?1.44:S.mode==='hinge'?1.35:.94,pitch:S.mode==='kind'?-.33:.06})
+}
+function moveTop(){const e=$('bar'),r=e.getBoundingClientRect();if(r.top<0||r.top>180)e.scrollIntoView({block:'start'})}
+function navTo(i,scroll=true){
+ pause();changed=false;S.chapter=i;S.mode=modes[i];show('book3',i!==0);show('index3',!i);show('lab',i>0&&i<10);show('lesson3',i>0&&i<10);show('quiz3',i===10);$('chapterSel').value=i;
+ all('#bar button').forEach(b=>press(b,+b.dataset.nav===i));
+ if(i===0){E('index3','<h2>どこから学ぶ？</h2><div class="indexgrid">'+titles.slice(1).map((name,i)=>bn('data-nav="'+(i+1)+'"','<span class="num">'+num(i+1)+'</span><span>'+name+'<span class="small">'+subMenu[i+1]+'</span></span>')).join('')+'</div>')}
+ else if(i===10)listExam();
+ else{
+  Object.assign(S,{up:i===7||([3,5,6].includes(i)&&S.up),quiz:false,force:1,slack:0,stiff:0,guide:true,elbow:i===7?90:65,t:i===9?.81:i===4?.9:i===8?.5:.5,kind:i===8?3:0,spread:.76,part:i===3?7:1,double:true});
+  if(i===6&&S.up)S.t=.65;
+  if(i===5)S.up=false;
+  preset();lesson(i);layout()
+ }
+ if(scroll)moveTop()
+}
+function lesson(i){
+ let data=notes[i-1],qs=exams.map((q,k)=>q[5]===i?askBtn(k):'').join('');
+ E('lesson3','<div class="cap">解剖・運動学と結びつける</div><h2>'+data.lead+'</h2><div class="facts">'+data.rows.map(a=>'<div class="fact"><b>'+a[0]+'</b>'+a[1]+'</div>').join('')+'</div><div class="note"><b>国試での見分け方　</b>'+data.trap+'</div><details><summary>この章の出典</summary>'+data.refs.map(([a,u])=>anchor(u,a)).join('<br>')+'</details><h3>関連する過去問</h3><div class="qList">'+qs+'</div>'+nav(i+1,'次の章へ　'+num(i+1)+'　'+titles[i+1]+' ›'))
+}
+function stageTitle(){
+ let q=state(S),c=S.chapter,n=S.t;
+ if(c===1){
+  let v=S.len,up=S.cutUp,cls=up?(v<30?'肩義手を検討する範囲':v<50?'上腕短断端':v<90?'上腕標準断端':'上腕長断端'):v<35?'前腕極短断端':v<55?'前腕短断端':v<80?'前腕中断端（標準断端）':'前腕長断端';
+  return ['断端長の割合',cls+'　残存 '+v+'％','非切断側を25 cmとした例。'+(v*.25).toFixed(2).replace(/0$/,'')+' cm ÷ 25 cm × 100 ＝ '+v+'％。']
+ }
+ if(c===2)return ['前腕義手',notes[1].rows[S.kind][0],['外観と長さを補う。','荷物を掛ける曲鈎の例。','肩の運動で開くフックの例。','筋電位を信号に電動でハンドを開閉する例。'][S.kind]];
+ if(c===3)return [S.quiz?'部品テスト':S.solo?'単独表示':'部品をタップ',S.quiz?'「'+partName(partQuizID,S.up)+'」はどこ？':partName(S.part,S.up),S.quiz?'模型の部品をタップ。細かい部品は分解してから探そう。':partInfo[S.part]];
+ if(c===4)return ['肘の動き',S.double?'倍動肘ヒンジの原理':'増幅なしの比較用モデル',S.double?'短い前腕断端が動くと、その先の前腕部がさらに曲がる。':'残った肘の角度だけ前腕部が動く。条件を切り替えて手先の位置を比べよう。'];
+ if(c===8)return ['電動ハンド',q.open>.5?'開く信号　橈側手根伸筋群':'閉じる信号　尺側手根屈筋',q.open>.5?'手関節を背屈する筋の信号でハンドを開く例。':'掌屈・尺屈する筋の信号でハンドを閉じる例。'];
+ if(c===9)return ['円柱の把持',n<.28?'① 肩を前へ':n<.64?'② 開いたまま位置を合わせる':n<.82?'③ 牽引を緩める':'④ 円柱を支えて運ぶ',n<.28?'ケーブルを引き、円柱の太さよりも大きくフックを開く。':n<.64?'円柱とフックの相対位置を合わせる。固定鈎と可動鈎の間を見よう。':n<.82?'ゴムがフックを閉じる。円柱に触れたところで止まる。':'前腕義手では自分の肘で運べる。肩を前に出しすぎるとフックが再び開く。'];
+ if(c===7)return ['肘を固定した例',S.force<1?'肩甲帯の引きが弱い':S.slack?'ケーブルにたるみ':S.stiff?'ゴムの抵抗が大きい':'基本条件',S.force<1?'牽引量の不足を表現。反対側の肩甲帯が力を出せるかも確認する。':S.slack?'たるみが取れるまでレバーに動きが伝わらない。開始からゆっくり再生しよう。':S.stiff?'同じ努力を想定すると開きにくくなる。ゴムが強いほど閉じる力は大きい。':'フックの開き幅を観察し、条件を一つずつ変えて比べよう。'];
+ if(c===5)return ['内索を透視',S.up?'上腕義手の複式':'前腕義手の単式',S.up?'主ケーブルは肘の前で露出する。紫はロック専用の別の線。':'肘をまたぐ外筒の中を内索が滑る。外筒の両端をどの部品が支えるか確かめよう。'];
+ if(S.up){
+  if(n<.02)return ['複式','肘の固定を解除した状態','橙の主ケーブルで肘を曲げ、紫のケーブルで固定する。'];
+  if(n<.25)return ['複式','① 主ケーブルで肘を曲げる','肩甲骨を外転し、肩関節を屈曲。肘は自由なので前腕部が持ち上がる。'];
+  if(n<.46)return ['複式','② 角度を保って肘を固定','肩甲骨を下げ、上腕を少し外へ開いて後ろに引く。紫のロック用ケーブルを引くと肘が固定される。'];
+  if(n<.66)return ['複式','③ 主ケーブルでフックを開く','再び肩を前へ出す。肘は固定されているので、今度は可動鈎が動く。'];
+  if(n<.81)return ['複式','④ 牽引を緩めて閉じる','肘は固定したまま。根元のゴムが可動鈎を引き戻す。'];
+  return ['複式','⑤ ロックを解除して下ろす','もう一度ロック用ケーブルを引く。解除後は前腕部の重さを利用して肘を伸ばす。']
+ }
+ return ['単式',n<.05?'① 自分の肘で位置を決める':n<.48?'② 肩を前に出す':n<.56?'③ フックが開く':'④ 牽引を緩めて閉じる',n<.05?'肩を前に出す前はゴムの力でフックが閉じている。':n<.48?'肩甲骨外転と肩関節屈曲でハーネスを介して内索を引く。':n<.56?'内索がレバーを引き、可動鈎が固定鈎から離れる。肘は自分の筋で保つ。':'主ケーブルの牽引が緩むと、根元のゴムでフックが閉じる。']
+}
+function render(fast=false){
+ let c=S.chapter;if(!c||c===10)return;
+ vw=paint($('main3'),S,fast,$('seeHook').hidden?null:$('detail3'));
+ let q=state(S),[tag,hd,ex]=stageTitle();
+ let direction=abs(cos(S.yaw))<.12?'側面':cos(S.yaw)>0?(abs(sin(S.yaw))<.10?'背面':'背面寄り'):(abs(sin(S.yaw))<.10?'正面':'正面寄り');
+ const body=[5,6,7,9].includes(c);
+ T('tag3',body?(S.leftClose?('本人の左手　/　'+(sin(S.yaw)>.64?'手掌側':sin(S.yaw)<-.64?'手背側':cos(S.yaw)>0?'小指側':'母指側')):('右義手　/　'+direction)):(c===8?'右前腕義手':c===1?'右側　/　'+tag:tag));let msg='<b>'+hd+'</b><br>'+ex;
+ if($('output3').innerHTML!==msg)E('output3',msg);
+ $('tm3').value=round((c===1?S.len/100:pos())*1000);$('tm3').setAttribute('aria-valuetext',c===1?S.len+'％':hd);
+ if(!$('seeHook').hidden){
+ let value=q.open<.024?'閉じた状態':q.grab&&S.t>=.81?'円柱を保持':q.open<.91?'一部開く':'大きく開く';
+ let txt='<b>'+value+'</b>'+(q.up?(q.locked?'肘は固定':'肘は自由'):'随意開き式')+'<br>赤いゴムで閉じる';
+ if($('hookInfo').innerHTML!==txt)E('hookInfo',txt)
+ }
+ all('#stops3 button').forEach(b=>press(b,abs(pos()-Number(b.dataset.stop))<.012));
+ if($('len3'))T('len3',S.len+'％');
+ if($('spread3'))T('spread3',round(S.spread*100)+'％ 分解');
+ if($('motion3')){let h=q.latch>.28?'下制・伸展':q.drive>.15?'外転・屈曲':'牽引を緩める';T('motion3',h);T('hinge3',q.up?q.locked?'固定':q.flex>.1?'屈曲中':'自由':'自分の肘');T('tip3',q.open<.03?'閉じる':q.open>.9?'開大':'一部開く')}
+ if(c===6)handDrive();
+ if(c===8)all('[data-muscle]').forEach(b=>press(b,(q.open>.5)===(b.dataset.muscle==='1')))
+}
+function schedule(fast=false){if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=0;render(fast)})}
+function pause(){playing=false;cancelAnimationFrame(anim);anim=0;T('run3',S.mode==='parts'?S.spread>.99?'組み立て':'自動分解':'▶ 再生')}
+function play(){
+ if(playing){pause();render();return}
+ const to=S.mode==='parts'&&pos()>.99?0:1;
+ if(pos()>.989&&to===1)track(0);
+ playing=true;last=0;T('run3','Ⅱ 停止');
+ function tick(ts){
+  if(!playing)return;
+  if(!last)last=ts;
+  let dt=min(140,ts-last);last=ts;
+  let duration=S.mode==='parts'?2300:S.mode==='hinge'?3100:S.up&&S.mode!=='fit'?10700:S.mode==='adl'?7500:5200;
+  track(clamp(pos()+S.speed*dt*(to?1:-1)/duration));
+  render(true);
+  if(pos()===to){pause();render()}else anim=requestAnimationFrame(tick)
+ }
+ anim=requestAnimationFrame(tick)
+}
+function controls(items,index,attr){return items.map((t,i)=>bn('data-'+attr+'="'+i+'"',t,index===i)).join('')}
+function layout(){
+ let c=S.chapter,up=S.up,parts=c===3;
+ const lhs=[5,6,7,9].includes(c);show('left3',lhs);T('left3',S.leftClose?'全体に戻る':'左手を確認');press($('left3'),S.leftClose);
+ show('seeHook',lhs);show('playbar',![1,2,8].includes(c));
+ show('lines3',[3,5,6,7,9].includes(c));
+ $('stage').classList.toggle('big',parts);
+ T('speed3',S.speed+'倍');T('zoom3',S.near||S.close||S.zoom>1.1?'全体':'拡大');
+ T('lines3',parts?'単独':S.leftClose?'指の名':'経路');press($('lines3'),parts?S.solo:S.guide);$('lines3').disabled=parts&&S.quiz;
+ E('which',c===1?controls(['前腕切断','上腕切断'],+S.cutUp,'cut'):c===2?controls(['装飾用','作業用','能動','筋電'],S.kind,'kind'):c===4?controls(['増幅なし','倍動肘ヒンジ'],+S.double,'double'):[3,5,6].includes(c)?controls(['前腕義手','上腕義手'],+up,'arm'):c===7?controls(['基本','肩甲帯','たるみ','ゴム'],S.force<1?1:S.slack?2:S.stiff?3:0,'fault'):c===8?controls(['閉じる筋','開く筋'],S.t===.5?1:0,'muscle'):'');
+ E('stops3',[1,2,8].includes(c)?'':seq().map(([q,lab])=>bn('data-stop="'+q+'"',lab)).join(''));
+ $('tm3').setAttribute('aria-label',parts?'分解の程度':'再生する位置');
+ T('hint3',S.leftClose?'左の母指は体の前方を向く。手掌側と手背側を切り替えて、指先が体幹側に曲がることを確認しよう。':parts?'ドラッグで回転。部品をタップして選択。':'指で回して観察。拡大したら2本指で位置を調整。');
+ $('main3').setAttribute('aria-label',S.leftClose?'左手の拡大。指先は手掌側に屈曲。':titles[c]+'の回転模型。視点ボタンでも向きを変更できる。');
+ let tools='',link='';
+ if(parts){
+  let ids=partSet(up);
+  tools='<div class="line"><b id="spread3"></b>'+bn('data-test="1"',S.quiz?'図鑑に戻る':'部品テスト',S.quiz)+'</div>';
+  if(S.quiz)tools+='<div id="result3" role="status" class="small">正しい部品を探そう。</div>'+bn('data-newtest="1"','次の部品へ',undefined,'block');
+  else tools+='<div class="pair">'+ids.map(i=>bn('data-part="'+i+'"',partName(i,up),i===S.part)).join('')+'</div><div class="small">選択部を橙で表示。点線は組み付け位置の目安。</div>';
+  link=nav(6,'組み立てて操作を見る ›')+(S.quiz?'':askBtn(exams.findIndex(q=>kOf(q)===([11,12,17].includes(S.part)?'48b6':S.up?'61a7':'60a33'))))
+ }else if(c===1){
+  tools='<div class="line"><label for="length3">残っている長さ</label><b id="len3"></b></div><input id="length3" type="range" min="15" max="98" step="1" value="'+S.len+'"><p class="small">赤い線が断端長。点線の先は非切断側の計測点と同じ位置。図は長さの比を示す模式図。</p>';
+  link=(S.cutUp?'肩峰から上腕骨外側上顆まで':'上腕骨外側上顆から橈骨茎状突起まで')+'を100％とする。'+nav(4,'使える肘の動きを見る ›')
+ }else if(c===2)link=nav([1,9,6,8][S.kind],['切断部位を確認','操作訓練を見る','フックを動かす','筋電信号を切り替える'][S.kind]+' ›');
+ else if(c===4)link='黄色は残存する上腕と前腕、緑は義手前腕部の方向。動きの違いを示すため、増幅の有無だけを切り替えた模式図。実際の継手の構造や角度は機種で異なる。'+nav(1,'前腕の断端長を確認する ›');
+ else if(c===8){tools=sectionFigure();link='橈側手根伸筋群と尺側手根屈筋の2か所を使い分ける例。断面は位置関係を示す模式図で、個々の筋境界は省略。'}
+ else{
+  tools='<div class="small">橙は主ケーブル'+(up?'、紫はロック用。':'。')+'「経路」で内部の走行も表示。</div>';
+  tools+='<div class="note"><div class="line">肩の操作<b id="motion3"></b></div><div class="line">肘<b id="hinge3"></b></div><div class="line">フック<b id="tip3"></b></div></div>';
+  if(c===6){
+   tools+='<div id="bodyControl"><h3>肩の動きを自分で変える</h3>'+(up?'<div class="seg">'+controls(['肘を自由に','肘を固定'],+state(S).locked,'work')+'</div>':'')+'<div class="line"><label for="bodyInput">肩を前へ出す</label><b id="pullLab"></b></div><input id="bodyInput" type="range" min="0" max="100" step="1"><div class="small">左に戻すと牽引が緩む。'+(up?'「肘を固定」では屈曲位から開始。':'肩甲骨外転と肩関節屈曲を組み合わせた例。')+'</div></div>'
+  }
+  if(c===7||(!up&&c!==9))tools+='<div class="line"><label for="angle3">'+(c===7?'固定する肘の角度':'自分の肘の屈曲角度')+'</label><b id="deg3">'+S.elbow+'°</b></div><input type="range" min="10" max="105" step="5" id="angle3" value="'+S.elbow+'">';
+  if(c===7)link='まず「開く」で止め、基本条件から別の条件へ。各条件は原因を切り分ける例。角度変更は姿勢の観察用で、力や開き幅の実測値を予測するものではない。';
+  else if(c===9)link='円柱を挟むときは手先具の拡大図で、ゴムと可動鈎を追おう。円柱を近づける側の手は省略。';
+  else if(c===5)link='ハウジングの中では、内索だけが滑る。「分解 3D」で内索と外筒を分けて見よう。'+nav(3,'外筒の固定部を探す ›');
+  else link=up?'「屈曲」と「開く」を交互に押す。同じ主ケーブルを引いても、肘の固定で動く部位が変わる。':'「開く」で止めて肘の角度を動かす。自分の肘の動きと、フックを開く操作を区別しよう。'+nav(7,'開かない原因を考える ›')
+ }
+ E('tools3',tools);E('link3',link);
+ if($('bodyInput'))$('bodyInput').oninput=e=>{
+  pause();changed=true;let g=+e.target.value/100,lo=0,hi=1;
+  for(let i=0;i<15;i++){let v=(lo+hi)/2;if(smooth(v)>g)hi=v;else lo=v}
+  let m=g===0?0:g===1?1:(lo+hi)*.5;
+  S.t=S.up?(state(S).locked?.46+.17*m:.02+.22*m):.05+.43*m;schedule()
+ };
+ if($('length3'))$('length3').oninput=e=>{S.len=+e.target.value;schedule()};
+ if($('angle3'))$('angle3').oninput=e=>{S.elbow=+e.target.value;T('deg3',S.elbow+'°');schedule()};
+ pause();schedule()
+}
+function sectionFigure(){
+ const ext=S.t===.5,hi='#b23b31',off='#d89d89',mirror=S.distal?1:0,px=x=>mirror?320-x:x;
+ const textAt=(x,y,label)=>'<text x="'+px(x)+'" y="'+y+'">'+label+'</text>';
+ let textView=mirror?'手先から肘を見る':'肘から手先を見る';
+ let field='<g'+(mirror?' transform="translate(320 0) scale(-1 1)"':'')+'>';
+ let electrode=ext?'translate(65 59) rotate(-42)':'translate(253 151) rotate(-48)';
+ return '<div class="cap">右前腕の横断面　'+textView+'</div>'+
+ '<svg class="slice" viewBox="0 0 320 219" role="img" aria-label="右前腕を'+textView+'。上が背側、下が掌側。橈側は画面'+(mirror?'右':'左')+'。">'+
+ field+'<ellipse cx="160" cy="108" rx="112" ry="76" fill="#e9bdad" stroke="#a66f57" stroke-width="1.5"/>'+
+ '<ellipse cx="160" cy="108" rx="102" ry="68" fill="#fbe3d6"/>'+
+ '<g fill="#d5b9b4" stroke="#fff5ef" stroke-width="2"><ellipse cx="112" cy="136" rx="43" ry="26"/><ellipse cx="164" cy="154" rx="48" ry="23"/><ellipse cx="171" cy="123" rx="38" ry="19"/><ellipse cx="162" cy="70" rx="44" ry="27"/><ellipse cx="224" cy="76" rx="23" ry="12" transform="rotate(21 224 76)"/></g>'+
+ '<g stroke="white" stroke-width="2" fill="'+(ext?hi:off)+'"><ellipse cx="80" cy="97" rx="17" ry="26" transform="rotate(22 80 97)"/><ellipse cx="105" cy="69" rx="24" ry="15" transform="rotate(-34 105 69)"/></g>'+
+ '<ellipse cx="231" cy="135" rx="30" ry="18" transform="rotate(-34 231 135)" fill="'+(!ext?hi:off)+'" stroke="white" stroke-width="2"/>'+
+ '<g fill="#fffcdf" stroke="#9d7544" stroke-width="2"><ellipse cx="118" cy="104" rx="22" ry="17"/><ellipse cx="211" cy="96" rx="19" ry="16"/></g>'+
+ '<g transform="'+electrode+'"><rect x="-16" y="-6" width="32" height="12" rx="3" fill="#14695f"/><path stroke="#fff" stroke-width="2" d="M-8 -3v6M0 -3v6M8 -3v6"/></g></g>'+
+ '<g text-anchor="middle" font-size="13" fill="currentColor">'+textAt(160,20,'背側')+textAt(160,206,'掌側')+textAt(23,110,'橈側')+textAt(297,110,'尺側')+'<g fill="#374550">'+textAt(118,109,'橈骨')+textAt(211,101,'尺骨')+'</g></g></svg>'+
+ '<div class="seg">'+controls(['肘から見る','手先から見る'],mirror,'axis')+'</div><div class="small">背側を上にそろえた。反対から見ると橈骨と尺骨の見える位置が入れ替わる。</div>'+
+ '<div class="seg">'+controls(['尺側手根屈筋','長・短橈側手根伸筋'],ext?1:0,'muscle')+'</div><div class="small">赤は選択した筋、緑は電極の例。</div>'
+}
+let changed=false;
+function resetMotion(){
+ changed=false;Object.assign(S,{force:1,slack:0,stiff:0,kind:S.chapter===8?3:0,t:S.chapter===9?.81:S.up&&S.mode!=='fit'?.65:.5,spread:.76,guide:true,quiz:false,elbow:S.chapter===7?90:65,double:true,len:40,cutUp:false});
+ preset();layout()
+}
+function testPart(id){
+ let ok=id===partQuizID;
+ let el=$('result3');el.className=ok?'ok reason':'err reason';el.textContent=ok?'正解。'+partInfo[id]:'そこは'+partName(id,S.up)+'。'+partName(partQuizID,S.up)+'をもう一度探そう。';
+ if(ok){S.part=id;S.quiz=false;layout();el=$('result3');$('tools3').insertAdjacentHTML('afterbegin','<div class="ok reason" role="status">正解。'+partName(id,S.up)+'を選べた。'+bn('data-newtest="1"','次の部品へ',undefined,'block')+'</div>')}
+}
+function newTest(){
+ let ids=partSet(S.up);let old=ids.indexOf(partQuizID);partQuizID=ids[(old+1+floor(Math.random()*(ids.length-1)))%ids.length];
+ S.quiz=true;S.part=0;S.spread=1;preset();layout()
+}
+function choosePart(id){
+ if(!partSet(S.up).includes(id)||S.mode!=='parts')return;
+ if(S.quiz){testPart(id);return}
+ S.part=id;S.moveX=S.moveY=0;layout()
+}
+const main=$('main3'),touches=new Map();let travel=0,pinch=false;
+main.addEventListener('pointerdown',e=>{
+ if(!touches.size){travel=0;pinch=false}
+ main.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size>1)pinch=true
+});
+main.addEventListener('pointermove',e=>{
+ if(!touches.has(e.pointerId))return;
+ let p=touches.get(e.pointerId),v=[e.clientX,e.clientY],dx=v[0]-p[0],dy=v[1]-p[1];
+ travel+=abs(dx)+abs(dy);
+ if(touches.size===2){
+  let other=Array.from(touches.entries()).find(a=>a[0]!==e.pointerId)[1];
+  S.zoom=clamp(S.zoom*Math.hypot(...sub(v,other))/max(1,Math.hypot(...sub(p,other))),.8,3.8);
+  S.moveX=clamp(S.moveX+dx*.5,-main.clientWidth*.8,main.clientWidth*.8);
+  S.moveY=clamp(S.moveY+dy*.5,-main.clientHeight*.8,main.clientHeight*.8);T('zoom3','全体')
+ }else if(!pinch){S.yaw-=dx*.011;S.pitch=clamp(S.pitch+dy*.009,-1.45,1.45)}
+ touches.set(e.pointerId,v);schedule(true)
+});
+function endDrag(e){
+ if(!touches.has(e.pointerId))return;touches.delete(e.pointerId);
+ if(e.type==='pointerup'&&!pinch&&travel<8&&vw&&S.mode==='parts'){
+   let p=main.getBoundingClientRect(),id=vw.hit(e.clientX-p.left,e.clientY-p.top);if(id)choosePart(id)
+ }
+ if(!touches.size)schedule()
+}
+for(let name of ['pointerup','pointercancel','lostpointercapture'])main.addEventListener(name,endDrag);
+$('chapterSel').onchange=e=>navTo(+e.target.value);
+$('prev').onclick=()=>navTo(S.chapter-1);
+$('next').onclick=()=>navTo(S.chapter%10+1);
+$('run3').onclick=()=>{
+ if(!playing&&!changed)track(0);
+ changed=true;play()
+};
+$('speed3').onclick=()=>{S.speed=S.speed===1?.5:1;T('speed3',S.speed+'倍')};
+$('tm3').oninput=e=>{changed=true;track(+e.target.value/1000);pause();schedule(true)};
+$('tm3').onchange=()=>schedule();
+$('turn3').onclick=()=>{S.view=(S.view+1)%4;S.yaw=(S.leftClose?[1.45,0,-1.35,PI]:[.94,PI/2,0,PI])[S.view];S.pitch=0;S.moveX=S.moveY=0;schedule()};
+$('left3').onclick=()=>{let left=!S.leftClose;pause();preset();S.leftClose=left;if(left){S.guideBefore=S.guide;S.guide=true;S.yaw=1.45;S.pitch=.02}else S.guide=S.guideBefore??true;layout()};
+$('reset3').onclick=resetMotion;
+$('lines3').onclick=()=>{
+ if(S.mode==='parts'){S.solo=!S.solo;S.near=false;S.zoom=1;S.moveX=S.moveY=0;layout()}else{S.guide=!S.guide;press($('lines3'),S.guide);schedule()}
+};
+$('zoom3').onclick=()=>{
+ if(S.leftClose){S.zoom=S.zoom===1?1.27:1;S.moveX=S.moveY=0}
+ else if(S.close||S.near||S.zoom!==1){S.close=S.near=false;S.zoom=1;S.moveX=S.moveY=0}
+ else if(S.mode==='parts'&&!S.quiz&&!S.solo)S.near=true;
+ else if([5,6,7,9].includes(S.chapter))S.close=true;
+ else S.zoom=1.6;
+ T('zoom3',S.close||S.near||S.zoom!==1?'全体':'拡大');schedule()
+};
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;let d=b.dataset;
+ if('nav'in d){navTo(+d.nav);return}
+ if('arm'in d){S.up=!!+d.arm;S.part=7;S.quiz=false;S.t=S.up?.65:.5;changed=false;preset();layout();return}
+ if('kind'in d){S.kind=+d.kind;preset();layout();return}
+ if('double'in d){S.double=!!+d.double;layout();return}
+ if('cut'in d){S.cutUp=!!+d.cut;preset();layout();return}
+ if('axis'in d){S.distal=!!+d.axis;layout();return}
+ if('muscle'in d){S.t=+d.muscle?.5:0;layout();return}
+ if('stop'in d){changed=true;track(+d.stop);pause();schedule();return}
+ if('fault'in d){let fault=+d.fault;Object.assign(S,{force:fault===1?.46:1,slack:fault===2?.39:0,stiff:fault===3?1:0,t:.5});changed=false;layout();return}
+ if('work'in d){pause();changed=true;S.t=+d.work?.46:.02;schedule();return}
+ if('part'in d){choosePart(+d.part);if(main.getBoundingClientRect().top<0)main.scrollIntoView({block:'start'});return}
+ if('test'in d||'newtest'in d){if(S.quiz&&'test'in d){S.quiz=false;S.part=7;layout()}else newTest();if(main.getBoundingClientRect().top<0)main.scrollIntoView({block:'start'});return}
+ if('clear'in d){if(b.dataset.clear==='sure'){progress={};save();T('clear3','記録を消去した');if(S.chapter===10)listExam()}else{b.dataset.clear='sure';T('clear3','もう一度押すと記録を消去')}return}
+ quizAction(d)
+});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>schedule()).observe(main);
+window.addEventListener('resize',()=>schedule());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const kOf=q=>q.slice(0,3).join(''),fmt=q=>'第'+q[0]+'回 '+(q[1]==='a'?'午前':'午後')+q[2],ans=k=>progress[k]===true?'正解':progress[k]===false?'再挑戦':'未回答';
+const books={'42a18':'https://www.mhlw.go.jp/topics/2007/04/dl/tp0427-2f.pdf#page=3','43a17':'https://www.mhlw.go.jp/topics/2008/04/dl/tp0418-7g.pdf','60b4':links[60][4]};
+const askBtn=i=>bn('data-q="'+i+'"','<span class="small">'+fmt(exams[i])+'　›</span>'+exams[i][4]);
+const filter3={year:0,ch:0,state:0},groupKey=i=>(qmode?'p':'q')+kOf(exams[i]);
+let pool=[],cur=0,qmode=0,pick=[],marked=false,page3=0;
+function listExam(){
+ if(S.chapter!==10)return;
+ let count=0,passed=0;
+ pool=exams.map((q,i)=>i).filter(i=>{let q=exams[i],st=progress[groupKey(i)];
+ if(st!==undefined)count++;if(st===true)passed++;
+ return (!filter3.year||q[0]===filter3.year)&&(!filter3.ch||q[5]===filter3.ch)&&(!filter3.state||(filter3.state===1?st===undefined:st===false))
+ });
+ let opt=(n,t,on)=>'<option value="'+n+'"'+(on?' selected':'')+'>'+t+'</option>';
+ if(page3*10>=pool.length)page3=0;
+ let first=page3*10;
+ E('quiz3','<h2>過去問から学ぶ '+exams.length+'問</h2><div class="seg">'+controls(['自作3択','公式の原問'],qmode,'qmode')+'</div><div class="small">'+(qmode?'厚労省の原問を別画面で開き、ここで番号を選んで採点。通信が必要。':'原問の論点に合わせた練習問題。選択肢や正答番号は原問と異なる。')+'</div><div class="line"><b>回答 '+count+' / '+exams.length+'</b><span>正解 '+passed+'　再挑戦 '+(count-passed)+'</span></div><div class="thin"><i style="width:'+100*count/exams.length+'%"></i></div>'+
+ '<div class="rowQ"><select id="year3" aria-label="試験回">'+opt(0,'全ての回',!filter3.year)+Array.from(new Set(exams.map(q=>q[0]))).map(n=>opt(n,'第'+n+'回',filter3.year===n)).join('')+'</select><select id="ch3" aria-label="関連章">'+opt(0,'全ての章',!filter3.ch)+titles.slice(1,10).map((a,j)=>opt(j+1,(j+1)+' '+a,filter3.ch===j+1)).join('')+'</select></div>'+
+ '<div class="seg">'+controls(['全問','未回答','再挑戦'],filter3.state,'filter')+'</div><div class="line"><b>'+pool.length+'問</b>'+bn('data-all="1"','条件を解除')+'</div><div class="qList">'+pool.slice(first,first+10).map(i=>{let q=exams[i];return bn('data-q="'+i+'"','<span class="small">'+fmt(q)+'　'+ans(groupKey(i))+'</span>'+q[4])}).join('')+'</div>'+(pool.length===0?'<p>該当する問題はない。条件を変えてみよう。</p>':pool.length>10?'<div class="rowQ">'+bn('data-page="-1"'+(!first?' disabled':''),'前へ')+'<span>'+(page3+1)+' / '+ceil(pool.length/10)+'</span>'+bn('data-page="1"'+(first+10>=pool.length?' disabled':''),'次へ')+'</div>':''));
+ for(let [id,field] of [['year3','year'],['ch3','ch']])$(id).onchange=e=>{filter3[field]=+e.target.value;page3=0;listExam()}
+}
+function ask(i,stop=false){
+ if(S.chapter!==10){pool=exams.map((q,k)=>k).filter(k=>exams[k][5]===exams[i][5]);qmode=0;navTo(10,false);pool=exams.map((q,k)=>k).filter(k=>exams[k][5]===exams[i][5])}
+ cur=i;pick=[];marked=false;
+ let q=exams[i],k=kOf(q),l=links[q[0]],n=q[3].split('・').length,pdf=l[q[1]==='a'?0:1]+(q[10]?'#page='+q[10]:'');
+ E('quiz3','<div class="line">'+bn('data-list="1"','‹ 一覧へ')+'<b>'+fmt(q)+'</b></div><h2>'+q[4]+'</h2><div class="seg">'+controls(['自作3択','公式の原問'],qmode,'swap')+'</div>'+
+ (qmode?'<div class="reason">'+anchor(pdf,'厚生労働省の原問')+(books[k]?anchor(books[k],'図の別冊'):'')+'<div class="small">'+(q[10]?'PDFの'+q[10]+'ページ付近':'PDF先頭から問'+q[2]+'を探す')+'。別画面で問題を読み、戻って回答。</div></div><b>原問の番号を'+n+'つ選ぶ</b><div class="rowQ">'+[1,2,3,4,5].map(x=>bn('data-answer="'+x+'"',x,false)).join('')+'</div>'+bn('data-mark="1" id="mark3" disabled','採点する',undefined,'block act'):'<p>'+q[6]+'</p><div class="opts">'+q[7].map((a,j)=>bn('data-answer="'+j+'"',String.fromCharCode(65+j)+'　'+a,undefined,'opt')).join('')+'</div>')+
+ '<div id="answer3" aria-live="polite"></div><div class="rowQ">'+bn('data-another="-1"'+(pool.indexOf(i)<=0?' disabled':''),'前の問題')+bn('data-another="1"'+(pool.indexOf(i)+1>=pool.length?' disabled':''),'次の問題')+'</div>'+nav(q[5],'第'+q[5]+'章　'+titles[q[5]]+'を復習 ›'));
+ if(!stop)moveTop()
+}
+function mark(){
+ let q=exams[cur],right=qmode?q[3].split('・').map(Number):[q[8]],pass=right.length===pick.length&&right.every(k=>pick.includes(k));
+ marked=true;progress[groupKey(cur)]=pass;save();
+ let feedback=pass?'正解':'もう一度確認';
+ all('#quiz3 [data-answer]').forEach(b=>{let j=+b.dataset.answer;b.disabled=true;press(b,false);b.classList.toggle('ok',right.includes(j));b.classList.toggle('err',!right.includes(j)&&pick.includes(j))});
+ if(qmode)$('mark3').disabled=true;
+ E('answer3','<div class="answerQ '+(pass?'ok':'err')+'"><b>'+feedback+'　'+(qmode?'公式正答 '+q[3]:'正答 '+String.fromCharCode(65+q[8]))+'</b><p>'+(qmode?'上の「自作3択」で関連する考え方を復習できる。':q[9])+'</p>'+(qmode?anchor(links[q[0]][2],'厚労省の正答表'):'')+bn('data-retry="1"','解き直す',undefined,'block')+'</div>')
+}
+function quizAction(d){
+ if('q'in d)ask(+d.q);
+ if('swap'in d){qmode=+d.swap;ask(cur,true)}
+ if('retry'in d)ask(cur);
+ if('answer'in d&&!marked){
+  let n=+d.answer;
+  if(!qmode){pick=[n];mark();return}
+  let required=exams[cur][3].split('・').length;
+  if(pick.includes(n))pick=pick.filter(a=>a!==n);else{if(pick.length===required)pick.shift();pick.push(n)}
+  all('#quiz3 [data-answer]').forEach(b=>press(b,pick.includes(+b.dataset.answer)));
+  $('mark3').disabled=pick.length!==required
+ }
+ if('mark'in d&&!marked)mark();
+ if('another'in d){let j=pool.indexOf(cur)+Number(d.another);if(pool[j]!==undefined)ask(pool[j])}
+ if('list'in d){listExam();moveTop()}
+ if('page'in d){page3+=Number(d.page);listExam();moveTop()}
+ if('all'in d){Object.assign(filter3,{year:0,ch:0,state:0});page3=0;listExam()}
+ if('filter'in d){page3=0;filter3.state=+d.filter;listExam()}
+ if('qmode'in d){qmode=+d.qmode;page3=0;listExam()}
+}
+E('chapterSel',titles.slice(1).map((a,i)=>'<option value="'+(i+1)+'">第'+(i+1)+'章　'+a+'</option>').join(''));
+E('info3','<p>右上肢の一例を教材用に単純化した。分解方向や部品の比率、肩や肘の角度、牽引の強さ、開閉量は仕組みを確認するための表現。製作・処方・個々の訓練に使う値ではない。図中の橙の線は経路の理解を優先し、奥にある内索も透視する。</p><p>第41〜61回の作業療法士国家試験から、義手・上肢切断を中心に、断端・幻肢や自助具など関連問題を含めて選定した。原問と公式正答は厚生労働省のPDFで参照。自作3択は各論点の復習用。</p>'+
+ anchor('https://www.oandplibrary.org/alp/chap06-02.asp','ハーネスと制御機構')+anchor('https://www.oandplibrary.org/reference/uclamanual/UCLA-03.pdf#page=15','操作部品の構成')+anchor('https://www.jstage.jst.go.jp/article/jspo/29/4/29_227/_pdf/-char/ja#page=4','上腕能動義手の操作')+anchor('https://jspo.jp/sosiki/gisyutekigouC-2.pdf','前腕義手の検査表')+anchor('https://jspo.jp/sosiki/gisyutekigouC-1.pdf','上腕義手の検査表')+'<p>各章末にも出典を掲載。'+(stored?'直近の正誤をこのブラウザ内に記録。':'記録はこの画面を開いている間のみ。')+'端末間での同期はない。</p>'+bn('id="clear3" data-clear="ask"','このノートの記録を消す'));
+navTo(6,false);
+})();
+</script></body></html>

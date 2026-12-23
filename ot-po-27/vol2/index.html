@@ -1,0 +1,2056 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>義肢装具 第2巻｜上肢装具・スプリント｜作業療法士国家試験ノート</title><style>
+body{margin:0;padding:0 clamp(10px,3.5vw,32px) max(16px,env(safe-area-inset-bottom));background:white;-webkit-text-size-adjust:100%}
+#otv2{--sea:#086b65;--ink:#1a3544;--muted:#4b6671;--borderot:#d7e3e3;--ice:#edf7f4;--terra:#a64624;--warm:#fff3e8;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.73 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;max-width:1120px;margin:0 auto;letter-spacing:.008em;font-feature-settings:"palt" 0;overflow-wrap:anywhere;isolation:isolate;text-align:left}
+#otv2 *{box-sizing:border-box}
+#otv2 :is(h1,h2,h3,h4,p,ul,ol,dl,dd,figure){padding:0;margin:0}
+#otv2 :is(button,select,input){font:inherit;color:inherit;letter-spacing:inherit;min-width:0;max-width:100%;margin:0}
+#otv2 :is(button,select,input[type=search]){border:1px solid var(--borderot);border-radius:11px;padding:9px 14px;background:#fff;line-height:1.42;min-height:46px;cursor:pointer;touch-action:manipulation}
+#otv2 button{font-size:15px;font-weight:600;transition:background .12s,color .12s}
+#otv2 button:active{background:#e3f4ef}
+#otv2 button[aria-pressed=true],#otv2 button.primary{background:var(--sea);color:#fff;border-color:var(--sea)}
+#otv2 button:disabled,#otv2 input:disabled{cursor:default;opacity:.53}
+#otv2 :focus-visible{outline:3px solid #ec9559;outline-offset:2px}
+#otv2 [hidden]{display:none!important}
+#otv2 a{color:var(--sea);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+#otv2 .brand,#otv2 .sectionhead,#otv2 .resulthead,#otv2 .between{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#otv2 .brand{justify-content:start;padding:19px 0 17px}
+#otv2 .sig{display:grid;place-items:center;background:var(--sea);color:white;width:50px;height:50px;border-radius:15px 15px 15px 4px;flex-shrink:0}
+#otv2 .vol,#otv2 .tag{font-size:13px;font-weight:650;display:inline-flex;padding:4px 10px;border-radius:7px;background:var(--ice);color:var(--sea);white-space:nowrap}
+#otv2 .vol{margin-left:auto;align-self:center;color:var(--terra);background:var(--warm)}
+#otv2 .mast{font-size:clamp(20px,3.4vw,28px);line-height:1.35;font-weight:740;letter-spacing:.016em}
+#otv2 .eyebrow,#otv2 #count,#otv2 .bookend,#otv2 .micro{font-size:12px;line-height:1.6;color:var(--muted);font-weight:600;letter-spacing:.045em}
+#otv2 #tabs{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--borderot);margin-bottom:16px}
+#otv2 #tabs button{background:none;border:0;border-radius:0;color:var(--muted);position:relative;padding:9px 0;min-height:51px}
+#otv2 #tabs button[aria-selected=true]{color:var(--sea);font-weight:750}
+#otv2 #tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:-1px;left:8%;right:8%;height:3px;background:var(--sea);border-radius:4px 4px 0 0}
+#otv2 .picker{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:9px;align-items:center;margin-bottom:14px}
+#otv2 .choose{position:relative;padding:0 22px 0 5px;line-height:1.3}
+#otv2 #count{color:var(--sea)}
+#otv2 #deviceTitle{font-size:clamp(17px,2.65vw,24px);font-weight:700;line-height:1.42}
+#otv2 .down{position:absolute;right:2px;top:14%;font-size:21px;color:var(--sea)}
+#otv2 #device{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+#otv2 .choose:focus-within{outline:2px solid var(--sea);border-radius:8px}
+#otv2 .arrow{border-radius:50%;font:500 29px/1 Arial;padding:0;color:var(--sea)}
+#otv2 .gridMain{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:26px;align-items:start}
+#otv2 .workbench{position:sticky;top:10px;border:1px solid var(--borderot);border-radius:20px;overflow:hidden;background:white}
+#otv2 .stage{background:radial-gradient(ellipse at 47% 44%,#fafefc,#e6f1f0);padding:10px 9px 9px}
+#otv2 .stage.bones{background:radial-gradient(ellipse at 48% 45%,#395262,#172e40);color:#fff}
+#otv2 .topline{display:flex;justify-content:space-between;align-items:center;padding:0 5px;font-size:12px;color:var(--muted)}
+#otv2 .state{font-weight:700;color:var(--sea)}
+#otv2 .bones :is(.topline,.state){color:#fff}
+#otv2 canvas{width:100%;height:clamp(302px,38vw,440px);display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#otv2 canvas:active{cursor:grabbing}
+#otv2 .viewrow,#otv2 .tools,#otv2 .controls,#otv2 .actions{display:flex;gap:7px;flex-wrap:wrap}
+#otv2 .viewrow{flex-wrap:nowrap;justify-content:center}
+#otv2 .viewrow button{flex:1 1 0;background:rgba(255,255,255,.88);color:#274b58;font-size:14px;border:1px solid rgba(126,166,170,.4);padding:7px 2px;min-height:44px}
+#otv2 .viewrow button[aria-pressed=true]{background:var(--ink);color:#fff}
+#otv2 .panel{padding:13px}
+#otv2 .seg{display:grid;background:#eff4f5;border-radius:13px;gap:4px;padding:4px}
+#otv2 .three{grid-template-columns:repeat(3,1fr)}
+#otv2 .seg button{border:0;background:none;padding:7px 0;color:#385764;min-height:44px}
+#otv2 .seg button[aria-pressed=true]{background:var(--sea);color:white}
+#otv2 .slideline{display:grid;grid-template-columns:auto 1fr 46px;gap:10px;align-items:center;margin:2px 0;font-size:14px;font-weight:650}
+#otv2 output{text-align:right;font-variant-numeric:tabular-nums}
+#otv2 input[type=range]{height:46px;touch-action:pan-y;cursor:pointer;width:100%;accent-color:var(--sea)}
+#otv2 .tools{gap:5px;display:grid;grid-template-columns:1.23fr .94fr 1fr .95fr}
+#otv2 .tools button{padding:6px 1px;font-size:14px;min-height:44px}
+#otv2 .tools button[aria-pressed=true]{background:var(--ice);color:var(--sea);border-color:#82bdb2}
+#otv2 .sub,#otv2 small,#otv2 .note{font-size:14px;color:var(--muted);line-height:1.65}
+#otv2 .sub{margin:5px 0 12px}
+#otv2 .lead{font-size:clamp(19px,2.5vw,23px);font-weight:700;line-height:1.56;margin:7px 0 10px}
+#otv2 .lesson-block{margin:16px 0}
+#otv2 h2{font-size:21px;line-height:1.5;letter-spacing:0}
+#otv2 h3{font-size:17px;line-height:1.5;font-weight:700;margin:0 0 5px;color:var(--sea)}
+#otv2 .basis{background:#f0f7f5;border-radius:15px;padding:15px;margin:16px 0}
+#otv2 .basis h3{margin-bottom:9px}
+#otv2 .chain{font-weight:700;font-size:15px;line-height:1.65;margin-bottom:10px}
+#otv2 .chain span{color:var(--sea);white-space:nowrap}
+#otv2 .hint{background:var(--warm);border-radius:12px;padding:13px 15px;margin:13px 0}
+#otv2 .hint h3,#otv2 .warn{color:var(--terra)}
+#otv2 .basis .prompt{font-weight:650;margin:10px 0 7px}
+#otv2 .basis .actions button{flex:1 1 115px;padding:8px 6px}
+#otv2 .answers{display:grid;gap:8px;margin:14px 0}
+#otv2 .answers button{text-align:left;display:flex;gap:10px;align-items:baseline;line-height:1.56;font-size:16px;font-weight:500;padding:13px}
+#otv2 button.good,#otv2 .good{background:#dcf3ec;color:#075e52;border-color:#70b1a8}
+#otv2 button.bad,#otv2 .bad{background:#fff0e9;color:#983515;border-color:#e49778}
+#otv2 .answers button:disabled,#otv2 button:is(.good,.bad):disabled{opacity:1}
+#otv2 .mark{font-weight:700;font-size:14px;display:inline-grid;place-items:center;min-width:26px;height:26px;background:#edf3f3;color:var(--ink);border-radius:50%}
+#otv2 .feedback:not(:empty){display:block;line-height:1.7;font-size:15px;padding:12px 0}
+#otv2 .blocklink{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;padding:12px;margin:7px 0;font-size:15px}
+#otv2 .blocklink i{font-style:normal;color:var(--sea)}
+#otv2 .link{padding:6px 0;color:var(--sea);background:none;border:0;font-weight:650;text-align:left}
+#otv2 .how{margin:18px 0;border-top:1px solid var(--borderot);font-size:14px}
+#otv2 summary{cursor:pointer;min-height:46px;padding:12px 0;font-size:15px;font-weight:600}
+#otv2 .how p{margin-bottom:12px}
+#otv2 .bookend{text-align:center;border-top:1px solid var(--borderot);padding:16px 0}
+#otv2 #pairs,#otv2 #past,#otv2 #cards{max-width:820px;margin:0 auto}
+#otv2 .pair{border-top:1px solid var(--borderot);padding:16px 0 7px}
+#otv2 .pair h3{color:var(--ink);font-size:18px}
+#otv2 .pairgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:9px}
+#otv2 .pairgrid button{display:block;text-align:left;font-weight:500;padding:10px;font-size:14px;line-height:1.6}
+#otv2 .pairgrid strong{display:block;color:var(--sea);font-size:15px;margin-bottom:3px}
+#otv2 .pairgrid canvas{height:156px;pointer-events:none;cursor:default;background:#f1f7f6;border-radius:8px;margin-bottom:10px}
+#otv2 .filters{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,.9fr) minmax(0,1fr);gap:8px;margin:14px 0 10px}
+#otv2 .filters :is(input,select){width:100%;font-size:16px}
+#otv2 .filters input{cursor:text}
+#otv2 .controls button{font-size:14px;flex:1 1 auto;min-height:44px;padding:7px 6px}
+#otv2 .resulthead{font-size:14px;color:var(--muted)}
+#otv2 .qrow{border:0;border-top:1px solid var(--borderot);border-radius:0;display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;padding:12px 3px;text-align:left;font-size:16px;line-height:1.55}
+#otv2 .qrow small{display:block;font-size:12px;font-weight:550}
+#otv2 .qrow span:last-child{flex-shrink:0;font-size:13px;padding:4px 7px;border-radius:6px}
+#otv2 .book{margin:12px 0;padding:15px;border:1px solid var(--borderot);border-radius:15px;background:#f6faf9}
+#otv2 .num{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:9px 0}
+#otv2 .num button{font-size:18px;padding:8px}
+#otv2 .titleline{font-size:18px;line-height:1.7;font-weight:650;margin:13px 0}
+#otv2 .progressot{height:7px;border-radius:6px;overflow:hidden;background:#deebea;margin:7px 0}
+#otv2 .progressot div{height:100%;background:var(--sea)}
+#otv2 .badgebar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:5px 0}
+#otv2 .badgebar small{font-size:13px}
+#otv2 .refrow{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center}
+#otv2 .refrow a,#otv2 #refs a{display:inline-block;min-height:43px;line-height:1.5;padding:10px 0}
+#otv2 .minihead{margin:17px 0 5px;font-weight:700;font-size:15px;color:var(--sea)}
+#otv2 .nextrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:12px 0}
+#otv2 .choice2 button{flex:1;min-height:55px;font-size:20px}
+#otv2 #cards .titleline{font-size:20px}
+#otv2 #refs{font-size:14px}
+#otv2 #refs h3{margin-top:16px}
+#otv2 .how .refslist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 15px}
+@media(max-width:780px){
+#otv2 .gridMain{display:block}
+#otv2 .workbench{position:static;margin-bottom:18px}
+#otv2 canvas{height:clamp(260px,75vw,384px)}
+#otv2 .filters{grid-template-columns:1fr 1fr}
+#otv2 #query{grid-column:1/-1}
+}
+@media(max-width:520px){
+#otv2 .brand{gap:8px;padding:11px 0 10px}
+#otv2 .sig{height:39px;width:39px;border-radius:12px 12px 12px 3px}
+#otv2 .sig svg{width:25px}
+#otv2 .vol{font-size:12px;padding:3px 6px}
+#otv2 .eyebrow{font-size:11px;letter-spacing:0}
+#otv2 .mast{font-size:19px}
+#otv2 #tabs{margin-bottom:10px}
+#otv2 #tabs button{font-size:14px;min-height:46px}
+#otv2 .picker{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;margin-bottom:10px}
+#otv2 .panel{padding:9px}
+#otv2 .workbench{border-radius:15px}
+#otv2 .stage{padding:7px}
+#otv2 .viewrow{gap:5px}
+#otv2 .seg button,#otv2 .tools button{font-size:14px}
+#otv2 .controls{gap:5px}
+#otv2 .controls button{font-size:13px;letter-spacing:0;padding:8px 4px}
+#otv2 .sectionhead{gap:5px;flex-wrap:wrap}
+#otv2 .sectionhead small{font-size:13px}
+#otv2 .slideline{gap:7px}
+#otv2 .pairgrid{gap:7px}
+#otv2 .pairgrid button{padding:8px}
+#otv2 .pairgrid canvas{height:137px}
+}
+@media(max-width:355px){#otv2 .vol{display:none}#otv2 .tools button{font-size:13px}#otv2 #tabs button{font-size:13px}#otv2 .controls button{font-size:12px}#otv2 .mast{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#otv2 *{transition:none!important}}
+#otv2 #layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:1px 0 7px}
+#otv2 #layers button{padding:4px 0;font-size:14px;display:flex;gap:4px;align-items:center;justify-content:center;min-height:44px;white-space:nowrap}
+#otv2 #layers button[aria-pressed=true]{color:#fff;background:#213c4b;border-color:#213c4b}
+#otv2 .bio-dot{font:700 13px/1 system-ui;letter-spacing:0;display:inline-grid;flex:none;place-items:center;width:21px;height:21px;border-radius:50%;color:#112735;box-shadow:inset 0 0 0 1px rgba(29,53,69,.12)}
+#otv2 #layers .bio-dot{width:17px;height:17px;font-size:12px}
+#otv2 .bio-opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:7px 0}
+#otv2 .bio-opts button{padding:4px 1px;min-height:44px;font-size:14px}
+#otv2 .bio-ch{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:14px;font-weight:650}
+#otv2 .bio-ch label{white-space:nowrap}
+#otv2 #pathName{font-size:16px;padding:8px 4px;flex:1;min-width:0}
+#otv2 #pathLegend{margin:6px 0 0}
+#otv2 #pathLegend button{width:100%;text-align:left;line-height:1.45;border:0;border-radius:0;border-bottom:1px solid var(--borderot);display:grid;grid-template-columns:23px 1fr auto;gap:7px;align-items:center;font-size:14px;padding:6px 4px;min-height:44px}
+#otv2 #pathLegend button[aria-pressed=true]{background:var(--ice);color:var(--sea)}
+#otv2 #pathLegend small{font-size:12px;color:var(--sea)}
+#otv2 .bio-help{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0}
+#otv2 .bio-purpose{font-size:15px;line-height:1.65;background:#fff4e8;color:#4f392f;border-radius:12px;padding:11px 13px}
+#otv2 #bioRole{color:#983e1c;font-weight:700;margin:0 0 4px}
+#otv2 #pathNote{margin:8px 2px 0;font-size:14px;line-height:1.62}
+#otv2 #anatomy-panel select{font-size:16px}
+#otv2 .tools button{white-space:nowrap}
+#otv2 .stage.bones .state{font-size:13px;color:#ffdaa5}
+#otv2 .stage.bones .topline{gap:5px;flex-wrap:wrap}
+#otv2 .workbench:has(#tissueBody:not([hidden])){position:static}
+@media(max-width:375px){#otv2 #layers button{font-size:13px;gap:2px}#otv2 .bio-opts button{font-size:13px}#otv2 .tools button{font-size:13px}#otv2 .bio-ch label{font-size:13px}}
+@media(max-width:335px){#otv2 #layers button{font-size:12px}#otv2 .tools button{font-size:12px}#otv2 .bio-opts button{font-size:12px}}
+
+#otv2 #tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+#otv2 #mFromAtlas{margin:0 0 8px;display:block;text-align:center;width:100%;background:#eff8f5}
+#otv2 #mCount{font-size:12px;line-height:1.6;color:var(--sea);font-weight:600}
+#otv2 #mName{font-size:clamp(17px,2.65vw,24px);font-weight:700;line-height:1.42}
+#otv2 #mDevice{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+#otv2 .mLayout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:25px}
+#otv2 .mTitle{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:3px 0 9px}
+#otv2 .mTitle h2{font-size:17px}
+#otv2 .mStage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#otv2 .mSide{background:radial-gradient(ellipse at center,#fffdfb,#f1ede9);border-radius:16px;overflow:hidden;padding:7px 0 2px}
+#otv2 .mSide+.mSide{background:radial-gradient(ellipse at center,#fbfffe,#e2f2ed)}
+#otv2 .mStage.xray .mSide{background:radial-gradient(ellipse at center,#3a5263,#182d42);color:white}
+#otv2 .mSide canvas{height:clamp(201px,65vw,326px);width:100%}
+#otv2 .sideHead{text-align:center;font-size:14px;line-height:1.6;font-weight:700;color:#734732}
+#otv2 #mRight{color:var(--sea)}
+#otv2 .xray #mLeft{color:#ffdab9}
+#otv2 .xray #mRight{color:#a1f4d5}
+#otv2 #mKey{display:flex;align-items:center;justify-content:center;gap:13px;font-size:13px;margin-top:7px;line-height:1.6;min-height:21px}
+#otv2 .keydot{display:inline-block;width:11px;height:11px;vertical-align:0;box-shadow:inset 0 0 0 1px #18435078;border-radius:50%;margin-right:4px}
+#otv2 .mBar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+#otv2 .mBar button{padding:6px 8px;font-size:15px}
+#otv2 #playBoth{min-width:89px}
+#otv2 #speed{min-width:59px}
+#otv2 .mSwitch,#otv2 #mStops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#otv2 #mStops{grid-template-columns:1fr 1.52fr 1fr}
+#otv2 .mSwitch button,#otv2 #mStops button{min-height:44px;padding:6px 1px;font-size:14px}
+#otv2 #mStops button[aria-pressed=true]{background:#203e50}
+#otv2 #mPhase{font-size:15px;line-height:1.65;padding:10px 12px;border-radius:11px;background:var(--ice);margin:8px 0 12px;min-height:4.5em}
+#otv2 #mOptions{margin-top:6px}
+#otv2 #mPath{width:100%;margin:8px 0 0;font-size:16px}
+#otv2 .mTip{font-size:13px;margin:7px 0 0;color:var(--muted)}
+#otv2 #mTable{font-size:15px;margin:7px 0 12px}
+#otv2 .mCell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--borderot)}
+#otv2 .mCell.triple{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr)}
+#otv2 .mCell span{padding:9px 5px;line-height:1.55}
+#otv2 .mCell span:last-child{background:#f1f8f5}
+#otv2 .mCell:first-child{color:var(--muted);font-size:14px;font-weight:650}
+#otv2 #mNote{font-size:14px;line-height:1.65;color:#82462c;background:#fff5eb;border-radius:11px;padding:11px 12px}
+#otv2 #mLesson .minihead:first-child{margin-top:0}
+#otv2 #mGo .blocklink{line-height:1.5}
+@media(max-width:780px){
+ #otv2 .mLayout{grid-template-columns:minmax(0,1fr);gap:16px}
+ #otv2 .mSide canvas{height:clamp(186px,60vw,323px)}
+}
+@media(max-width:420px){
+ #otv2 #tabs button{font-size:13px;letter-spacing:0;white-space:nowrap}
+ #otv2 #mStops button,#otv2 .mSwitch button{font-size:13px}
+ #otv2 #mKey{gap:8px}
+ #otv2 .mTitle h2{font-size:16px}
+ #otv2 .mTitle .tag{font-size:12px;padding:4px 6px}
+}
+@media(max-width:330px){#otv2 #tabs button{font-size:12px}#otv2 #mKey{font-size:12px;gap:5px}}
+
+#otv2 #caseChoice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+#otv2 #caseChoice button{padding:7px 3px;font-size:14px}
+#otv2 #mTask{font-weight:700}
+#otv2 #mTissueText{margin-bottom:6px}
+#otv2 .mLayout>div{min-width:0}
+
+#otv2 .cuffPick{display:grid;gap:5px;margin:0 0 9px;padding:8px;background:#f1f6f6;border-radius:13px}
+#otv2 .cuffRow,#otv2 .cuffTrack{display:grid;align-items:stretch;gap:5px;grid-template-columns:42px repeat(2,minmax(0,1fr))}
+#otv2 .cuffTrack{grid-template-columns:42px repeat(4,minmax(0,1fr));margin-block:5px}
+#otv2 .cuffRow span,#otv2 .cuffTrack span{display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+#otv2 .cuffRow button,#otv2 .cuffTrack button{min-height:44px;padding:4px 2px;font-size:14px;letter-spacing:0;line-height:1.4}
+#otv2 .cuffRow button[aria-pressed=true]{background:var(--sea);color:white}
+#otv2 .cuffTrack button[aria-pressed=true]{background:#223f50;color:white;border-color:#223f50}
+#otv2 .cuffTrack button i{display:block;width:21px;margin:0 auto 4px;height:4px;border-radius:6px;background:transparent}
+#otv2 .cuffTrack button i.pad{background:#70dac9;border:1px solid #18877f}
+#otv2 p.cuffSummary{font-size:14px;line-height:1.65;color:#225552;margin:7px 0 11px;border-left:3px solid #64cabc;padding:2px 0 2px 10px}
+#otv2 #aCuff{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:780px){#otv2 #aCuff{grid-template-columns:1fr;gap:5px}}
+@media (max-width:360px){
+ #otv2 .cuffRow,#otv2 .cuffTrack{gap:4px}
+ #otv2 .cuffRow{grid-template-columns:34px minmax(0,.86fr) minmax(0,1.14fr)}
+ #otv2 .cuffRow button{font-size:13px}
+}
+</style><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer"><style>#otv2 .volume-links{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--borderot,var(--border3));padding-top:env(safe-area-inset-top,0)}#otv2 .volume-links a{font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--sea);gap:7px;line-height:1.32}#otv2 .volume-links a:hover{text-decoration:underline}#otv2 .student-note{background:#fff6e7;border-radius:4px 12px 12px 4px;border-left:4px solid #bd7128;color:#623d18;margin:0 0 12px;padding:0 14px;line-height:1.6}#otv2 .student-note summary{padding:10px 0;min-height:44px;font-weight:700;line-height:24px;font-size:15px;color:inherit;cursor:pointer}#otv2 .student-note div{padding:0 0 13px;font-size:1rem;line-height:1.6;letter-spacing:0;overflow-wrap:anywhere}@media(prefers-color-scheme:dark){#ot3 .student-note{background:#382d20;border-color:#d99a56;color:#ffe2bf}}@media print{#otv2 .student-note>div{display:block!important}#otv2 .volume-links{display:none}}</style></head><body>
+<div id="otv2" lang="ja">
+<div class="volume-links"><a href="../" aria-label="義肢装具ノートの巻一覧"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>巻一覧</a><a href="../vol3/">第3巻　義手を開く</a></div><header class="brand"><div class="sig" aria-hidden="true"><svg width="30" height="31" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M6 21l-2-7c-.7-2.8 3-3 4-1l3 5V7c0-3 4-3 4 0v8-11c0-3 4-3 4 0v11V6c0-3 4-3 4 0v10-6c0-3 4-3 4 0v9c0 8-4 9-4 13H12c0-5-4-6-6-11Z"/><path d="M11 22l15-4m-14 9 11-3" stroke="#ffcf8e" stroke-width="3"/></svg></div><div><div class="eyebrow">作業療法士 国家試験ノート　／　義肢装具</div><div class="mast">上肢装具・スプリント</div></div><span class="vol">第 2 巻</span></header><details class="student-note" open><summary>本学学生用　資料の取り扱い</summary><div>本資料は、2月までの国家試験対策の予備資料です。正式資料ではありませんので、本学学生以外で広めることはしないようにしてください。不要に広まっていた場合、予告なくサイトを閉じさせていただきます</div></details>
+<nav id="tabs" aria-label="学習メニュー"><button type="button" data-tab="atlas">3D図鑑</button><button type="button" data-tab="motion">動作比較</button><button type="button" data-tab="pairs">見分け</button><button type="button" data-tab="past">過去問</button><button type="button" data-tab="cards">○×復習</button></nav>
+<main>
+<section id="motion" hidden>
+<div class="picker">
+<button type="button" class="arrow" id="mPrev" aria-label="前の装具">‹</button>
+<div class="choose"><label for="mDevice" id="mCount"></label><div id="mName"></div><span class="down">⌄</span><select id="mDevice" aria-label="動きを比較する装具を選ぶ"></select></div>
+<button type="button" class="arrow" id="mNext" aria-label="次の装具">›</button>
+</div>
+<div class="mLayout">
+<div>
+<div class="mTitle"><h2 id="mTask"></h2><span class="tag" id="mCategory"></span></div>
+<div id="mCuff" class="cuffPick" hidden></div>
+<div class="mStage" id="mStage">
+<div class="mSide"><div class="sideHead" id="mLeft">装具なし</div><canvas id="motionA" role="img" aria-label="装具なしの動作"></canvas></div>
+<div class="mSide"><div class="sideHead" id="mRight">装着あり</div><canvas id="motionB" role="img" aria-label="装着時の動作"></canvas></div>
+</div>
+<div id="mKey"></div><div id="mFinger" class="cuffTrack" hidden></div>
+<div class="mBar"><button class="primary" type="button" id="playBoth">▶ 再生</button><input type="range" min="0" max="1000" step="1" id="mRange" value="1000" aria-label="左右の動作を同時に進める"><button id="speed" type="button" aria-label="再生速度の切り替え">1倍</button></div>
+<div id="mStops"></div>
+<div id="mPhase" role="status"></div>
+<div class="mSwitch" id="mSurfaces"><button data-surf="0">体表</button><button data-surf="1">骨</button><button data-surf="2">筋・腱</button><button data-surf="3">神経</button></div>
+<div id="mTissue" hidden><select id="mPath" aria-label="動作と関連する組織"></select><p class="sub" id="mTissueText"></p></div>
+<div class="mSwitch" id="mOptions"><button type="button" id="mCam">視点</button><button type="button" id="mClose">拡大</button><button type="button" id="mGuide">目印</button><button type="button" id="mReset">初期化</button></div>
+<div class="mTip">どちらも本人の右上肢。片方をドラッグすると両方が回転し、バーで同じ瞬間を比べられる。</div>
+</div>
+<div id="mLesson">
+<div class="minihead" id="mNow">関節の動き</div>
+<div id="mTable"></div><p id="mSummary" class="cuffSummary" hidden></p>
+<div id="casesBox" hidden><div class="minihead">鉤爪変形のある指でMPを支えたら</div><div id="caseChoice" class="actions"><button data-case="0">伸びる例</button><button data-case="1">伸びにくい例</button></div></div>
+<div class="mCaution" id="mNote"></div>
+<div class="basis"><h3>動きが変わる理由</h3><p id="mWhy"></p><button class="link" id="mAnatomy" type="button">図鑑で筋・腱・神経をたどる ›</button></div>
+<div class="minihead">動きから考える</div>
+<div class="titleline" id="mPrompt"></div>
+<div class="answers" id="mChoices"></div><div class="feedback" id="mFeedback" aria-live="polite"></div>
+<div id="mGo"></div>
+</div>
+</div>
+<details class="how"><summary>比較の前提と模型の読み方</summary>
+<p>同じ時間軸と視点で比較する、右手・右上肢の3D模式図。姿勢や動く範囲、速さは仕組みを伝えるために設定した。人体の計測記録や、装着したときの効果を予測する数値ではない。</p>
+<p>虫様筋カフの例では、低位麻痺で長い指屈筋と指伸筋が働くと想定。尺骨神経麻痺だけなら環指・小指、正中神経麻痺を伴う場合は示指〜小指に鉤爪変形を示す。母指や感覚の障害は省略した。実際の変形と装具の適応は個別に異なる。</p><p>「注目」で指を選ぶと目印と肢位表が切り替わる。装着側で橙色の二重丸が付くのは、選んだ指のMP伸展をカフで止めているとき。伸びにくい例では支えてもIP屈曲が残る。組み合わせの違いを見るため、変形のない指を含む場合や支えのない指も選べる。</p>
+<p>色の付いた丸は注目する関節などの位置で、細い線はそれらを結ぶ補助線。点線は指先の間隔を示す。回転しても目印は手前に表示される。筋・腱・神経は代表的な部分に限り、装具や骨の奥も透視する。非装着時の例は実際に外して運動する指示ではない。</p>
+</details>
+</section>
+<section id="atlas">
+<div class="picker"><button type="button" class="arrow" id="prev" aria-label="前の装具">‹</button><div class="choose"><label id="count" for="device"></label><div id="deviceTitle"></div><span class="down">⌄</span><select id="device" aria-label="装具を選択"></select></div><button type="button" class="arrow" id="forward" aria-label="次の装具">›</button></div>
+<button id="mFromAtlas" class="link" type="button">▶ この装具の動きを左右で比較</button>
+<div id="toQuestion" hidden></div>
+<div id="aCuff" class="cuffPick" hidden></div>
+<div class="gridMain">
+<div class="workbench">
+<div class="stage">
+<div class="topline"><span class="state" id="state"></span><span class="touch">ドラッグで回転</span></div>
+<canvas id="hand" role="img" aria-label="右手の3D模型"></canvas>
+<div class="viewrow" id="views"></div>
+</div>
+<div class="panel">
+<div id="aFinger" class="cuffTrack" hidden></div><p class="cuffSummary" id="aSummary" hidden></p>
+<div id="modes" class="seg three"><button data-mode="0">外す</button><button data-mode="1" aria-pressed="true">装着</button><button data-mode="2">装具のみ</button></div>
+<div class="slideline"><label for="fade">人体の透過</label><input type="range" id="fade" min="0" max="100" value="0" step="5"><output id="pct" for="fade">0%</output></div>
+<div class="slideline" id="drive-row" hidden><label for="drive" id="drive-title">手関節背屈</label><input type="range" id="drive" min="0" max="100" value="74" step="2"><output id="drive-val" for="drive">74%</output></div>
+<div id="layers" role="group" aria-label="重ねて表示する組織"></div>
+<div id="anatomy-panel" hidden><div class="between"><label for="landmark" class="micro">骨の目印</label><select id="landmark" aria-label="骨と関節の位置を選ぶ"></select></div><p id="landnote" class="sub"></p></div><div class="tools"><button id="skin" type="button">解剖表示</button><button id="labels" aria-pressed="true" type="button">目印</button><button type="button" id="zoom">拡大 ＋</button><button id="reset" type="button">初期化</button></div>
+<div id="tissueBody" hidden>
+<div class="bio-opts"><button id="allParts">全て重ねる</button><button id="isolate">単独表示</button><button id="ghost">透視を優先</button></div>
+<div class="bio-ch" id="choosePath"><label for="pathName">見たい働き</label><select id="pathName" aria-label="関連する筋と神経を切り替える"></select></div>
+<div id="pathLegend"></div>
+<div class="bio-help" id="biohelp"></div>
+<div class="bio-purpose" aria-live="polite"><div id="bioRole"></div><span id="bioExplain"></span></div>
+<div id="pathNote"></div>
+</div>
+</div></div>
+<article id="about"></article>
+</div>
+<details class="how"><summary>模型の見方と使用上の注意</summary>
+<p>「外す」と「装着」で肢位の例を切り替える。「装具のみ」では支持板や牽引部の位置を見られる。「解剖表示」で筋・腱・末梢神経と骨を重ねる。各ボタンで表示を切り替え、部位名を押すとその位置を拡大できる。「骨」のみを選ぶと関節名を変更できる。拡大中はドラッグで位置を動かせる。回転するには拡大を解除する。</p>
+<p>手の模型は右手の例。骨の形、関節軸、装具の厚み、表面との隙間、ワイヤーの経路は模式的に表現した。透過時は装具に関わる代表的な筋、腱・付着部、末梢神経の一部を示す。筋腹を見るために前腕の表示範囲が広がる場合がある。神経の全走行や分岐・個人差は省略した。橙色の輪は装具の働きに注目する場所で、圧迫点や損傷の位置を表すものではない。透過率や動きの目盛は角度・筋力の実測値ではない。</p>
+<p>「透視を優先」では装具や骨の奥も見えるように組織を重ね、神経を手前に表示する。オフにすると手前の装具や骨が奥の組織を隠す。色は組織を区別するためのもので、麻痺や損傷の有無は表さない。筋の付着部などを見分けるために太さや形を誇張した。骨・関節の位置は概略。</p><p>「外す」は比較用の例で、装具を外せば必ずこの姿勢になるという意味はない。実際の製作手順、患者ごとの処方・装着方法や術後運動の指示には使わない。</p></details>
+</section>
+<section id="pairs" hidden></section>
+<section id="past" hidden>
+<div id="indexPage">
+<div class="sectionhead"><h2>過去問を探す</h2><small id="tot"></small></div>
+<p class="sub">回・番号から原問を開くか、同じ論点の3択に挑戦しよう。</p>
+<div id="scoreline"></div>
+<div class="filters"><input type="search" id="query" placeholder="例　尺骨神経、熱傷、つまみ" aria-label="過去問を検索"><select id="year" aria-label="出題回"></select><select id="field" aria-label="装具の部位"></select></div>
+<div class="controls" id="filter"><button data-filter="全問">全問</button><button data-filter="主題">主題</button><button data-filter="関連">関連</button><button data-filter="未回答">未回答</button><button data-filter="再挑戦">再挑戦</button></div>
+<div class="resulthead"><span id="hit" role="status"></span><button class="link" id="clear">条件を解除</button></div>
+<div id="list"></div>
+</div>
+<article id="problem" hidden></article>
+</section>
+<section id="cards" hidden></section>
+</main>
+<details class="how" id="references"><summary>収録範囲・資料・学習記録</summary><div id="refs"></div></details>
+<div class="bookend">作業療法士 国家試験ノート　｜　義肢装具 02</div>
+<noscript>このノートはJavaScriptが利用できるブラウザで開くと、3D図鑑と問題を操作できる。</noscript>
+</div>
+<script>
+(()=>{"use strict"; const standalone=true;
+const questions=[[61,"a",36,"3",23,"主題",false,"ik","上肢装具の名称と働き","装具の説明で正しいのはどれか。",["指用ナックルベンダーはPIP関節を曲げる方向に働く","手関節駆動式把持装具は掌屈でつまみを作る","ウェブスペーサーは母指を内転位に固定する"],0,"指用はIP関節に作用する。手関節駆動式把持装具でつまみを作る運動は背屈。ウェブスペーサーは母指と示指の間を保ち、母指が閉じ込むのを防ぐ。",""],[61,"a",38,"1",23,"関連",false,"soft","関節リウマチと疼痛","家事で手首に痛みが出る。関節リウマチのある人に対する装具の使い方として適切なのはどれか。",["疼痛があれば装具の検討を避ける","痛みと作業への影響を確認し、手関節の支持を検討する","日常動作はすべて指先だけで行うようにする"],1,"関節を支えて負担を減らすことは装具の役割の一つ。原問の正解は滑膜細胞の増殖に関する選択肢で、装具を用いないという記述は誤り。",""],[60,"a",4,"2",10,"主題",false,"kn","環指と小指の特徴的な肢位","手内筋が萎縮し、環指・小指は付け根が反り、PIPとDIPは曲がっている。MPの過伸展を抑える動的装具はどれか。",["短対立装具","逆ナックルベンダー","ナックルベンダー"],2,"MP関節を屈曲方向に誘導する。すでに屈曲しているIP関節の屈曲を補助する必要はない。虫様筋カフでもMP過伸展を制限できるが、原問の選択肢には含まれない。",""],[60,"b",3,"2",8,"関連",false,"burn","植皮直後の保護と浮腫","熱傷後に前腕と手の植皮を受けた。術後3日で移植片を保護する時期に、最初に考える対応はどれか。",["動的スプリントで手指を牽引する","安静時に患部を挙上する","手関節の抵抗運動を始める"],1,"この設問では、移植片のずれを防ぎながら浮腫を抑えることを優先する。手背熱傷に対する拘縮予防肢位の知識だけでは解けない。時期と生着状況を確かめる。",""],[60,"b",5,"1",9,"関連",false,"ring","変形がある人への優先課題","関節リウマチで小指にスワンネック変形がある。痛みはなく「強く使うほど変形を防げる」と信じている。最初に取り組むのはどれか。",["手の負担を減らす道具の持ち方や使い方を一緒に考える","小指のリングスプリント製作だけを優先する","強い握り込みを繰り返す"],0,"リングスプリントはPIPの過伸展を抑える選択肢だが、この設問では日常の使い方に関する認識の修正が優先される。「使える装具」と「最初に行う支援」を分ける。",""],[60,"b",11,"1",14,"主題",false,"bfo","食事の途中で腕が上がらない","食具は握れているが、食事が進むにつれて上肢の筋疲労が強くなり、手を口まで運べなくなる。まず試す機器はどれか。",["食具の柄を太くするスポンジ","母指を支える短対立装具","前腕の重さを支えるBFO"],2,"握る工程は保たれている。スプーンを口へ運ぶ工程で重力に抗する負担を減らすため、前腕を支えるBFOを検討する。把持の補助とは目的が違う。",""],[59,"a",37,"3",23,"関連",false,"bfo","支援機器と目的の対応","関節リウマチでつまみ力が弱く、手に持つ爪切りを安定させにくい。道具そのものを支えなくてよい方法はどれか。",["アームスリングをつける","前腕をBFOで支える","爪切りを台に固定する"],2,"道具を台で安定させると、もう一方の手や体重も使いやすくなる。BFOは前腕の重さを支える機器。課題が手元にあるか、腕を運ぶことにあるかを見分ける。",""],[59,"b",4,"3",10,"主題",false,"short","母指の位置と指腹の接触","手根管部での正中神経障害により、細かい種をつまめない。手首は自力で保てる。つまみを補うスプリントで最も重視する点はどれか。",["母指の指腹まで硬い板で覆う","母指の指腹が示指と向き合う位置を保つ","示指から小指までのMP関節を伸展位で固定する"],1,"対立には、母指を掌側へ開き、指腹を相手の指へ向ける動きが必要。短対立装具では手首の運動を残せる。母指指腹の接触面や他指のMP屈曲を妨げない形も大切。",""],[59,"b",87,"3",42,"関連",false,"rest","装具療法の目的","安静用装具で患部を支える。その装着だけでは直接達成しにくいのはどれか。",["筋力の増強","局所への負担の軽減","変形しやすい方向への動きの制限"],0,"装具は支持や免荷、変形の矯正・予防、機能の補助に使う。装具を併用して活動量が増えることと、装具そのものが筋力を高めることは区別する。",""],[58,"b",11,"4",14,"主題",false,"cake","握り込んだ手と衛生","片麻痺のある人の指が手掌に食い込み、洗いにくくなった。残っている可動域の範囲で手指を広く支持したい。目的に合うのはどれか。",["手関節駆動式把持装具","パンケーキ型装具","ナックルベンダー"],1,"手掌を清潔に保つには、指と手掌の間を開ける必要がある。手関節だけを支えても目的は達しにくい。拘縮した指を無理に伸ばすことは避ける。",""],[58,"b",12,"1",15,"主題",true,"cock","平面の型紙と装着時の向き","手の輪郭を写した型紙から完成後の形を考える。母指の切り込みやストラップの位置を判断するため、先に確かめたい情報はどれか。",["母指側と小指側、手掌側と手背側の対応","前腕と手部の長さの比だけ","ストラップの本数だけ"],0,"採型図は上下を入れ替えるだけで左右や掌背側を取り違えやすい。母指と手関節のしわを目印にすると、どの部分がどこを覆うか追いやすい。原問の図も開いて照合しよう。",""],[57,"a",3,"2・3",0,"主題",true,"hinge","麻痺筋と残された手関節の動き","円回内筋、浅指屈筋、長母指屈筋、母指対立筋などが麻痺し、手関節の背屈は可能。母指の対立を支える方法と、残る背屈を把持に生かす方法の組合せはどれか。",["短対立装具とThomas型装具","長対立装具とナックルベンダー","長対立装具とRIC型把持装具"],2,"前腕から手内にわたる筋の麻痺から正中神経高位麻痺を考える。長対立装具は手関節と母指を支え、RIC型は手関節の背屈で示指・中指を曲げてつまみを作る。","https://kakomon-note.com/sagyo-ryohoshi/57/q3/"],[57,"a",38,"2",0,"主題",false,"burn","手背の熱傷と急性期の固定肢位","手背熱傷後に指の付け根が反り、指節間関節が曲がったままになるのを予防したい。第57回で正答とされた設定はどれか。",["MP関節を50°曲げる","PIP関節を45°曲げる","DIP関節を20°曲げる"],0,"手背熱傷ではMP関節を屈曲、IP関節を伸展方向に保つ。MP屈曲50°は原問の選択肢での正答。実際の角度は創や浮腫、腱の状態に応じて調整する。","https://kakomon-note.com/sagyo-ryohoshi/57/q38/"],[57,"b",28,"3",0,"関連",false,"soft","関節リウマチの痛みと装具の役割","関節リウマチで手関節を押すと痛み、家事で手首に負担を感じる。症状の読み取りと装具の目的の組合せとして適切なのはどれか。",["圧痛があるため、指の伸展補助を優先する","圧痛があり、手関節を支えて負担を減らす","圧痛があれば、関節保護に装具は使えない"],1,"関節を押して生じる痛みを圧痛という。関節リウマチでみられる所見で、原問はこの点を問う。痛む手関節を保護する目的で、装具の利用も検討できる。","https://kakomon-note.com/sagyo-ryohoshi/57/q128/"],[56,"a",28,"1・3",0,"主題",false,"cock","手関節を支える装具の分類","手関節を支える部分に加え、指をどう動かすかにも注目する。動力を伝える機構がなく、肢位を保つ静的装具だけの組合せはどれか。",["長対立装具とRIC型把持装具","長対立装具とカックアップ装具","Thomas型懸垂装具とOppenheimer型装具"],1,"長対立装具とカックアップ（コックアップ）装具は肢位を保持する。RIC型は手関節の運動を把持に使い、Thomas型とOppenheimer型は指の伸展を助ける。","https://kakomon-note.com/sagyo-ryohoshi/56/q28/"],[55,"a",33,"1",0,"関連",false,"burn","熱傷後の瘢痕と拘縮予防","手の熱傷創が閉じ、瘢痕による動きの制限が出始めた。皮膚の状態を確認しながら行う拘縮予防の考え方はどれか。",["瘢痕が縮む方向に関節を保持する","短縮しやすい組織を穏やかに伸ばした位置で保つ","装具を使わず、短時間で強い力を加える"],1,"熱傷後の瘢痕は縮み、関節の動きを制限することがある。持続的な伸張を取り入れ、必要に応じて装具で肢位を保つ。熱傷の部位によって伸ばす方向が変わる。","https://kakomon-note.com/sagyo-ryohoshi/55/q33/"],[55,"a",70,"3",0,"関連",false,"burn","手の内在筋プラス肢位","示指から小指までを、内在筋プラス肢位に近づけて保持する。MP関節と二つのIP関節をどの向きにするか。",["MP伸展・PIP屈曲・DIP屈曲","MP屈曲・PIP伸展・DIP屈曲","MP屈曲・PIP伸展・DIP伸展"],2,"虫様筋や骨間筋はMP関節を曲げ、伸筋腱膜を介してPIP・DIP関節を伸ばす。指の付け根だけを曲げる形を、手背熱傷の拘縮予防肢位と結び付けよう。","https://kakomon-note.com/sagyo-ryohoshi/55/q70/"],[55,"b",8,"5",0,"主題",true,"soft","関節リウマチの手を保護する装具","関節リウマチが進行し、手関節に痛みがある。指を動かす補助より、柔らかい素材で手関節を支えることを優先する。どれが目的に合うか。",["PEライト製手関節軟性装具","IP関節伸展補助指装具","ナックルベンダー"],0,"原問の公式正答は⑤。日本作業療法士協会は、写真の環指と小指のPIP関節に着目すれば③も選べると指摘した。ここでは目的を手関節の保護に限定した。","https://kakomon-note.com/sagyo-ryohoshi/55/q108/"],[54,"a",8,"1",0,"主題",false,"long","正中神経麻痺と装具の長さ","肘より上で正中神経を損傷した。前腕から手関節を支え、母指を他の指と向かい合う位置に保ちたい。どれを選ぶか。",["短対立装具","長対立装具","コックアップ・スプリント"],1,"長対立装具は前腕まで延び、手関節を支えながら母指を対立位に保つ。短対立装具では手関節が自由になり、コックアップでは母指の対立を保持できない。","https://kakomon-note.com/sagyo-ryohoshi/54/q8/"],[54,"b",8,"1",0,"関連",false,"cock","脳卒中後の手指の腫れと痛み","脳卒中から約1か月。麻痺側の手指に発赤、浮腫、痛みが出現した。第54回で、この所見に対して正答とされた対応はどれか。",["痛みが消えるまで手指の運動を中止する","手関節を固定する装具を痛み対策の中心にする","温水と冷水に交互に手を浸す"],2,"原問の正答は交代浴。肩手症候群を疑う所見があり、手関節の固定だけでは手指の腫れや拘縮への対応にならない。実際の温熱・寒冷刺激には感覚や皮膚の評価が必要。","https://kakomon-note.com/sagyo-ryohoshi/54/q108/"],[54,"b",12,"4",0,"関連",false,"burn","手の植皮術後に優先すること","手の深い熱傷に対する植皮術後3日目で、まだ生着を確認していない。移植片のずれを避けながら浮腫を抑える方法はどれか。",["安静中は枕で手を高く保つ","ばね付き装具で指を繰り返し動かす","他動運動で指を深く曲げる"],0,"生着を待つ時期は、移植片にずれを生じさせないように手を支えて挙上する。動的装具や関節運動の開始時期は、生着の状態と術者の指示を確認して決める。","https://kakomon-note.com/sagyo-ryohoshi/54/q112/"],[53,"a",33,"1",0,"主題",false,"rest","関節リウマチでの使用目的","関節リウマチで手の炎症が強く、安静用スプリントを検討している。装着そのものに期待する目的として合わないのはどれか。",["筋に負荷をかけて筋力を増やす","関節を休ませて痛みを和らげる","手指の配列を整えて支える"],0,"安静用スプリントは痛みのある関節を支え、負担を減らして良好な肢位を保つ。筋力を増やすには運動負荷が必要で、装着自体の目的とは区別する。","https://ot-study.com/kokushi/question_detail/?question_id=833"],[53,"b",9,"4・5",0,"主題",false,"cock","上腕の圧迫後に生じた下垂手","上腕の圧迫後に橈骨神経麻痺が生じ、手首も指も自力で伸ばしにくい。手首の支持と可動域の維持を両立する組合せはどれか。",["手関節駆動式把持装具と背屈の抵抗運動","コックアップ・スプリントと手指・手関節の他動伸展運動","虫様筋カフと母指の対立運動"],1,"自力で背屈できない手関節を装具で支え、手指と手関節の伸展可動域は他動運動で保つ。この例では手関節駆動式把持装具を動かす背屈力が不足している。","https://ot-study.com/kokushi/question_detail/?question_id=909"],[53,"b",10,"2",0,"関連",false,"bfo","食事時の前腕支持と環境調整","アテトーゼ型脳性麻痺の児が食事を練習中。頭が右を向きやすく、上肢の不随意運動がある。肘当てと同じ高さの机で前腕が安定しにくい。まず試す工夫はどれか。",["机を少し高くして前腕を支えやすくする","皿をさらに右に寄せる","前腕を浮かせて動かすBFOを優先する"],0,"この場面では、机の高さを調整して前腕を面で支え、姿勢の安定を図る。BFOは前腕の重みを軽減して移動を助ける機器で、今回の優先課題と異なる。","https://ot-study.com/kokushi/question_detail/?question_id=910"],[53,"b",34,"2",0,"主題",false,"cock","背側型スプリントの型紙","背側型コックアップ・スプリントを作る。手首の小指側に圧が集中しないよう、型紙を作る段階で位置を記録しておく骨の突出部はどれか。",["橈骨茎状突起","上腕骨外側上顆","尺骨茎状突起"],2,"手関節の小指側に突出するのは尺骨茎状突起。型紙に目印を付けておくと、成形時に当たりを確認しやすい。橈骨茎状突起は母指側にある。","https://ot-study.com/kokushi/question_detail/?question_id=934"],[53,"b",37,"4",0,"主題",false,"burn","手部の深い熱傷と装具の目的","手の深い熱傷に対し、創部の状態に合わせてスプリントを作る。治癒過程を見越した主な目的はどれか。",["手指を一律に握り込んだ位置で保つ","瘢痕の短縮による拘縮や変形を防ぐ","抵抗を加えて握力を高める"],1,"深い熱傷では治癒の過程で瘢痕が縮み、関節の動きが制限されやすい。熱傷の部位と創の状態によって必要な肢位を選び、装具で変形を防ぐ。","https://ot-study.com/kokushi/question_detail/?kai=53&question_id=937"],[52,"a",36,"5",0,"関連",false,"sling","上肢の支持と浮腫への対応","乳癌術後に上肢のリンパ浮腫がある。肩の亜脱臼はない。この症例でのアームスリングの役割に関する説明として正しいのはどれか。",["腕を支持することとリンパ液の排出を促すことは目的が異なる","前腕を吊るせば患肢全体を均一に圧迫できる","肘を曲げるほどリンパ液の排出が促される"],0,"スリングの主な役割は上肢の支持であり、浮腫に対する圧迫療法とは異なる。原問はリンパ浮腫への生活指導が主題で、スリングによる保護は選ばれていない。","https://ot-study.com/kokushi/question_detail/?kai=52&question_id=1036"],[52,"b",36,"3",0,"主題",false,"ik","装具名と補助する運動","指の付け根は曲がるが、示指のPIP関節に伸展拘縮があり、握り込みにくい。この関節の屈曲を補う装具を選ぶ。",["逆ナックルベンダー","指用ナックルベンダー","指用逆ナックルベンダー"],1,"指用ナックルベンダーはIP関節に屈曲方向の力を加える。ここではPIP関節の曲がりにくさを補う。「指用逆」は同じ関節に対して伸展方向に働く。","https://ot-study.com/kokushi/question_detail/?question_id=1136"],[52,"b",38,"1",0,"関連",false,"bfo","頸髄損傷と機器の役割","頸髄損傷後に食事動作を練習する。上肢を持ち上げにくいが、前腕の重みを支えると手を口元へ運べる。どの機器の作用を利用するか。",["手関節を固定するコックアップ・スプリント","家電を操作する環境制御装置","前腕を支えて上肢の移動を助けるBFO"],2,"BFOは前腕の重みを支え、残った筋力で上肢を動かしやすくする。原問は残存髄節と機器の組合せを尋ねており、正しい組合せは第3頸髄節と環境制御装置。","https://ot-study.com/kokushi/question_detail/?question_id=1138"],[51,"a",7,"1",0,"関連",false,"cake","片麻痺の病期と手の状態","発症早期の片麻痺で、上肢と手指は弛緩している。浮腫も手指の屈曲変形もない。麻痺側の上肢に対する優先課題はどれか。",["随意運動の回復を促す筋再教育","パンケーキ型装具による屈曲変形の矯正","間欠的圧迫による浮腫の軽減"],0,"弛緩した上肢で、手指の屈曲変形や浮腫は示されていない。設問の場面では筋再教育を優先する。手指を伸ばして保つ装具が今必要かは、手の状態から考える。","https://ot-study.com/kokushi/question_detail/?kai=51&question_id=1207"],[51,"a",9,"1",0,"主題",true,"night","夜間のしびれと固定範囲","手根管症候群で夜中に手がしびれる。就寝時に装着するスプリントで、特に保ちたい肢位はどれか。",["母指のIP関節だけを伸展位にする","手関節を掌背屈の中間位にする","肘関節を深い屈曲位にする"],1,"手関節を強く曲げたり反らしたりすると手根管内圧が上がる。就寝中の手関節を中間位で支えるのが目的で、母指だけを固定しても手首の肢位は保てない。","https://ot-study.com/kokushi/question_detail/?question_id=1209"],[51,"b",4,"1",0,"主題",true,"hinge","頸髄損傷後の把持動作","頸髄損傷で上肢機能はZancolli分類C6B1。手首は自分で反らせるが、指で物をつまめない。残存運動をつまみに変える装具はどれか。",["手関節固定装具","逆ナックルベンダー","手関節駆動式把持装具"],2,"手関節を背屈する力を、連結機構で示指・中指が母指へ近づく動きに変える。手関節を固定してしまうと、駆動に使いたい背屈運動を利用できない。","https://ot-study.com/kokushi/question_detail/?question_id=1304"],[50,"a",8,"2",12,"主題",true,"cuff","指の付け根を支える目的","環指と小指の付け根が反り、指先が曲がっている。虫様筋カフでMP関節の反りすぎを抑えたい。どの病態が最も合うか。",["手根管症候群","肘部管症候群","後骨間神経麻痺"],1,"肘部管で尺骨神経が障害されると、環指・小指の手内筋の働きが弱まる。虫様筋カフはMP関節の過伸展を抑え、IP関節を伸ばしやすくする。","https://ot-study.com/kokushi/question_detail/?question_id=1408"],[50,"a",10,"1・5",14,"主題",true,"shoulder","術後の保護と麻痺の代償","腱板修復後に上腕を体側から離して保つ場合と、橈骨神経麻痺で下垂手がある場合に用いる装具を、順に選ぶ。",["肩外転装具と母指対立装具","肘屈曲型アームスリングと虫様筋カフ","肩外転装具とコックアップ・スプリント"],2,"腱板修復後の指定された外転位は、上腕と体幹の間に支持部を置いて保つ。下垂手では、コックアップ・スプリントで手関節を背屈位に支える。","https://ot-study.com/kokushi/question_detail/?question_id=1410"],[50,"a",12,"2",16,"主題",true,"short","指先でつまめない理由","母指球がやせ、示指と中指にしびれがある。手首は動かせるが、母指の腹が示指の腹に向かいにくい。どの機能を補うか。",["母指の対立","環指・小指のMP関節屈曲","手関節の背屈"],0,"正中神経の障害で母指の対立が難しくなると、指先を向かい合わせにくい。対立スプリントは母指をほかの指と向き合う位置に支え、つまみを助ける。","https://ot-study.com/kokushi/question_detail/?kai=50&question_id=1412"],[50,"a",33,"5",25,"関連",false,"sling","肩手症候群と上肢の支持","肩手症候群があり、片麻痺側の肩に亜脱臼がみられる。アームスリングを使うときの主なねらいは何か。",["手指の腫れを直接圧迫する","母指を対立位に置く","前腕を支えて肩にかかる上肢の重みを減らす"],2,"アームスリングは前腕を支え、上肢の重みで肩が下方へ引かれるのを軽減する。原問で誤りとされたのは、手指の発赤だけで可動域練習を禁忌とする判断。","https://ot-study.com/kokushi/question_detail/?question_id=1433"],[50,"b",36,"5",25,"関連",false,"shoulder","熱傷後の肩の肢位","腋窩から体幹側面に熱傷があり、瘢痕で腕を体側から離しにくくなることが心配される。拘縮予防で着目する方向はどれか。",["肩関節の内転","肩関節の外転","前腕の回外"],1,"腋窩の皮膚が短縮すると肩を外へ開きにくくなる。上腕を体側に寄せ続けず、創部の状態に合わせて肩を外転位に保ち、内転拘縮を予防する。","https://ot-study.com/kokushi/question_detail/?question_id=1536"],[49,"b",7,"5",12,"関連",false,"kleinert","ZoneⅡの屈筋腱損傷","指屈筋腱の縫合後、医師の指示の下でKleinert法による保護下の運動を行う。運動の目的として最も近いのはどれか。",["縫合部に早期から最大抵抗を加える","修復した腱を保護しながら滑走を促す","手関節を最大背屈位で固定する"],1,"ZoneⅡでは屈筋腱の癒着によって滑走が妨げられやすい。原問ではKleinert法の利用が正答。運動の開始時期や範囲は縫合の状態で異なる。",""],[49,"b",9,"5",14,"主題",true,"short","C7Bとつまみの補助","頸髄損傷の上肢機能分類でC7B。手関節の随意運動を生かし、母指がほかの指と向き合う位置を保ちたい。適するのはどれか。",["逆ナックルベンダー","コックアップ・スプリント","短対立装具"],2,"母指を対立位に支えることが目的で、手関節まで固定する必要はない。原問の図では前腕に及ばず、母指の付け根と手掌を支える部分を探す。","https://ot-study.com/kokushi/question_detail/?question_id=1709"],[49,"b",10,"3",15,"主題",true,"cock","C6Aとスプーンの操作","C6Aで手関節を反らす力が弱く、スプーンを握り続けられない。二つの困難を同時に補う組合せはどれか。",["手関節の背屈を支える装具と食具ホルダー","指先だけを固定する装具と通常の箸","肘を伸展位に固定する装具と太柄の箸"],0,"手関節の位置を保つことと、食具を手に留めることを分けて考える。原問の図はスパイラル型とホルダー。模型は手関節支持を比べるコックアップ型。","https://ot-study.com/kokushi/question_detail/?question_id=1710"],[48,"b",8,"2",14,"主題",true,"cuff","手の変形から装具の図を読む","尺骨神経麻痺で環指・小指が鉤爪状になった。適した装具の図を探すとき、どの部位を押さえる構造に着目するか。",["環指・小指の基節部でMP過伸展を抑える","母指のIP関節だけを包む","前腕から手掌までを支え手関節だけを固定する"],0,"虫様筋カフは環指・小指のMP関節を屈曲位に保持する。別冊No.4の手の写真で障害部位を推定し、本冊の図で装具が作用する場所を確かめる。","https://asitahe.com/48sagyou6-10national-examanation-pm/"],[47,"a",11,"4",0,"主題",true,"short","徒手筋力検査と装具選択","短母指外転筋、母指対立筋と第1・第2虫様筋の筋力が著しく低い。手関節の動きを残しながら、つまみを助けたい。どれを選ぶか。",["短対立装具","虫様筋カフ","手関節固定装具"],0,"筋の組合せから正中神経領域の障害を考える。短対立装具は母指をほかの指と向き合わせ、手関節の動きを保つ。原問ではこの機能を持つ図を選ぶ。","https://asitahe.com/47sagyou11-15national-examanation-am/"],[47,"b",1,"5",0,"主題",true,"bfo","前腕支持と肘を曲げる動き","BFOで前腕を支え、肩甲骨を下げる運動を利用して手を口元へ近づける。原問の設定で強化の対象となるのはどれか。",["肩甲挙筋","僧帽筋下部線維","三角筋中部線維"],1,"前腕を支えることで、肩甲帯に残る運動を利用できる。原問の装置の配置では、肩甲骨を下制する僧帽筋下部線維の働きを肘屈曲に生かす。","https://asitahe.com/47sagyou1-5national-examanation-pm/"],[47,"b",12,"3",0,"主題",true,"burn","熱傷の部位と拘縮予防","手背の深い熱傷で、指の付け根が反り、指先が曲がる変形を予防したい。安静用スプリントの肢位として適切なのはどれか。",["手関節掌屈・MP伸展・IP屈曲","手関節背屈・MP伸展・IP屈曲","手関節軽度背屈・MP屈曲・IP伸展"],2,"手背の熱傷で生じやすいMP過伸展とIP屈曲を避ける。手関節も掌屈に偏らせない。熱傷の部位が変われば予防すべき変形も変わる。","https://asitahe.com/47sagyou11-15national-examanation-pm/"],[46,"a",7,"2",7,"主題",true,"cuff","手の写真と神経障害","手内筋が萎縮し、環指・小指の付け根が伸びすぎ、指先は曲がっている。手関節を自由にしてMP関節の過伸展を抑えるのはどれか。",["長対立装具","逆ナックルベンダー","虫様筋カフ"],2,"尺骨神経麻痺でみられる鉤爪変形に対して、環指と小指のMP関節を屈曲位に保つ。第48回午後8は、同じ働きの装具を図から見分ける練習になる。","https://asitahe.com/46sagyou6-10national-examanation-am/"],[46,"b",36,"3",23,"関連",false,"hinge","頸髄損傷と腱固定効果","手指の随意屈曲が難しい人で、手関節の背屈に伴って指が曲がる現象を利用したい。原問のどの残存レベルと結びつくか。",["C4","C6","C5"],1,"C6まで機能が残ると、手関節背屈に伴う手指屈筋腱の張力を把持に利用し得る。これは装具なしでも生じる腱固定効果で、模型の機械的な連動とは異なる。",""],[45,"a",6,"1・4",6,"主題",false,"cock","橈骨神経麻痺と手関節支持","上腕の圧迫後、手首を反らす筋が弱く、つかもうとすると手首が垂れ下がる。手指の動きを残しながら手関節を支えるにはどれか。",["虫様筋カフ","コックアップ・スプリント","短対立装具"],1,"橈骨神経麻痺による下垂手では、手関節を軽度背屈位で支持する。原問のもう一つの正答は手関節伸展の他動運動。筋力の低下が強い段階での抵抗運動は選ばない。",""],[45,"a",33,"1・2",20,"主題",false,"kleinert","術後の保護と運動方向","手指屈筋腱縫合後の古典的なKleinert法で、装具の制限範囲内で患者自身が行う指の運動はどれか。",["強い握り込み","指の抵抗下屈曲","指の自動伸展"],2,"古典的な方法ではMP関節を屈曲位に保ち、弾性牽引が屈曲を担い、患者が自分で指を伸ばす。原問では自動伸展とMP関節の肢位が正答。",""],[45,"b",6,"4",7,"主題",true,"sac","関節リウマチと母指の支持","関節リウマチで母指の先にある関節が不安定。そこだけを支え、ほかの関節の動きを残したい。どれを選ぶか。",["母指IP関節用のサック型固定装具","手関節用のコックアップ型","環指・小指用の虫様筋カフ"],0,"母指の末節骨と基節骨の間がIP関節。原問では写真とX線像から左母指IP関節に注目する。手関節や他指の支持だけではこの不安定性を補えない。","https://asitahe.com/45sagyou6-10national-examanation-pm/"],[45,"b",12,"4",12,"主題",true,"kn","頸髄損傷と装具の形","C7までの機能が残り、手指伸展に比べて手内筋の働きが乏しい。MP関節の屈曲を補助する目的に合うのはどれか。",["短対立装具","ナックルベンダー","逆ナックルベンダー"],1,"指の付け根の屈曲を補うのがナックルベンダー。原問ではC7とこの装具の図が対になる。同じ残存レベルでも、どの動きを補うかで選択は変わる。","https://asitahe.com/45sagyou11-15national-examanation-pm/"],[45,"b",30,"1・3",21,"主題",false,"short","麻痺した筋と装具の働き","正中神経の低位麻痺で母指対立が難しい人と、尺骨神経麻痺で環指・小指のMP関節が過伸展する人。この順に装具を選ぶとどうなるか。",["虫様筋カフ、短対立装具","コックアップ型、逆ナックルベンダー","短対立装具、虫様筋カフ"],2,"母指を他の指と向き合わせるには短対立装具を使う。環指・小指の付け根を曲げた位置で支えるには虫様筋カフが候補となる。作用部位で区別する。",""],[45,"b",34,"1・3",22,"関連",false,"bfo","頸髄損傷と食具の使い分け","手関節を背屈でき、食具を口まで運べる。指で柄を安定して握れないとき、握る力の不足を直接補うものはどれか。",["前腕の重さを支えるBFO","手にスプーンを固定できるホルダー","肘の屈曲を制限する装具"],1,"柄の保持を補うのがホルダー。BFOは腕を運ぶ力が不足する場合に考える。原問では残存機能レベルと道具を対応させる。C4とマウススティック、C7とホルダー付きスプーンが正答。",""],[45,"b",35,"3・5",22,"関連",false,"bfo","筋萎縮性側索硬化症と食事","筋萎縮性側索硬化症で、前腕を支えるとスプーンを口元まで運べる。残された動きを利用するために適した用具はどれか。",["BFO（前腕支持装具）","母指のサック型固定装具","指用ナックルベンダー"],0,"BFOは前腕の重さを支え、弱い筋力でも食具を運ぶ動きを助ける。原問では食事でのBFOの利用と、食塊の咽頭への送り込みの障害が正答。",""],[44,"a",20,"5",18,"主題",true,"cock","立体の装具と型紙","手関節を支え、母指を外へ出して使える装具の型紙を見分ける。完成後の向きと対応させる手がかりはどれか。",["ベルトの色","素材の透明度","母指の位置に合う切り込みと手掌側の輪郭"],2,"前腕の長軸と母指側を先にそろえ、母指が通る部分と手掌の縁がどこにくるかを追う。模型は手関節支持の比較用で、原問の型紙自体は図⑤で確認する。",""],[44,"a",56,"3",31,"主題",false,"hinge","正中神経高位麻痺とつまみ","正中神経高位麻痺で示指と母指によるつまみが困難。手関節の動きを利用して指を寄せる発想に合うのはどれか。",["テノデーシススプリント","サック型固定装具","アームスリング"],0,"残存する手関節の運動を利用し、母指と指の間でつまめるようにする。模型は同じく手関節運動を利用する把持装具の例で、機構には違いがある。",""],[44,"a",61,"3",32,"関連",false,"kleinert","腱縫合後の早期運動","Kleinert変法を用いた保護下での早期運動が選択肢となるのはどれか。",["肩関節前方脱臼後","手指屈筋腱の縫合後","槌指の受傷直後"],1,"手指屈筋腱を縫合した後は、修復部を保護しつつ腱の滑走を促すことが課題となる。Kleinert変法はそのための早期運動療法の一つ。",""],[44,"a",71,"4",36,"主題",false,"cuff","手装具のバーと保持位置","尺骨神経麻痺で環指・小指が鉤爪状を呈する。虫様筋バーで過伸展を抑えたい部位はどこか。",["環指・小指のMP関節","環指・小指のDIP関節","母指のCM関節"],0,"虫様筋バーは環指・小指のMP関節を屈曲位に保つ。IP関節を直接固定する部品ではない。模型の虫様筋カフでも作用する位置を確かめよう。",""],[43,"a",10,"4",11,"主題",true,"kn","頸髄損傷と手指の可動域","手関節の背屈が残り、手指の付け根が十分に曲がらない。把持に向け、MP関節を屈曲方向へ誘導できるのはどれか。",["ナックルベンダー","逆ナックルベンダー","コックアップ・スプリント"],0,"原問は頸髄損傷の残存レベルに加えて別冊No.4の手指の姿勢を読み取る問題。MP関節の屈曲を補助したいとき、逆型では方向が反対になる。","https://www.mhlw.go.jp/topics/2008/04/tp0418-7.html"],[43,"a",22,"3",20,"主題",true,"burn","手背の熱傷と安静肢位","手背から指背にかけての深い熱傷で、瘢痕による変形の予防を考える。MP関節とIP関節をどの方向に保つか。",["MP伸展・IP屈曲","MP屈曲・IP屈曲","MP屈曲・IP伸展"],2,"手背の熱傷ではMP過伸展・IP屈曲の変形を避けるため、MPを曲げ、IPを伸ばす。原問は手関節や母指も含めて肢位を図から選ぶ。",""],[43,"a",53,"2",35,"関連",false,"rest","関節リウマチと安静","関節リウマチで手に痛みが強い時期、安静用スプリントを使う主な狙いはどれか。",["手指の最大筋力を測る","患部を支えて関節への負担を減らす","動きの終わりで強い伸張を続ける"],1,"痛みの強い時期には装具で患部を休ませるという選択肢がある。原問は不適切な対応を問うため、疼痛時のスプリント使用を誤答と混同しない。",""],[42,"a",5,"3・5",7,"関連",false,"sling","片麻痺と歩行中の上肢支持","脳卒中後、感覚障害と半側空間無視があり、歩くと麻痺側の上肢が垂れ下がる。上肢全体の重みを支える目的に合うのはどれか。",["アームスリング","虫様筋カフ","短対立装具"],0,"この設問では移動中の麻痺側上肢を支えることが目的。手指用の装具では上肢全体を支えられない。原問では左手で用紙を押さえる練習も正答。",""],[42,"a",58,"2",31,"関連",false,"short","末梢神経損傷後の機能代償","つまむときに母指の腹と示指の腹が向き合わない。対立スプリントが助けるのは何か。",["手指の感覚を回復させること","母指の位置を整えて指腹を向き合わせること","前腕を回外させること"],1,"装具は母指の位置を整えてピンチ動作を補う。原問で誤りとして選ぶのは、神経の再生を促すために脱神経筋を十分に引き伸ばすという記述。",""],[42,"a",63,"5",32,"主題",false,"opp","橈骨神経麻痺と伸展補助","下垂手に加えて指の付け根も伸ばしにくい。オッペンハイマー型が伸展方向に補助する組合せはどれか。",["母指IP関節と手指DIP関節","肘関節と手関節","手関節と手指MP関節"],2,"手関節とMP関節の伸展を助ける。指先の関節を固定する装具とは目的が違う。前腕から伸びる鋼線と指のループを模型で追ってみよう。",""],[41,"a",18,"3・4",13,"主題",false,"cock","手関節装具の適合確認","下垂手に対して掌側から手関節を支える装具を作った。装着後、圧迫による発赤に特に注意したいのはどこか。",["第3指の爪先","橈骨・尺骨の茎状突起","示指のDIP関節背側"],1,"両側の茎状突起は皮下に突出し、局所的に圧が集中しやすい。原問ではその除圧に加え、遠位・近位・手関節付近の3か所での固定も正答。",""],[41,"a",56,"2",30,"関連",false,"short","正中神経縫合後とつまみ","前腕遠位で正中神経を損傷した人が、母指の位置を保てずにつまみにくい。手関節を自由にして対立を補うならどれか。",["短対立装具","コックアップ・スプリント","虫様筋カフ"],0,"短対立装具は手関節をまたがず母指対立を補う。原問は縫合後3週の不適切な対応を問う。修復部を伸張する手関節背屈位での手指運動が該当する。",""],[41,"a",57,"4",31,"主題",false,"cake","末梢神経と装具の組合せ","次のうち、麻痺によって失われた主な動きを補う目的と合わない組合せはどれか。",["橈骨神経麻痺とトーマス型","尺骨神経麻痺とナックルベンダー","正中神経麻痺による対立困難とパンケーキ型"],2,"母指の対立が難しい場合は、対立位を保つ装具が候補になる。手指を伸展位に保つパンケーキ型とは、支えたい関節と方向が異なる。",""]],links={"41":["https://www.mhlw.go.jp/topics/2006/04/dl/tp0419-4-2am.pdf",null,"https://www.mhlw.go.jp/topics/2006/04/dl/tp0419-4-2-kaitou.pdf"],"42":["https://www.mhlw.go.jp/topics/2007/04/dl/tp0427-2e.pdf",null,"https://www.mhlw.go.jp/topics/2007/04/dl/tp0427-2g.pdf"],"43":["https://www.mhlw.go.jp/topics/2008/04/dl/tp0418-7f.pdf",null,"https://www.mhlw.go.jp/topics/2008/04/dl/tp0418-7h.pdf"],"44":["https://www.mhlw.go.jp/topics/2009/04/dl/tp0422-4f.pdf",null,"https://www.mhlw.go.jp/topics/2009/04/dl/tp0422-4e.pdf"],"45":["https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_01.pdf","https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_03.pdf","https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_05.pdf","https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_02.pdf","https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_04.pdf"],"46":["https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_01.pdf","https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_03.pdf","https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_05.pdf","https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_02.pdf","https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_04.pdf"],"47":["https://www.mhlw.go.jp/topics/2012/04/dl/tp_siken_47_sagyo_am1.pdf","https://www.mhlw.go.jp/topics/2012/04/dl/tp_siken_47_sagyo_pm1.pdf","https://www.mhlw.go.jp/topics/2012/04/dl/tp_siken_47_sagyo.pdf",null,null,"https://www.mhlw.go.jp/topics/2012/04/tp0420-06.html"],"48":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06f.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06h.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06j.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06g.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06i.pdf"],"49":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2a.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2c.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2e.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2b.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp140512-06-2d.pdf"],"50":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2am_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2pm_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2am_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2pm_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp150511-06.html"],"51":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2am_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2pm_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2am_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp160411-06-2pm_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp160411-06.html"],"52":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp170425-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp170425-08_09.html"],"53":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp180511-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp180511-08_09.html"],"54":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp190415-08_09.html"],"55":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp200414-08_09.html"],"56":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp210416-08_09.html"],"57":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-08_09.html"],"58":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-08_09.html"],"59":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-08_09.html"],"60":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-08_09.html"],"61":["https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09a_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09a_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_02.pdf","https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-08_09.html"]},booklets={"43a10":"https://www.mhlw.go.jp/topics/2008/04/dl/tp0418-7g.pdf","45b6":"https://www.mhlw.go.jp/topics/2010/04/dl/tp_siken_45_sagyo_04.pdf","46a7":"https://www.mhlw.go.jp/topics/2011/04/dl/tp_siken_46_sagyo_02.pdf","48b8":"https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp130422-06i.pdf","50a12":"https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp150511-06-2am_02.pdf#page=5","55b8":"https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-09b_02.pdf#page=5"};
+// Representative functional paths. The label and rendered path use the same key.
+const routes={
+ ecr:['手関節背屈','長橈側手根伸筋','長橈側手根伸筋腱','橈骨神経の筋枝','R','第2中手骨底の背側に付く。手首の背屈と橈屈に働く。神経は肘付近で筋へ向かう枝を示す。',1],
+ ed:['MP伸展','指伸筋','指伸筋腱・伸筋腱膜','後骨間神経（橈骨神経系）','R','手背を通る腱がMPの背側をまたぎ、指を開く。運動枝を示し、手背の皮膚に分布する浅枝は省略。',1],
+ center:['PIP伸展','指伸筋','指伸筋腱の中央索','後骨間神経（橈骨神経系）','R','環指を例に、中央索が中節骨底に付く位置を示す。PIPの伸展には手内在筋も関わる。',1],
+ terminal:['DIP伸展','指伸筋','伸筋腱膜の側索・終末腱','後骨間神経（橈骨神経系）','R','環指の両側の側索が合流し、末節骨底の背側に付く。終末腱には内在筋の力も伝わる。',1],
+ lum34:['環・小指の内在筋','第3・4虫様筋','虫様筋腱・伸筋腱膜橈側','尺骨神経深枝','U','典型例では、第3は中指と環指、第4は環指と小指の深指屈筋腱から起こる。MPの掌側を通り、各指の伸筋腱膜の橈側へ。MP屈曲とIP伸展に関わる。',2],
+ lum12:['示・中指の内在筋','第1・2虫様筋','虫様筋腱・伸筋腱膜橈側','正中神経の筋枝','M','第1は示指、第2は中指の深指屈筋腱の橈側から起こり、各指の伸筋腱膜の橈側へ向かう。第3・4虫様筋と同じくMP屈曲とIP伸展に働く。',2],
+ inter:['環・小指の骨間筋','掌側骨間筋（環・小指）','基節骨・伸筋腱膜への付着','尺骨神経深枝','U','第4・5中手骨の橈側から、それぞれの基節骨底と伸筋腱膜へ向かう。環指と小指を中指に近づけ、MP屈曲とIP伸展も助ける。',2],
+ op:['母指対立','母指対立筋','第1中手骨への付着部','正中神経反回枝','M','母指球の深層で第1中手骨に広く付く。長い独立した腱を持たないため、腱の色で付着部を示す。',2],
+ apb:['母指の掌側外転','短母指外転筋','短母指外転筋腱','正中神経反回枝','M','母指の基節骨底の橈側などに付き、母指を手掌面から離す。母指を他指に向ける準備となる。',2],
+ adp:['母指内転','母指内転筋（横頭）','母指基節骨底への付着部','尺骨神経深枝','U','横頭は第3中手骨から母指の基節骨底尺側へ向かう。短母指外転筋と異なる神経が支配する。',2],
+ fpl:['母指IP屈曲','長母指屈筋','長母指屈筋腱','前骨間神経（正中神経系）','M','手根管を抜け、母指の末節骨底の掌側へ至る。前骨間神経は手根管に入るより近位で分岐する。',2],
+ epl:['母指IP伸展','長母指伸筋','長母指伸筋腱','後骨間神経（橈骨神経系）','R','腱が橈骨の背側を回って、母指の末節骨底へ向かう。長母指屈筋腱とは停止する面が異なる。',1],
+ fds:['PIP屈曲','浅指屈筋','浅指屈筋腱','正中神経の筋枝','M','基節部で腱が二つに分かれ、中節骨の両側に付く。DIPを越えない。屈筋群の筋腹と代表的な筋枝を示す。',2],
+ fdp12:['示・中指のDIP屈曲','深指屈筋（橈側部）','深指屈筋腱（示・中指）','前骨間神経（正中神経系）','M','深指屈筋は尺骨と前腕骨間膜から起こる。腱は浅指屈筋腱の間を抜けて末節骨底の掌側へ。示・中指側を前骨間神経が支配する典型例。',2],
+ fdp34:['環・小指のDIP屈曲','深指屈筋（尺側部）','深指屈筋腱（環・小指）','尺骨神経の筋枝','U','環・小指へ向かう腱はDIPを越える。筋枝は前腕で分かれ、手内筋を支配する深枝とは位置が違う。',2],
+ tunnel:['手根管内の位置関係','浅・深指屈筋と長母指屈筋','手根管を通る屈筋腱9本','手根管を通る正中神経','M','浅指屈筋腱4本、深指屈筋腱4本、長母指屈筋腱1本。正中神経は示・中指の屈筋腱より浅く、長母指屈筋腱の尺側を通る。全ての筋の支配を表す図ではない。',2],
+ biceps:['肘屈曲・前腕回外','上腕二頭筋','上腕二頭筋遠位腱','筋皮神経の筋枝','C','上腕前面から肘の前を通り橈骨粗面へ。食具を口へ運ぶ動作に使う筋の一例。',1],
+ delta:['上腕の支持・肩外転','三角筋（中部）','三角筋粗面への付着部','腋窩神経の筋枝','A','肩峰から上腕骨の外側へ向かう。神経は上腕骨外科頸の後方を回る。片麻痺の原因を腋窩神経障害とみなさない。',1],
+ supra:['腱板の保護','棘上筋','棘上筋腱','肩甲上神経の筋枝','S','棘上窩から肩峰の下を通り、上腕骨大結節へ付く。腱板のうち棘上筋を示す。',2]
+};
+const lessonPaths={
+ cock:['ecr','背屈を補う','手首を支えて、長橈側手根伸筋などが弱いときの下垂を抑える。指のMP伸展は直接補わない。'],
+ night:['tunnel op','神経への負担を軽減','手首を中間位に保ち、手根管内の正中神経への負担を減らす。母指対立筋は症状を理解するための比較。'],
+ thomas:['ed ecr','MP伸展を補う','手首を支え、指をループで引き上げる。指伸筋が弱いときの「離す」動作を補助する。'],
+ opp:['ed ecr','手首と指の伸展を補う','鋼線の力で手関節の背屈とMP伸展を補う。母指の外転も助ける型を示す。'],
+ soft:['ecr fds','手関節を支える','作業中の手首を支持して負担を減らす。表示は手関節をまたぐ筋の例で、特定の神経麻痺を想定しない。'],
+ short:['op apb','母指対立を補う','第1中手骨の位置を支えて母指を他指と向かい合わせる。手関節は自由に残す。'],
+ long:['op ecr fpl','対立と手関節を支える','母指の向きと手首の安定を補う。母指の先を自力で曲げる働きは固定型では補えない。'],
+ web:['adp apb','母指の内転拘縮を防ぐ','母指内転筋が短縮しやすい方向を考え、母指と示指の間を保つ。外転筋の収縮を生む装具ではない。'],
+ sac:['fpl epl','母指IPを安定させる','屈筋腱と伸筋腱がまたぐ母指IPを局所で支持する。屈曲・伸展の両方向を制限する例。'],
+ cuff:['lum34 lum12 inter ed','MP過伸展を止める','選んだ指の基節部を支える。MP過伸展を抑え、IP伸展を引き出しやすくする。'],
+ kn:['lum34 lum12 inter','MPを曲げる力を補う','MPの屈曲に働く内在筋と同じ向きに力を加える。IPを直接伸ばす機構はない。'],
+ rk:['ed lum34','MPを伸ばす力を補う','基節部を伸展方向へ誘導する。指伸筋と、反対にMPを曲げる虫様筋とを比較する。'],
+ ik:['fds fdp34','PIP屈曲を補う','中節骨を曲げる向きに力を加える。浅指屈筋腱の付着部と、さらに先へ行く深指屈筋腱を比べる。'],
+ ir:['center lum34','PIP伸展を補う','曲がったPIPを伸展方向に誘導する。中央索が付く中節骨に注目。拘縮だけでも使用する場合がある。'],
+ ring:['center terminal','PIPの過伸展を制限','掌側板が担う過伸展の制動を外から補う。表示は関連する伸展機構で、掌側板自体は省略。'],
+ mallet:['terminal fdp34','DIPを伸展位に保持','終末腱の働きが損なわれて垂れた指先を支える。PIPは自由に残す。'],
+ hinge:['ecr fdp12 op','残存する背屈を利用','長橈側手根伸筋などの力を利用し、連結部で示指・中指の屈曲を補う。背屈の力そのものは装具が作らない。'],
+ cake:['fds fdp34','手掌を開いて支える','長い屈筋群による握り込みに対し、可動域内で指を広く支持して清掃のための空間を保つ。'],
+ rest:['fds ed','関節を休ませる','手関節と手指をまとめて支える。屈筋腱と伸筋腱は姿勢による張り方の違いを考える目印。'],
+ burn:['lum34 lum12 inter','変形を予防する','手内在筋が働くときに似たMP屈曲・IP伸展位を保つ。熱傷による拘縮の予防が目的。'],
+ kleinert:['fds fdp12 fdp34 ed','修復した屈筋腱を保護','ゴムによる他動屈曲と指伸筋による自動伸展を組み合わせる。図では個々の縫合位置は示さない。'],
+ bfo:['biceps','前腕の重さを支える','支柱と前腕受けで重力負担を減らす。残っている肩・肘の運動を使って食具を運ぶ。'],
+ sling:['delta','肩への牽引を軽減','前腕を下から支えて肩にかかる力を減らす。三角筋は肩を支える筋の一例。'],
+ shoulder:['supra delta','外転位を保ち修復部を保護','外転枕で上腕を体幹から離して支える。棘上筋腱修復後の保護を想定した例。']
+};
+const nerveInk={M:0xffd249,U:0x85f49c,R:0xd2a2ff,C:0xffad49,A:0xffd249,S:0x85f49c};
+const tissueColor=(path,layer)=>layer===3?0xff6475:layer===4?0x55cdff:nerveInk[routes[path][4]];
+const routeList=id=>lessonPaths[id][0].split(' ');
+const longPaths=['ecr','ed','center','terminal','fpl','epl','fds','fdp12','fdp34','tunnel'];
+// Angles are illustrative kinematic keys, never a patient measurement or treatment guide.
+// Nerve involvement and the span of the orthosis are independent.
+const cuffState={combined:false,wide:false,finger:2,limited:false};
+const cuffDigits=['示指','中指','環指','小指'];
+const cuffInvolved=(i,c=cuffState)=>i>=2||c.combined;
+const cuffCovered=(i,c=cuffState)=>i>=2||c.wide;
+function motionPose(id,worn,p,limited=false,cuff=cuffState){
+ const mix=(a,b,k)=>a+(b-a)*k,blend=(a,b,k)=>a.map((x,i)=>mix(x,b[i],k));
+ const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+ const s=smooth(p),toward=(a,b)=>mix(a,b,s),yes=worn;
+ let wrist=0,thumb=null,arm=null;
+ switch(id){
+  case 'cock':wrist=yes?18:toward(-4,-37);break;
+  case 'soft':wrist=yes?toward(6,-2):toward(6,-31);break;
+  case 'night':wrist=yes?0:toward(0,-41);break;
+  case 'opp':case 'thomas':wrist=yes?20:toward(-14,-32);break;
+  case 'long':wrist=yes?16:toward(7,-19);break;
+  case 'short':wrist=toward(-9,14);break;
+  case 'hinge':wrist=toward(-6,29);break;
+  case 'rest':wrist=yes?16:toward(14,-18);break;
+  case 'burn':wrist=yes?19:toward(16,-15);break;
+  case 'kleinert':wrist=-22;break
+ }
+ if(['long','short','hinge','web','opp','thomas','sac'].includes(id)){
+  // Thumb axes and fixed lengths. Opposition combines palmar abduction, flexion and rotation.
+  const axis=(x,y,z,L)=>{let d=Math.hypot(x,y,z);return [x*L/d,y*L/d,z*L/d]};
+  const plus=(a,b)=>a.map((x,i)=>x+b[i]);
+  let base=[-19,11,-6],u=[-21,29,-8],v=[-12,20,-2],t=[-7,18,-2];
+  if(['short','long','hinge'].includes(id)){
+    if(yes){
+     u=id==='hinge'?[-10,24,-29]:[-12,27,-25];v=id==='hinge'?[1,19,-18]:[-4,18,-20];t=id==='hinge'?[8,19,-6]:[6,17,-8]
+    }else{u=[-20,30,-6];v=[-9,23,-2];t=[-4,18,-2]}
+  }
+  if(id==='web'){
+   let k=yes?0:s;u=blend([-30,18,-8],[-20,30,-5],k);v=blend([-18,15,-3],[-8,22,-4],k);t=blend([-13,14,-3],[-4,19,-1],k)
+  }
+  if(id==='opp'||id==='thomas'){u=yes?[-24,22,-15]:[-14,32,-10];v=yes?[-14,19,-6]:[0,21,-8]}
+  if(id==='sac'){
+   let k=yes?0:35*s*Math.PI/180;
+   // The thumb IP hinge is rotated relative to the IP hinges of II–V.
+   // Flex the non-opposed thumb toward the index along the plane of the palm.
+   v=[-13,21,-2];
+   const forward=axis(...v,1),pad=axis(21,13,0,1);
+   t=forward.map((u,i)=>u*Math.cos(k)+pad[i]*Math.sin(k))
+  }
+  let a=plus(base,axis(...u,37)),b=plus(a,axis(...v,25)),c=plus(b,axis(...t,19));
+  thumb=[base,a,b,c]
+ }
+ if(['sling','shoulder','bfo'].includes(id)){
+   let sub=(a,b)=>a.map((x,i)=>x-b[i]),add=(a,b)=>a.map((x,i)=>x+b[i]);
+   let rx=([x,y,z],t)=>[x,y*Math.cos(t)-z*Math.sin(t),y*Math.sin(t)+z*Math.cos(t)];
+   let ry=([x,y,z],t)=>[x*Math.cos(t)+z*Math.sin(t),y,z*Math.cos(t)-x*Math.sin(t)];
+   let rz=([x,y,z],t)=>[x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t),z];
+   let L=[-53,93,0],U,D;
+   if(id==='sling'){U=[-13,-78,30];D=rz([76,6,29],yes?0:-1.46*s)}
+   if(id==='shoulder'){U=rz([-44,-78,13],yes?0:.44*s);D=[45,-3,67]}
+   if(id==='bfo'){
+    let a=yes?.47*s:.14*s;
+    U=ry([-21,-85,15],a);
+    D=rx(ry([45,9,69],a),yes?0:.42*s)
+   }
+   let E=add(L,U);arm={L,E,W:add(E,D)}
+ }
+ let digs=[];
+ for(let i=0;i<4;i++){
+  const ulnar=i>=2,ring=i===2,base=[8+1.6*i,12+i*2,5],open=[3,5,2],curled=[43,56,22],to=(a,b)=>blend(a,b,s);
+  let q=base;
+  switch(id){
+   case 'cuff': {
+    const weak=cuffInvolved(i,cuff),blocked=yes&&cuffCovered(i,cuff);
+    const early=smooth(p/.4),late=smooth((p-.4)/.6);
+    // All digits approach the same stop. Only covered MP joints stop there.
+    const stop=48-72*smooth(.4);
+    const mp=p<=.4?48-72*s:blocked?stop:weak?48-72*s:mix(stop,3,late);
+    const freeIP=!weak||(blocked&&!limited);
+    q=[mp,56-12*early+(freeIP?-41:blocked?-1:6)*late,24-6*early+(freeIP?-16:blocked?0:4)*late];
+    break
+   }
+   case 'kn': q=to([1,13,4],yes?[43,21,7]:[9,21,7]);break;
+   case 'rk': q=to([51,29,11],yes?[8,14,6]:[37,14,6]);break;
+   case 'ik':if(ring)q=to([6,5,3],yes?[6,48,6]:[6,15,6]);break;
+   case 'ir':if(ring)q=to([8,54,10],yes?[8,14,8]:[8,41,8]);break;
+   case 'ring':if(ring)q=to([8,42,17],yes?[5,3,12]:[5,-22,27]);break;
+   case 'mallet':if(ring)q=[7,toward(35,4),yes?0:39];break;
+   case 'cock':q=to([13,12,6],[40,57,24]);break;
+   case 'night':q=[18,22,13];break;
+   case 'soft':q=to([9,17,6],[28,49,21]);break;
+   case 'thomas':case 'opp':q=to([54,37,16],yes?[5,8,4]:[43,10,4]);break;
+   case 'short':case 'long':if(i<=1)q=to([5,9,4],i===0?[44,61,24]:[35,46,20]);break;
+   case 'hinge':if(i<=1)q=to([8,12,7],yes?[58,41,9]:[22,22,10]);break;
+   case 'rest':q=yes?[32,22,10]:to([32,22,10],[45,45,24]);break;
+   case 'cake':q=yes?[7,9,4]:to([7,9,4],[42,53,26]);break;
+   case 'burn':q=yes?[62,0,0]:to([62,0,0],[-12,44,17]);break;
+   case 'kleinert':{
+     let f=yes?(p<=.5?smooth(p*2):smooth(2-p*2)):0;
+     q=[39,53-45*f,23-19*f];break
+   }
+  }
+  digs.push(q)
+ }
+ return {wrist,thumb,arm,digs}
+}
+// Right hand. Axes point to the little finger, fingertips and dorsum.
+const HandModel=(()=>{
+const {sin,cos,abs,sqrt,PI,min,max,hypot,pow}=Math,rad=PI/180;
+const add=(p,q)=>[p[0]+q[0],p[1]+q[1],p[2]+q[2]],sub=(p,q)=>[p[0]-q[0],p[1]-q[1],p[2]-q[2]],mul=(p,a)=>[p[0]*a,p[1]*a,p[2]*a],lerp=(p,q,a)=>add(p,mul(sub(q,p),a)),unit=p=>mul(p,1/(hypot(...p)||1)),cross=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];
+const o=[0,0,0],X=[1,0,0],Y=[0,1,0],Z=[0,0,1],rotate=([x,y,z],t)=>[x,y*cos(t)-z*sin(t),y*sin(t)+z*cos(t)];
+const skin=0xefa982, blush=0xeaa07e, nail=0xffd6c0, bone=0xffedcc, joint=0xe8bd8c, focus=0xee653e, sea=0x218e8c, mint=0x64c8b5, deep=0x184258, seam=0x87e4cf, pad=0x356679, line=0xe68733, alloy=0x99b4c4, shade=0x467d92;
+function build(id,worn,drive=0.72,opts={}){
+ const v=[],tris=[],markers=[];let layer=0;
+ const pose=opts.pose,player=!!pose;
+ const form=opts.cuff||{wide:false,combined:false,finger:2,limited:false};
+ const traced=id==='cuff'?form.finger:2,firstCovered=id==='cuff'&&!form.wide?2:0;
+ const endPose=id==='cuff'&&!player&&typeof motionPose==='function'?motionPose('cuff',worn,1,form.limited,form):null;
+ const select=(...list)=>list.includes(id),w=worn?1:0;
+ const mp=select('kn','rk','cuff'),ip=select('ik','ir','ring','mallet'),op=select('short','long','web','hinge'),hook=id==='hinge',rest=select('cake','rest','burn');
+ let angle=({cock:-32+50*w,night:0,long:-12+29*w,opp:-27+47*w,kleinert:-22,thomas:-27+47*w,hinge:-6+38*drive,rest:16*w,burn:19*w,soft:8*w}[id]||0)*rad;
+ if(player)angle=pose.wrist*rad;
+ function H(x,y,z){return rotate([x,y,z],angle)}
+ const axisY=rotate(Y,angle),axisZ=rotate(Z,angle);
+ function mesh(rows,cols,fn,c,closed=true){
+   if(player){
+    if((layer===1&&opts.alpha===1)||(layer===0&&opts.alpha===0))return;
+    if(cols>8&&opts.fast)cols=Math.max(7,Math.ceil(cols*.53));
+   }
+   let off=v.length,uv=[],a,b,i;
+   for(a=0;a<rows;a++)for(b=0;b<cols;b++){let pt=fn(a,b/(closed?cols:cols-1));uv.push(pt)}
+   const g=(a,b)=>uv[max(0,min(rows-1,a))*cols+(closed?(b+cols)%cols:max(0,min(cols-1,b)))];
+   for(a=0;a<rows;a++)for(b=0;b<cols;b++){
+     const n=unit(cross(sub(g(a,b+1),g(a,b-1)),sub(g(a+1,b),g(a-1,b))));
+     v.push([...g(a,b),...n]);
+     if(a&&(b||closed)){let i=off+a*cols+b,j=b?i-1:i+cols-1;let color=typeof c==='function'?c(a,b):c;if(color!=null)tris.push([j-cols,i-cols,j,color,layer],[i-cols,i,j,color,layer])}
+   }
+ }
+ function loft(rows,color,n=22){mesh(rows.length,n,(i,k)=>{let [p,u,s]=rows[i];return add(p,add(mul(u,cos(k*PI*2)),mul(s,sin(k*PI*2))))},color)}
+ function lineTube(path,r,c,n=10,axis){
+   let rows=[],last=axis;
+   for(let i=0;i<path.length;i++){
+    let t=unit(sub(path[min(path.length-1,i+1)],path[max(0,i-1)])),side=last||(abs(t[0])<.88?X:Z);
+    let b=unit(cross(side,t));last=unit(cross(t,b));let rr=Array.isArray(r)?r[i]:r;
+    rows.push([path[i],mul(last,rr),mul(b,rr)])
+   }loft(rows,c,n)
+ }
+ function rod(p,q,r,c,n=12){lineTube([p,lerp(p,q,.005),lerp(p,q,.995),q],[.01,r,r,.01],c,n)}
+ function oval(p,size,c,u=X,t=Y,s=Z,n=16){let rows=[];for(let k=0;k<=10;k++){let a=(k/10-.5)*PI*.999;rows.push([add(p,mul(t,size[1]*sin(a))),mul(u,size[0]*cos(a)),mul(s,size[2]*cos(a))])}loft(rows,c,n)}
+ function ball(p,r,c){oval(p,[r,r,r],c)}
+ function rounded(r,k){let x=cos(k),z=sin(k);return [r[0]*Math.sign(x)*pow(abs(x),.72),r[1]*Math.sign(z)*pow(abs(z),.72)]}
+// Mesh tubes are attached to the articulated bone frames.
+ const path=opts.path, bio=path&&opts.alpha<.999&&!opts.solo&&!!(opts.mask&7);
+ const full=bio&&longPaths.includes(path), pins={};
+ function fibre(li,pts,r,highlight=false){
+   layer=li;
+   let curve=[],rr=[],tint=tissueColor(path,li),n=li===3?18:10;
+   for(let i=0;i<pts.length-1;i++){
+    let a=pts[max(0,i-1)],b=pts[i],c=pts[i+1],d=pts[min(pts.length-1,i+2)];
+    for(let step=0;step<4;step++){
+     let t=step/4,u=t*t;
+     curve.push(b.map((x,k)=>x+.5*t*((c[k]-a[k])+t*(2*a[k]-5*x+4*c[k]-d[k])+u*(3*(x-c[k])+d[k]-a[k]))));
+     rr.push(Array.isArray(r)?r[i]*(1-t)+r[i+1]*t:r)
+    }
+   }
+   curve.push(pts.at(-1));rr.push(Array.isArray(r)?r.at(-1):r);
+   let color=li===3?(i,j)=>[3,7,11,15].includes(j)?0xe95469:tint:tint;
+   lineTube(curve,rr,color,n);
+   if(li!==3){for(let i of [0,curve.length-1])oval(curve[i],[rr[i],rr[i],rr[i]],tint,X,Y,Z,8)}
+   if(highlight!==false||!pins[li])pins[li]=pts[highlight===false?Math.floor(pts.length/2):highlight];
+ }
+ function mus(pts,rad,ix){fibre(3,pts,rad,ix)}
+ function ten(pts,rad=1.88,ix){fibre(4,pts,rad,ix)}
+ function nv(pts,rad=2.35,ix){fibre(5,pts,rad,ix)}
+ function armPath(L,E,F){
+   // +x is medial. Follow the humeral shaft and, for biceps, the plane of elbow flexion.
+   const shaft=unit(sub(E,L)),front=path==='biceps'?unit(sub(F(1),E)):Z;
+   const medial=unit(cross(front,shaft)),anterior=unit(cross(shaft,medial));
+   const U=(a,x=0,z=0)=>add(lerp(L,E,a),add(mul(medial,x),mul(anterior,z)));
+   if(path==='biceps'){
+    mus([U(.04,0,7),U(.22,0,8),U(.47,0,8.6),U(.64,0,8),U(.8,0,8)],[1.4,5.8,6.6,5,2.2],2);
+    ten([U(.79,0,8),U(.88,0,10),F(.1,9,3),F(.185,4,2.8)],[2.7,2.3,2.2,2.7],2);
+    nv([U(.04,13,0),U(.22,10,3),U(.36,6,5),U(.47,5,7)],1.95,1)
+   }
+   if(path==='delta'){
+    mus([U(-.08,-4,0),U(.025,-10,1),U(.19,-13,1),U(.34,-11,1),U(.47,-7,0)],[2,7,7.7,5,2],2);
+    ten([U(.42,-9,0),U(.48,-7,0),U(.54,-5,0)],[3.3,2.7,1.9],1);
+    nv([U(.14,11,-4),U(.19,4,-9),U(.21,-4,-9),U(.21,-10,-6),U(.15,-12,-3)],2,2)
+   }
+   if(path==='supra'){
+    mus([[-12,92,-16],[-20,93,-19],[-30,94,-20],[-39,97,-14],[-46,100,-6]],[1.7,6.2,7,5.6,2.3],2);
+    ten([[-44,99,-9],[-51,102,-4],[-58,101,0],U(-.012,-8,1)],[3.4,3.1,2.8,3.2],2);
+    nv([[-13,111,-6],[-23,105,-9],[-31,102,-16],[-34,99,-20],[-30,96,-22]],1.85,2)
+   }
+ }
+ function handPath(){
+   const tip=(i,j,k,z,x=0)=>zone(i,j,k,z,x);
+   const T=(i,k,z,x=0)=>{let f=thumbFrames[i];return add(lerp(thumbPath[i],thumbPath[i+1],k),add(mul(f.s,z),mul(f.u,x)))};
+   const deepBranch=(end)=>nv([[17,handLength+3,-12],[18,-16,-11],[19,1,-12],H(21,14,-13),H(17,24,-9),H(10,29,-6),end],1.98,3);
+   const median=(end)=>nv([[-3.5,handLength+3,-14.9],[-3.5,-20,-14.9],[-3.5,0,-14.9],H(-3.5,15,-15.2),H(-8,25,-14.8),end],1.86,2);
+   const recur=end=>{median(H(-10,29,-14));nv([H(-10,29,-14),H(-15,31,-16),H(-20,26,-18),end],1.7,2)};
+   const pin=e=>nv([[-21,-220,-13],[-24,-205,-9],[-29,-192,1],[-24,-176,11],[-13,-166,13],e],2.45,3);
+   const ain=e=>nv([[3,-218,-17],[2,-193,-17],[-4,-176,-12],[-6,-151,-8],e],2.38,2);
+   if(path==='ecr'){
+    mus([[-26,-217,2],[-32,-189,5],[-32,-158,9],[-28,-127,13],[-23,-96,14]],[2.1,8,9.4,6,2.4],2);
+    ten([[-23,-96,14],[-21,-61,14],[-17,-21,12],[-16,-1,10],H(-18,10,8),H(-19,21,5)],[2.8,2.6,2.54,2.55,2.75,3.1],3);
+    nv([[-16,-222,-14],[-21,-216,-10],[-26,-207,-6],[-31,-197,1],[-33,-183,4]],2.46,2)
+   }
+   if(['ed','center','terminal'].includes(path)){
+    mus([[-28,-215,8],[-15,-189,18],[-4,-151,19],[0,-116,16],[1,-81,14]],[2,8.3,11.4,8,3],2);
+    pin([-9,-158,16]);
+    for(let i of path==='ed'?[0,1,2,3]:[2]){
+     let f=fingers[i],x=f.x,z0=tip(i,0,.32,6.8),join=tip(i,1,.72,5.6);
+     ten([[1+(i-1.5)*3,-91,15],[x*.24+2,-51,13],[x*.28+1,-8,11],H(x*.43,20,9),H(x*.88,f.y-17,8),tip(i,0,0,7.2),z0],path==='ed'?1.86:2.45,i===2?5:false);
+     if(path!=='terminal')ten([z0,tip(i,0,.72,6.6),tip(i,1,.01,6.1),tip(i,1,.22,4.8)],path==='ed'?1.38:2.04,path==='center'?2:false);
+     if(path!=='center'){
+      for(let s of [-1,1])ten([z0,tip(i,0,.68,4.7,s*4.2),tip(i,1,.05,3.3,s*5),tip(i,1,.4,4.8,s*3.8),join],path==='ed'?1.04:1.55);
+      ten([join,tip(i,2,.03,5.25),tip(i,2,.24,4.24)],path==='ed'?1.56:2.2,path==='terminal'?1:false)
+     }
+    }
+   }
+   if(['lum34','lum12','inter'].includes(path)){
+    let medianSide=path==='lum12',inter=path==='inter';
+    for(let i of medianSide?[0,1]:[2,3]){
+     let f=fingers[i],x=f.x,y=f.y,base=(x-8)*.67,mid=H(base,42,inter?-3:-9.3);
+     let join=H(x-8.1,y-6,-7.6);
+     if(inter){
+      // Palmar interossei of the ring and little fingers occupy the radial side of MC IV and V.
+      join=H(x-7.1,y-5,-4.75);
+      mus([H(x*.7-4.6,24,-2.3),H(x*.78-7,34,-2.5),mid,H(x-8.5,y-14,-4.3),join],[1.2,3.2,4.2,3.4,1.8],i===2?2:false);
+     }else{
+      // I/II: radial side of a single FDP tendon. III/IV: facing sides of two adjacent FDP tendons.
+      let core=H(base,37,-9.8);
+      mus([H(x*.54-1.8,26,-8.3),H(x*.59-3,32,-9.4),core,mid,H(x-8.8,y-15,-9.1),join],[1,2.35,3.45,3.9,3.6,1.8],i===(medianSide?0:2)?3:false);
+      if(!medianSide)mus([H(fingers[i-1].x*.54+1.8,26,-8.3),H(fingers[i-1].x*.59+3,32,-9.4),core],[1,2.2,2.55]);
+     }
+     let stop=tip(i,0,.43,3.5,-6.3);
+     ten([join,tip(i,0,.04,inter?-3.8:-6.1,-7.5),tip(i,0,.18,-.65,-8.2),stop,tip(i,0,.78,3.75,-5.2),tip(i,1,.04,3.6,-4.65)],[1.85,1.76,1.7,1.9,1.53,1.14],i===(medianSide?0:2)?2:false);
+     if(inter)ten([tip(i,0,.04,-3.8,-7.5),tip(i,0,.09,-.8,-4.7)],1.7)
+     let end=H(base,41,inter?-4:-10.8);
+     if(medianSide)nv([H(-9,26,-14),H(base*.75,32,-13),end],1.51);
+     else nv([H(10,29,-6),H(base,33,-6.5),end],1.55)
+    }
+    if(medianSide)median(H(-9,26,-14));else deepBranch(H(.8,32,-6))
+   }
+   if(path==='op'||path==='apb'){
+    let isOp=path==='op',end=T(0,.78,-4.3,-4.1),start=H(-17,11,-9.5),p=H(-23,22,-16);
+    if(isOp){
+     mus([start,p,T(0,.54,-8,-5),end],[1.5,5.7,6.9,2.6],2);
+     ten([T(0,.33,-3.5,-5.3),T(0,.59,-3.6,-5.5),T(0,.92,-3,-4.9)],[1.86,3.05,1.85],1)
+    }else{
+     mus([H(-12,10,-12),H(-19,22,-18),T(0,.63,-10,-6),T(0,.93,-7.5,-6)],[1.2,4.8,6.1,2.05],2);
+     ten([T(0,.91,-7.6,-6),T(1,.035,-5,-6.5),T(1,.17,-2,-5.1)],2.05,1)
+    }
+    recur(isOp?p:H(-22,23,-18))
+   }
+   if(path==='adp'){
+    let e=T(0,.95,-4.5,6.0);
+    mus([H(-8,49,-5),H(-15,46,-8),lerp(H(-14,44,-8),e,.62),e],[3.5,7.1,6.2,2.1],2);
+    ten([e,T(1,.02,-3,6),T(1,.12,-2,5.2)],2.3,1);
+    deepBranch(H(-6,33,-6));nv([H(-6,33,-6),H(-13,37,-7),H(-16,44,-8)],1.56)
+   }
+   if(path==='fpl'||path==='epl'){
+    let flex=path==='fpl',z=flex?-1:1;
+    if(flex){
+     mus([[-14,-179,-9],[-19,-145,-15],[-19,-107,-16],[-16,-75,-14],[-11,-52,-10]],[1.85,7.4,8,5,2.25],2);
+     ain([-16,-140,-14])
+    }else{
+     mus([[13,-172,9],[11,-144,15],[4,-117,16],[-2,-88,17],[-6,-65,14]],[1.64,6.4,7,5.1,2.3],2);
+     pin([8,-142,14])
+    }
+    let base=flex?[[-11,-52,-10],[-11.5,-18,-11.5],[-11.5,1,-11],H(-15.5,15,-11)]:[[-6,-65,14],[-8,-26,12],[-9,-7,12],H(-15,4,12),H(-26,14,8)];
+    ten([...base,T(0,.62,7*z),T(1,.05,7.7*z),T(1,.7,7*z),T(2,.02,6*z),T(2,.25,4.1*z)],2.17,base.length+2)
+   }
+   if(['fds','fdp12','fdp34','tunnel'].includes(path)){
+    let u=path==='fdp34',fds=path==='fds',tunnel=path==='tunnel';
+    if(tunnel)medianPath();
+    else if(fds)nv([[8,-219,-15],[6,-196,-18],[2,-182,-18],[7,-165,-21]],2.46,1);
+    else if(u)nv([[26,-217,-5],[25,-199,-10],[21,-171,-12],[14,-149,-13]],2.52,2);
+    else ain([-8,-140,-12]);
+    // Median nerve lies palmar to the II/III flexors, ulnar to FPL.
+    function medianPath(){nv([[6,-218,-17],[4,-173,-14],[4,-108,-15],[-2,-43,-16],[-3.5,0,-14.9],H(-3.5,17,-15.2),H(-7,29,-14.8)],[2,1.8,1.8,1.9,1.73,1.8,2.1],4)}
+    for(let part of tunnel?['fds','fdp12','fdp34']:[path]){
+     let shallow=part==='fds',ul=part==='fdp34';
+     let x=shallow?2:ul?14:-5,z=shallow?-22:-11;
+     mus([[shallow?24:ul?15:8,-212,shallow?-8:-7],[x+4,-178,z],[x,-142,z],[x,-108,z+1],[x*.62,-77,z*.72]],[2,6.8,shallow?8.4:7.2,6.4,3],part===path||shallow?2:false);
+     for(let i of shallow?[0,1,2,3]:ul?[2,3]:[0,1]){
+      let f=fingers[i],xx=f.x,Xw=(i-1.5)*4.9+1.7,a=shallow?-11.35:-7.8;
+      let p=[[x+(i-1.5)*2,-93,z*.8],[Xw,-61,a*1.24],[Xw,-20,a],H(Xw,6,a),H(xx*.54,26,a)];
+      if(tunnel){ten(p,1.65);continue}
+      // FDS is superficial until it splits into two slips either side of FDP.
+      let volar=unit(add(axisZ,f.frames[0].s));
+      p.push(H(xx*.91,f.y-13,a),add(f.pts[0],mul(volar,shallow?-9.25:-6.43)),tip(i,0,.29,shallow?-7.65:-4.98));
+      ten(p,shallow?1.36:1.45);
+      if(shallow)for(let s of [-1,1])ten([p.at(-1),tip(i,0,.54,-5.8,s*4.14),tip(i,1,.03,-3.9,s*4.7),tip(i,1,.43,-1.9,s*4.15)],1.39,i===2&&s===1?2:false);
+      else ten([p.at(-1),tip(i,0,.7,-6.4),tip(i,1,.03,-5.95),tip(i,1,.67,-5.6),tip(i,2,.03,-5.24),tip(i,2,.21,-4.1)],1.7,i===(u?2:0)?4:false)
+     }
+    }
+    if(tunnel){
+     mus([[-16,-155,-11],[-20,-125,-17],[-18,-98,-15],[-11,-73,-12]],[2,5,6.6,2]);
+     ten([[-11,-73,-12],[-11.3,-30,-11.6],H(-11.3,2,-11),H(-17,21,-12)],1.84,2)
+    }
+   }
+ }
+ // A rounded palm continues across the radiocarpal joint to the forearm.
+ if(select("sling","shoulder","bfo")){
+  let bfo=id==='bfo',pillow=id==='shoulder',sling=id==='sling';
+  let L=[-53,93,0],E=pillow?[-97,15,13]:bfo?[-74,8,15]:[-66,15,30],W=pillow?[-52,12,80]:bfo?[-29,17,84]:[10,21,59];
+  if(pose?.arm)({L,E,W}=pose.arm);
+  let t=unit(sub(W,E)),out=unit(cross(Y,t)),up=unit(cross(t,out)),F=(a,y=0,z=0)=>add(lerp(E,W,a),add(mul(up,y),mul(out,z)));
+  const shirt=0x9bbccc;
+  loft([[-35,46,28],[-28,48,30],[32,47,30],[65,57,32],[90,61,29],[100,56,26],[108,24,19],[109,0,0]].map(([y,x,z])=>[[0,y,0],mul(X,x),mul(Z,z)]),shirt,32);
+  lineTube([[0,100,0],[0,122,0],[0,122,0]],[18,17,.1],skin,24);
+  oval(L,[18,14,17],shirt);
+  lineTube([L,lerp(L,E,.23),lerp(L,E,.60),E],[15,14.9,12.4,11.5],skin,24);
+  lineTube([L,lerp(L,E,.14),lerp(L,E,.32),lerp(L,E,.34)],[18,18,18,17],shirt,24);
+  ball(E,11.45,skin);lineTube([E,F(.23),F(.51),F(.87),W],[11.6,13.5,11,8,7.4],skin,22);
+  // Right arm viewed from the front. F(+a) distal, +y radial, +z palmar.
+  // Follow one set of phalanx endpoints in the skin and bone views.
+  oval(F(1.135),[5.9,15.5,11],skin,out,t,up);
+  const rays=[];
+  for(let i=0;i<4;i++){
+   const y=7.05-i*4.65,d=[1.225,1.237,1.224,1.202][i],len=[.25,.271,.251,.214][i];
+   const ray=[F(d,y,0),F(d+len*.48,y*1.04,1.45),F(d+len*.76,y*1.055,3.55),F(d+len*.94,y*1.05,5.7)];
+   rays.push(ray);
+   lineTube([...ray,F(d+len,y*1.05,6.4)],[2.41,2.18,1.94,1.7,.12],skin,10,up);
+   oval(lerp(ray[2],ray[3],.68).map((q,j)=>q-out[j]*1.51+t[j]*.68),[1.2,1.66,.26],nail,up,unit(sub(ray[3],ray[2])),unit(cross(up,sub(ray[3],ray[2]))),10)
+  }
+  const pollex=[F(1.04,5,1),F(1.145,12,3),F(1.217,14.5,4.4),F(1.274,14,5.2)];
+  lineTube([...pollex,F(1.29,13.8,5.3)],[4.8,3.65,2.86,2.3,.12],skin);
+  oval(F(1.25,16.55,4.85),[1.52,2.1,.28],nail,out,t,up,10);
+  layer=1;longbone(L,E,8,.54);ball(L,8.3,pillow?focus:bone);
+  longbone(F(0,-3),F(1,-4),4.1);longbone(F(.025,4),F(1,4),4.1);
+  for(let i=0;i<4;i++){
+   let pts=rays[i];longbone(F(1.02,(7.05-i*4.65)*.69),pts[0],1.82);
+   for(let j=0;j<3;j++)jointBone(pts[j],pts[j+1],1.54-.23*j)
+  }
+  for(let j=0;j<3;j++)jointBone(pollex[j],pollex[j+1],1.96-.28*j);
+  if(!pillow)ball(E,7,focus);
+  layer=2;
+  if(worn){
+   if(bfo){
+    let base=[-113,-33,1],pivot=[-113,-15,1],joint=[-77,-15,68],post=F(.46,-18);
+    if(player){
+     let x=post[0]-pivot[0],z=post[2]-pivot[2],d=hypot(x,z),r=56,s=47,u=(r*r-s*s+d*d)/(2*d),h=sqrt(max(0,r*r-u*u));
+     joint=[pivot[0]+(u*x-h*z)/d,-15,pivot[2]+(u*z+h*x)/d]
+    }
+    rod(base,pivot,3.7,pad);rod([-119,-32,1],[-107,-32,1],5,deep);
+    rod(pivot,joint,2.3,alloy);rod(add(joint,[0,3,0]),post,2.5,sea);
+    for(let p of [pivot,joint,post])rod(add(p,[0,-4,0]),add(p,[0,5,0]),4.5,deep);
+    mesh(3,27,(i,k)=>F([.13,.37,.78][i],-16*sin(k*PI),16*cos(k*PI)),sea,false);
+    for(let a of [.13,.78])lineTube(Array.from({length:21},(_,i)=>F(a,-16*sin(i*PI/20),16*cos(i*PI/20))),1.35,mint);
+    rod(post,F(.46,-15),3.8,deep);
+   }else{
+    if(pillow){
+      loft([[-63,-4,20,19,23],[-65,9,21,24,28],[-65,23,16,21,24],[-61,50,7,13,17],[-58,63,4,6,6]].map(([x,y,z,a,b])=>[[x,y,z],mul(X,a),mul(Z,b)]),pad);
+      loft([[-4,48,32],[7,49,32]].map(([y,x,z])=>[[0,y,0],mul(X,x),mul(Z,z)]),deep,28)
+    }
+    let rpath=[F(.81,3,-16),[22,85,36],[25,108,19],[27,108,-18],[-6,65,-38],[-60,21,-27],add(E,[-9,2,0])];lineTube(rpath,3.9,deep,12);
+    loft([[-.10,4],[-.04,14],[.2,17],[.7,16],[.92,13]].map(([k,r])=>[F(k,-2),mul(up,r),mul(out,r)]),sea,28);
+    for(let a of [.13,.82])band(F(a,-1),up,out,t,18.4,17.6,8,deep)
+   }
+  }
+  if(bio){
+    layer=1;
+    if(!bfo){
+     oval([-30,78,-14],[17.5,26,3],bone);
+     lineTube([[-14,86,-17],[-32,89,-20],[-48,96,-16],[-55,104,-8],[-56,105,-1]],2.6,bone);
+     lineTube([[-6,100,13],[-19,100,11],[-41,103,8],[-53,105,2]],2.35,bone)
+    }
+    armPath(L,E,F)
+  }
+  return {v,tris,pins,pivots:[L,E,W,F(.44,-14)],points:{elbow:E,shoulder:L,forearm:F(.44,-14)},id};
+ }
+ const handLength=full?-225:select('cake','burn','rest','cock','long','thomas','night','hinge','soft','kleinert','opp')? -103:-47;
+ function sh(x,y,z){return y<=0?[x,y,z]:H(x,y,z)}
+ const rows=[[handLength,0,0,1,.6],...(full?[[-225,0,0,36,28],[-214,0,0,40,31],[-183,0,0,43,32],[-142,0,0,40,29],[-105,0,0,36,25]]:[[handLength,0,0,handLength===-103?35:28,handLength===-103?25:19],[handLength+2,0,0,handLength===-103?36:29,handLength===-103?26:20]]),...(handLength<=-103?[[-72,0,0,32,23],[-45,0,0,28.5,19.8]]:[]),[-19,0,0,26,16.2],[-6,0,0,26.4,15.8],[2,0,0,27.8,16],[14,0,-1,31,16.8],[27,-1.5,-2.5,35.2,17.3],[42,-1.2,-2.6,37.5,16],[55,0,-1.2,38,13.8],[64,-1,0,38.5,12.6],[71,-3,0,35,10.8],[76,-5,0,29,8],[79,-7,0,19,4],[80,-8,0,3,.6]];
+ mesh(rows.length,40,(i,q)=>{let [y,x,z,a,b]=rows[i],[dx,dz]=rounded([a,b],q*2*PI);return sh(x+dx,y,z+dz)},skin);
+ let fingers=[];
+ function digit(points,rads,thumb=false){
+  let units=[],rings=[];
+  // The first ray's dorsal surface faces radially at rest. As the first
+  // metacarpal pronates in opposition, its pad turns toward the finger pads.
+  const opposed=thumb&&worn&&select('short','long','hinge','burn');
+  const side=thumb?(opposed?unit(add(mul(X,-1),mul(axisZ,.27))):unit(add(axisZ,mul(X,id==='sac'?0:.21)))):X;
+  for(let i=0;i<points.length-1;i++){
+   let t=unit(sub(points[i+1],points[i])),s=unit(cross(side,t)),u=unit(cross(t,s));
+   units.push({t,s,u});
+   let a=points[i],b=points[i+1],r=rads[i],r2=rads[i+1],last=i===points.length-2;
+   for(let [k,sc] of (last?[[0,1],[.21,1.02],[.57,1.05],[.75,.98],[.88,.8],[.965,.48],[1,.06]]:[[0,1],[.22,.995],[.62,.914],[.88,.96]])){
+    let center=lerp(a,b,k),rr=(r+(r2-r)*k)*sc,n=i>0&&k===0?unit(add(s,units[i-1].s)):s;
+    rings.push([center,mul(u,rr),mul(n,rr*.96)])
+   }
+  }
+  loft(rings,skin,20);
+  const j=points.length-2,{t,s,u}=units[j],l=hypot(...sub(points[j+1],points[j])),r=rads[j],pos=lerp(points[j],points[j+1],.49);
+  oval(add(pos,mul(s,.92*r)),[r*.67,l*.295,.72],nail,u,t,s);
+  return units
+ }
+ let thumbPath,thumbFrames;
+ const moveT=op?w:0;
+ let thumbLocal=op&&id!=='web'?[[ -19,11,-6],[-36+8*moveT,39,-15-15*moveT],[-41+17*moveT,60,-18-26*moveT],[-44+27*moveT,80,-19-27*moveT]]: [[-19,11,-6],[-43,36,-13],[-57-(id==='web'?5*w:0),56,-14],[-64-(id==='web'?10*w:0),75,-12]];
+ if(id==='burn'&&w)thumbLocal=[[-19,11,-6],[-40,32,-20],[-49,51,-30],[-50,65,-42]];
+ if(hook&&w)thumbLocal=[[-19,11,-6],[-32,40,-37],[-29,59,-55],[-19,78,-66]];
+ if(pose?.thumb)thumbLocal=pose.thumb;
+ thumbPath=thumbLocal.map(p=>H(...p));
+ oval(H(-22,29,-10),[15.5,26,11.8],skin,unit(add(mul(X,.9),mul(axisY,.45))),unit(add(mul(X,-.45),mul(axisY,.9))),axisZ);
+ thumbFrames=digit(thumbPath,[14.3,11.2,9.6,8.5],true);
+ for(let i=0;i<4;i++){
+  let x=[-28,-9.5,9.2,26.9][i],y=[71,75,71,63.5][i],len=[[39,23.8,18.8],[42,27,20],[39.5,25.3,19.1],[31.5,19.5,17.5]][i],r=[9.3,9.65,9.05,8.12][i];
+  let a=7+i*1.6,b=11+i*2,d=5;
+  if(select('cock','thomas','opp')){a=48-42*(id!=='cock'?w:0);b=9;d=6}
+  if(id==='kn'){a=38*w;b=12;d=6}if(endPose)[a,b,d]=endPose.digs[i];else if(id==='cuff'&&i>=2){a=w?23:-24;b=w?3:50;d=w?2:22}
+  if(id==='rk'){a=48-43*w;b=7;d=3}
+  if((ip&&i===2)){a=5;b=({ik:0+46*w,ir:50-45*w,ring:-19+25*w,mallet:5})[id];d=(id==='mallet'?39-39*w:id==='ring'?23:4)}
+  if(id==='kleinert'){a=39;b=14+29*(1-drive);d=5+15*(1-drive)}
+  if(id==='cake'){a=36-29*w;b=45-36*w;d=25-21*w}
+  if(id==='burn'){a=10+52*w;b=37-37*w;d=14-14*w}
+  if(id==='rest'){a=32;b=22;d=10}
+  if(hook&&i<2){a=8+(w?drive*58:0);b=12+(w?drive*36:0);d=7}
+  if(player)[a,b,d]=pose.digs[i];
+  let drift=[-.093,-.024,.05,.144][i]*(id==='cake'?1.35:1);
+  let pts=[H(x,y,-.4*abs(i-1))],ang=0;
+  // An extended hand may fan out. During flexion the rays come back
+  // toward the palm rather than continuing to diverge past the knuckles.
+  for(let j=0;j<3;j++){ang-=[a,b,d][j]*rad;pts.push(add(pts[j],rotate(mul(unit([drift*cos(ang),cos(ang),sin(ang)]),len[j]),angle)))}
+  let frames=digit(pts,[r,r*.904,r*.785,r*.71]);
+  fingers.push({pts,frames,r,x,y,len,drift});oval(pts[0],[r,r*.86,r*.958],skin,X,axisY,axisZ)
+ }
+ layer=1;
+ function longbone(a,b,r,shaft=.65){
+    let p=[0,.035,.11,.23,.46,.71,.85,.94,.989,1].map(t=>lerp(a,b,t));
+    lineTube(p,[.2,.81,1,.82,shaft,shaft+.01,.87,.98,.71,.12].map(z=>r*z),bone,14)
+ }
+ longbone([-13,handLength+1,0],[-14,0,0],10.6,.58);longbone([15,handLength+1,0],[14,-2,0],7.4,.78);
+ for(let i=0;i<2;i++)for(let j=0;j<4;j++)oval(H(-18+j*12,5+i*11+(j===0?2:0),0),[6.6,6,6.5],bone,X,axisY,axisZ,10);
+ function jointBone(a,b,r){longbone(lerp(a,b,.056),lerp(a,b,.955),r,.575)}
+ for(let i=0;i<3;i++)jointBone(thumbPath[i],thumbPath[i+1],6.6-.92*i);
+ for(let [i,{pts,r,x}] of fingers.entries()){
+   jointBone(H(x*.68,18,.5),pts[0],r*.69);
+   for(let j=0;j<3;j++)jointBone(pts[j],pts[j+1],r*(.56-j*.076))
+ }
+ if(id==='sac')ball(thumbPath[2],6,focus);
+ else if(op)ball(thumbPath[0],7,focus);
+ else if(ip)ball(fingers[2].pts[id==='mallet'?2:1],5.4,focus);
+ else if(mp||select('opp','thomas','burn','kleinert')){for(let i=firstCovered;i<4;i++)ball(fingers[i].pts[0],6,focus)}
+ else if(!select('cake','rest','bfo','sling','shoulder'))oval(H(0,1,0),[21,3.4,8],focus,X,axisY,axisZ);
+ layer=2;
+ function wrap(secs,from,to,col,th=1.55){
+   const n=30,pattern=secs.map(s=>[...s,th]).concat(secs.slice().reverse().map(s=>[...s,.01]));pattern.push(pattern[0]);
+   mesh(pattern.length,n+1,(i,t)=>{
+    const [y,rx,rz,off=0,d]=pattern[i],a=from+(to-from)*t;
+    let [x,z]=rounded([rx+d,rz+d],a);
+    return sh(x,y,z+off)
+   },(i,j)=>(i===secs.length||i===pattern.length-1)?(col===deep?pad:mint):col,false)
+ }
+ function strap(y,rx,rz,off=0,width=10){wrap([[y-width/2,rx+.65,rz+.65,off],[y+width/2,rx-.65,rz-.65,off]],0,2*PI,deep,1.7);
+   let chip=sh(0,y,rz+off+1.7);oval(chip,[8,3,.7],pad,X,y>0?axisY:Y,y>0?axisZ:Z,12)
+ }
+ function wristShell(dorsal=false){
+   let sect=[[-91,37,27.5,0],[-77,35,26,0],[-49,31,22.5,0],[-27,29,19.8,0],[-9,29,18.7,0],[0,30,19,0],[15,34,19.7,-1],[32,39,21,-3],[48,40.5,20,-2.7],[56,40.8,17,-2]];
+   if(hook){
+     wrap(sect.slice(0,5),PI+.17,PI*2-.08,sea,2.55);
+     wrap(sect.slice(6),PI+.17,PI*2-.08,sea,2.55)
+   }else wrap(sect,dorsal?.24:PI+.17,dorsal?PI-.24:PI*2-.08,id==='soft'?pad:sea,2.55);
+   strap(-75,37.2,28.7,0,14);strap(-15,31,21.8,0,14);strap(46,42,23,-2.3,12)
+ }
+ function band(p,u,s,t,x,z,width,col=deep){
+   let A=add(p,mul(t,-width/2)),B=add(p,mul(t,width/2));
+   loft([[A,mul(u,x-1),mul(s,z-1)],[A,mul(u,x),mul(s,z)],[B,mul(u,x),mul(s,z)],[B,mul(u,x-1),mul(s,z-1)]],col,20)
+ }
+ function zone(i,j,t,z=0,x=0){
+    let {pts,frames}=fingers[i],f=frames[j];
+    return add(lerp(pts[j],pts[j+1],t),add(mul(f.s,z),mul(f.u,x)))
+ }
+ function ring(i,j,k,width,col){
+   let f=fingers[i],p=zone(i,j,k),r=f.r*(j===0?1.103:j===1?.984:.93),{u,s,t}=f.frames[j];
+   band(p,u,s,t,r,r,width,col)
+ }
+ if(worn){
+   if(select('cock','night','long','thomas','soft','hinge'))wristShell(id==='thomas');
+   if(op){
+     if(id==='short'||id==='web'){wrap([[13,33,20,-1],[26,37,21,-2],[38,40,21,-3],[50,41,19.5,-2]],PI+.22,PI*2-.16,sea,2.3);strap(34,41,22,-2,13)}
+     let p=lerp(thumbPath[1],thumbPath[2],.30),f=thumbFrames[1];
+     band(p,f.u,f.s,f.t,13,13.2,15,sea);
+     lineTube([H(-9,21,-23),lerp(H(-15,27,-24),p,.47),p],[7,9,8],sea,16);
+     lineTube([H(-14,38,14),H(-34,45,10),add(p,[-5.4,0,6])],4.75,mint,16);
+     if(id==='web')oval(H(-41,52,-5),[10.5,14,11.5],mint,X,axisY,axisZ)
+   }
+   if(id==='sac'){
+    let a=thumbPath[1],b=thumbPath[2],c=thumbPath[3];
+    lineTube([lerp(a,b,.41),b,lerp(b,c,.48),lerp(b,c,.91),add(c,mul(thumbFrames[2].t,1.68))],[12.1,11.54,11.8,9.4,.05],sea,20);
+    let f=thumbFrames[1];band(lerp(a,b,.57),f.u,f.s,f.t,13,13,6,deep)
+   }
+   if(id==='kleinert'){
+    wristShell(true);
+    // The dorsal block stays at the extension limit throughout the cycle.
+    // Only the rubber traction follows the returning digit.
+    const limit=typeof motionPose==='function'?motionPose('kleinert',true,.5).digs:fingers.map(()=>[39,8,4]);
+    const rails=fingers.map((f,i)=>{
+     let p=f.pts[0],a=0,rail=[H(f.x,45,21),add(p,mul(axisZ,15))];
+     for(let j=0;j<3;j++){
+      a-=limit[i][j]*rad;
+      const t=rotate(unit([f.drift*cos(a),cos(a),sin(a)]),angle);
+      p=add(p,mul(t,f.len[j]));
+      rail.push(add(p,mul(unit(cross(X,t)),13)))
+     }
+     return rail
+    });
+    mesh(5,4,(k,q)=>rails[Math.round(q*3)][k],sea,false);
+    for(let i=0;i<4;i++){
+     lineTube(rails[i],4.1,sea);
+     lineTube([zone(i,2,.58,6.8),zone(i,2,1.03,2),zone(i,2,.98,-5),H(fingers[i].x*.6,41,-34),[fingers[i].x*.6,-13,-22]],1.1,line)
+    }
+   }
+   if(id==='opp'){
+    strap(-73,36,27,0,16);
+    for(let sign of [-1,1])lineTube([[sign*35,-72,0],[sign*32,-20,2],[sign*35,3,2],H(sign*43,32,-5),H(sign*40,49,-14)],2.4,alloy);
+    rod(H(-40,49,-14),H(40,49,-14),5,sea)
+   }
+   if(select('thomas','opp')){
+     for(let i=0;i<4;i++){
+       let f=fingers[i],d=f.x;
+       ring(i,0,.53,10,sea);
+       let p=zone(i,0,.53,9.4),q=H(d,87,39);
+       lineTube([id==='opp'?[d*.72,-72,24]:[-6+d*.52,-43,24],[-3+d*.66,-16,24],H(d*.7,22,25),H(d,58,36),q],1.32,alloy);
+       rod(p,q,1.33,line);ball(q,2.2,deep)
+     }
+     let f=thumbFrames[1],p=lerp(thumbPath[1],thumbPath[2],.34);band(p,f.u,f.s,f.t,12,12,9,sea);lineTube([H(-24,21,19),H(-64,28,16),p],1.52,line)
+   }
+   if(hook){
+     for(let i=0;i<2;i++)ring(i,1,.4,13,sea);
+     const p=zone(0,1,.4,0,-10),q=H(-40,72,1),wrist=[-34,0,2];
+     lineTube([[-38,-69,1],wrist,q,p],2.85,alloy,14);
+     lineTube([[-38,-30,4],H(-47,38,11),add(q,[-6,0,10]),p],1.78,line);
+     rod([-35,-61,1],wrist,2.1,alloy);rod(wrist,H(-38,33,0),2.2,alloy);
+     for(let j of [wrist,q,p])ball(j,4.4,deep);rod(zone(0,1,.38,9),zone(1,1,.38,9),2.1,mint)
+   }
+   if(mp){
+     let rev=id==='rk',s=rev?-1:1;
+     let from=firstCovered;
+     wrap([[28,39,21,-2],[43,40,20,-2],[51,40,19,-1]],rev?PI:0,rev?2*PI:PI,sea,2.1);
+     let a=H(from===0?-35:2,69,-s*12),b=H(35,63,-s*12);
+     rod(a,b,3.5,navyColor());
+     for(let i=from;i<4;i++){
+       if(id==='cuff'){
+         let x=fingers[i].x,y=fingers[i].y;
+         let P=H(x-1,y+15,5);
+         lineTube([H(x,40,19),H(x,55,17.5),H(x,y-1,14),P],3.15,sea);
+         oval(P,[8.35,5.4,2.8],mint,X,rotate(axisY,-.4),rotate(axisZ,-.4),16);
+         continue
+       }
+       ring(i,0,.41,12,sea);
+       let f=fingers[i],p=zone(i,0,.41,10*s);
+       let base=H(f.x,43,17*s-2),along=H(f.x,65,16*s),r=H(f.x,68,-s*14);
+       lineTube([base,along,p],1.52,alloy);lineTube([H(f.x,40,-s*20-2),r,zone(i,0,.43,-s*10)],1.15,line)
+     }
+     for(let sign of [-1,1]){let x=sign*41;if(id==='cuff'&&sign===-1&&from===2)continue;lineTube([H(x,40,3*s),H(x,52,-s*10),sign===1?b:a],1.67,alloy)}
+     if(id==='cuff')strap(38,43,23.6,-2,12);
+   }
+   if(ip){
+     const i=2,f=fingers[i],rev=id==='ir',s=rev?-1:1;
+     if(id==='mallet'){
+       ring(i,1,.67,13,sea);ring(i,2,.44,16,mint);
+       rod(zone(i,1,.5,8),zone(i,2,.79,7),2.5,sea)
+     }else if(id==='ring'){
+       // A swan-neck extension stop sits on the volar side of the PIP.
+       // The loops follow the proximal and middle phalanges independently.
+       const pivot=f.pts[1],palmar=unit(mul(add(f.frames[0].s,f.frames[1].s),-1));
+       const stop=add(pivot,mul(palmar,10.1));
+       for(let j=0;j<2;j++){
+        const ax=f.frames[j],dir=j?1:-1,pts=[];
+        for(let k=0;k<=32;k++){
+         const a=2*PI*k/32,z=sin(a);
+         const rim=add(pivot,add(mul(ax.u,10*cos(a)),add(mul(ax.s,9.8*z),mul(ax.t,dir*(9.6+8.1*z)))));
+         pts.push(lerp(rim,stop,pow(max(-z,0),12)))
+        }
+        lineTube(pts,1.65,sea)
+       }
+       rod(add(stop,mul(f.frames[0].u,-4)),add(stop,mul(f.frames[0].u,4)),1.75,sea)
+     }else{
+       ring(i,0,.63,10,sea);ring(i,1,.58,9,sea);
+       let r=zone(i,1,0,-s*10);
+       for(let sign of [-1,1]){
+        lineTube([zone(i,0,.63,s*6,sign*7),add(r,[sign*10,0,0]),zone(i,1,.58,s*6,sign*7)],1.18,alloy);
+        lineTube([zone(i,0,.63,-s*8,sign*6),add(r,[sign*7,0,0]),zone(i,1,.58,-s*8,sign*6)],1.2,line)
+       }
+       rod(add(r,[-10,0,0]),add(r,[10,0,0]),1.45,deep)
+     }
+   }
+   if(rest){
+    wrap([[-90,36,28,0],[-39,31,22,0],[0,30,18.6,0],[28,38,21,-2],[59,42,17,-1]],PI+.29,2*PI-.29,sea,2.8);
+    strap(-72,37,29,0,15);strap(-13,31,22,0,12);strap(46,43,23,-2,14);
+    let a=H(-11,52,-21),b=lerp(thumbPath[1],thumbPath[2],.72);
+    lineTube([a,add(thumbPath[1],mul(axisZ,-9)),add(b,mul(axisZ,-9))],7.4,sea);let tf=thumbFrames[1];band(b,tf.u,tf.s,tf.t,11.6,12.5,11,deep);
+    const slice=[[0,0,0],[0,.26,0],[0,.68,0],[1,0,0],[1,.75,0],[2,.5,0],[2,1,0]];
+    const from=H(0,51,-20);
+    function base(i,j){if(!i)return add(from,mul(X,(j-1.5)*26));let [k,t]=slice[i-1];return zone(j,k,t,-(11.7-1.1*k),(j-1.5)*(1+t*.88))}
+    mesh(8,4,(i,t)=>base(i,Math.round(3*t)),mint,false);
+    for(let j of [0,3])lineTube(Array.from({length:8},(_,i)=>add(base(i,j),mul(X,(j===0?-1:1)*8.6))),3.7,sea);
+    for(let i=0;i<4;i++){ring(i,0,.63,12,deep);lineTube([base(0,i),base(1,i),base(3,i),base(4,i),base(6,i),base(7,i)],6,mint)}
+   }
+ }
+ function navyColor(){return pad}
+ const cts={ip:ip,mp:mp,wrist:!(mp||ip||op),op:op};
+ if(bio)handPath();
+ return {v,tris,pins,cts,pivots:player?{hand:fingers.map(f=>f.pts),thumb:thumbPath,carpus:H(0,0,0),palm:H(-4,56,0)}:null,points:{thumbip:thumbPath[2],styloid:[17,-1,5],wrist:H(0,0,13),cmc:thumbPath[0],mp:fingers[traced].pts[0],pip:fingers[traced].pts[1],dip:fingers[traced].pts[2]},id}
+}
+function draw(cv,model,cfg){
+ const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ let d=cfg.fast?Math.min(1.05,560/W):Math.min(2.45,Math.max(1.65,window.devicePixelRatio||1),1220/W);
+ const w=Math.round(W*d),h=Math.round(H*d),len=w*h,ctx=cv.getContext("2d");
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const {v,tris,points,id,pins={}}=model;
+ const layers=!!(cfg.alpha<.999&&!cfg.solo&&cfg.path);
+ const active=layers&&!!(cfg.mask&7), ghost=active&&cfg.ghost;
+ const filter=i=>!!(cfg.mask&(1<<(i-3)));
+ const accent=i=>'#'+tissueColor(cfg.path,i).toString(16).padStart(6,'0');
+ let zoomPin=active&&cfg.pin&&pins[cfg.pin]||points[cfg.target];
+ const ca=cos(cfg.yaw),sa=sin(cfg.yaw),cb=cos(cfg.pitch),sb=sin(cfg.pitch),cc=cos(cfg.roll),sc=sin(cfg.roll);
+ function cam(x,y,z){
+   let a=x*ca+z*sa,b=z*ca-x*sa,c=y*cb-b*sb;
+   return [cc*a-sc*c,-sc*a-cc*c,y*sb+b*cb]
+ }
+ let x1=1e8,x2=-1e8,y1=1e8,y2=-1e8;
+ let tv=v.map(p=>{
+  let t=cam(...p),n=cam(p[3],p[4],p[5]);x1=min(x1,t[0]);x2=max(x2,t[0]);y1=min(y1,t[1]);y2=max(y2,t[1]);
+  let dir=n[2]<0?-1:1,l=dir*(-.39*n[0]-.54*n[1]+.738*n[2]),hi=dir*(-.224*n[0]-.32*n[1]+.919*n[2]);
+  return [t[0],t[1],t[2],.745+.318*max(0,l)+.064*(-n[1]*dir)+.04*(1-abs(n[2])),pow(max(0,hi),19)]
+ });
+ if(cfg.solo){
+  x1=y1=1e8;x2=y2=-1e8;
+  for(let tr of tris)if(tr[4]===2)for(let i=0;i<3;i++){let p=tv[tr[i]];x1=min(x1,p[0]);x2=max(x2,p[0]);y1=min(y1,p[1]);y2=max(y2,p[1])}
+ }
+ if(cfg.compare){
+  let bb=cfg.frame;
+  if(bb){x1=bb[0];x2=bb[1];y1=bb[2];y2=bb[3]}
+ }
+ let zoom=cfg.zoom||1;
+ let scale=min((w-28*d)/(x2-x1),(h-23*d)/(y2-y1),min(w,h)/(cfg.solo?31:62))*zoom;
+ if(cfg.compare)scale=min((w-13*d)/(x2-x1),(h-16*d)/(y2-y1))*zoom;
+ let tx=(w-(x2+x1)*scale)*.5,ty=(h-(y2+y1)*scale)*.5;
+ if(zoom>1&&!cfg.compare&&!cfg.solo&&zoomPin){
+    let f=cam(...zoomPin);tx=w*.50-scale*f[0];ty=h*.5-scale*f[1]
+ }
+ tx+=cfg.panX*d;ty+=cfg.panY*d;
+ for(let t of tv){t[0]=t[0]*scale+tx;t[1]=t[1]*scale+ty}
+ let sets=cfg.solo?[2]:cfg.alpha>=.999?[0,2]:cfg.alpha<=.001?[1,2]:[0,1,2];
+ if(layers){
+   if(!(cfg.mask&8))sets=sets.filter(i=>i!==1);
+   for(let i=3;i<=5;i++)if(filter(i))sets.push(i)
+ }
+ let ac=cfg.solo||cfg.alpha>=.999||cfg.alpha<=.001?1:cfg.alpha;
+ let zA=new Float32Array(len).fill(-1e7),zB=ac<1?new Float32Array(len).fill(-1e7):zA;
+ let pix=ctx.createImageData(w,h),colA=pix.data,colB=ac<1?new Uint8ClampedArray(len*4):colA;
+ const zC=active?new Float32Array(len).fill(-1e7):null,colC=active?new Uint8ClampedArray(len*4):null;
+ let z=zA,p=colA;
+ for(let it=0;it<tris.length;it++){
+   const tri=tris[it],li=tri[4];if(!sets.includes(li))continue;
+   if(li>=3){z=zC;p=colC}else if(li===0){z=zB;p=colB}else{z=zA;p=colA}
+   let col=tri[3],a=tv[tri[0]],b=tv[tri[1]],c=tv[tri[2]];
+   if(active&&li===1)col=col===focus?0xff8e46:0xbdd0dc;
+   if(ghost&&li===2)col=col===line?0xae8843:col===deep?0x244f62:0x337b7d;
+   let x0=a[0],y0=a[1],z0=a[2],xB=b[0]-x0,yB=b[1]-y0,xC=c[0]-x0,yC=c[1]-y0,det=xB*yC-yB*xC;
+   if(abs(det)<.001)continue;
+   let left=max(0,Math.ceil(min(x0,b[0],c[0]))),right=min(w-1,Math.floor(max(x0,b[0],c[0]))),top=max(0,Math.ceil(min(y0,b[1],c[1]))),bottom=min(h-1,Math.floor(max(y0,b[1],c[1])));
+   let inv=1/det,z1=b[2]-z0,z2=c[2]-z0,red=col>>16,green=(col>>8)&255,blue=col&255;
+   let spec=col===alloy?70:li===2?23:li===0?10:15;
+   for(let y=top;y<=bottom;y++){
+     let I=y*w+left;
+     for(let x=left;x<=right;x++,I++){
+      const s=((x-x0)*yC-(y-y0)*xC)*inv,t=((y-y0)*xB-(x-x0)*yB)*inv;
+      if(s<-.00001||t<-.00001||s+t>1.00001)continue;
+      const depth=z0+z1*s+z2*t+(li===5&&ghost?600:0);if(depth<=z[I])continue;
+      z[I]=depth;const f=1-s-t,l=f*a[3]+s*b[3]+t*c[3],shine=spec*(f*a[4]+s*b[4]+t*c[4]),k=I*4;
+      let light=li>=3?.53+.52*l:l;
+      p[k]=red*light+shine;p[k+1]=green*light+shine;p[k+2]=blue*light+shine+2;p[k+3]=255;
+     }
+   }
+ }
+ // Fine silhouette and contact shadows keep the bones readable on a small display.
+ function edgeColor(z,col,amount){
+   const dx=max(1,Math.round(d)),dy=dx*w,threshold=scale*2.8;
+   for(let i=dy+dx;i<len-dy-dx;i++){
+     if(z[i]<-1e6)continue;
+     let k=i*4,f=1,adj=max(z[i-dy],z[i-dx],z[i+dy],z[i+dx])-z[i];
+     if(adj>threshold)f-=amount*.48;
+     if(z[i]-min(z[i-dy],z[i-dx],z[i+dy],z[i+dx])>threshold)f-=amount;
+     if(f!==1){col[k]*=f;col[k+1]*=f;col[k+2]*=f}
+   }
+ }
+ if(!cfg.fast){edgeColor(zA,colA,sets[0]===1?.32:.17);if(ac<1)edgeColor(zB,colB,.12)}
+ if(ac<1){
+  for(let i=0;i<len;i++){
+    let k=i*4;if(zB[i]<=zA[i]||!colB[k+3])continue;
+    if(colA[k+3]){
+     for(let c=0;c<3;c++)colA[k+c]=ac*colB[k+c]+(1-ac)*colA[k+c]
+    }else{colA[k]=colB[k];colA[k+1]=colB[k+1];colA[k+2]=colB[k+2];colA[k+3]=255*ac}
+  }
+ }
+ if(active){
+  if(!cfg.fast)edgeColor(zC,colC,.24);
+  const amount=min(1,(1-cfg.alpha)*1.55);
+  for(let i=0;i<len;i++){
+    let k=i*4;
+    if(ghost&&colA[k+3])colA[k+3]*=1-.35*amount;
+    if(!colC[k+3]||(!ghost&&zC[i]<zA[i]))continue;
+    let f=colA[k+3]?amount:1;
+    for(let c=0;c<3;c++)colA[k+c]=colA[k+c]*(1-f)+colC[k+c]*f;
+    colA[k+3]=max(colA[k+3],amount*255)
+  }
+ }
+ ctx.putImageData(pix,0,0);
+ if(cfg.compare){
+  let project=p=>{let pt=cam(...p);return [(pt[0]*scale+tx)/d,(pt[1]*scale+ty)/d]};
+  if(cfg.guides)drawGuides(ctx,model,cfg,project,d,W,H);
+  return
+ }
+ if(active&&cfg.show){
+  ctx.save();ctx.scale(d,d);let spots=[];
+  if(!cfg.pin){
+   let pos=points[id==='sling'?'shoulder':cfg.target];
+   if(pos){
+    let t=cam(...pos),x=(t[0]*scale+tx)/d,y=(t[1]*scale+ty)/d;
+    ctx.beginPath();ctx.arc(x,y,12.4,0,2*PI);ctx.lineWidth=4.4;ctx.strokeStyle='rgba(18,39,55,.86)';ctx.stroke();
+    ctx.strokeStyle='#ffb261';ctx.lineWidth=2.6;ctx.stroke();ctx.beginPath();ctx.arc(x,y,8.9,0,2*PI);ctx.lineWidth=1.1;ctx.strokeStyle='#fff3d9';ctx.stroke()
+   }
+  }
+  for(let i of [3,4,5]){
+    if(!filter(i)||!pins[i]||(cfg.pin&&cfg.pin!==i))continue;
+    let f=cam(...pins[i]),x=(f[0]*scale+tx)/d,y=(f[1]*scale+ty)/d;
+    if(x<0||x>W||y<0||y>H)continue;
+    let left=x<W*.5;
+    if(x<38||x>W-38)left=!left;
+    spots.push({i,x,y,left,a:left?max(18,min(.16*W,x-47)):min(W-18,max(W*.84,x+47)),b:y});
+  }
+  for(let side of [true,false]){
+   let part=spots.filter(pt=>pt.left===side).sort((a,b)=>a.y-b.y);
+   let low=16;
+   for(let p of part){p.b=max(low,p.b);low=p.b+36}
+   let high=H-16;
+   for(let p of part.reverse()){p.b=min(high,p.b);high=p.b-36}
+  }
+  for(let {i,x,y,a,b} of spots){
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle='#192d42';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle=accent(i);ctx.lineWidth=1.65;ctx.stroke();
+    for(let [cx,cy,r] of [[x,y,3.4],[a,b,cfg.pin===i?12:10.3]]){
+     ctx.fillStyle=accent(i);ctx.beginPath();ctx.arc(cx,cy,r,0,2*PI);ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle='#142c3e';ctx.stroke()
+    }
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 13px sans-serif';ctx.fillStyle='#0d2135';ctx.fillText(String(i-2),a,b+.5)
+  }
+  ctx.restore()
+ }
+ if(!active&&cfg.show&&!cfg.solo&&points[cfg.target]){
+   let t=cam(...points[cfg.target]),cx=(t[0]*scale+tx)/d,cy=(t[1]*scale+ty)/d;
+   const label=cfg.caption;
+   ctx.save();ctx.scale(d,d);ctx.font='600 12px -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';
+   let tw=ctx.measureText(label).width+20,tx2=cx<W*.5?W-tw/2-10:tw/2+10,ty2=max(23,min(H-25,cy+(cy<H*.42?47:-53)));
+   if(cx>0&&cy>0&&cx<W&&cy<H){
+    ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.88)';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(tx2,ty2);ctx.stroke();ctx.strokeStyle='#be4728';ctx.lineWidth=1.3;ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,5.1,0,PI*2);ctx.fillStyle='#d75532';ctx.fill();ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#9e3822';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(tx2-tw/2,ty2-13,tw,26,7);else ctx.rect(tx2-tw/2,ty2-13,tw,26);ctx.fill();
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffffff';ctx.fillText(label,tx2,ty2+.5)
+   }
+   ctx.restore()
+ }
+}
+return {build,draw}
+})();
+const lessons=[
+['cock','コックアップ・スプリント','手関節','手首を背屈位で支え、指は動かせるようにする。','橈骨神経麻痺で手首が垂れ、物を握りにくい。手指の屈筋が働きやすいよう、手関節を支える。','掌側の板が手首をまたいでいる。指の付け根までは覆わない。母指側の開口と装具の縁も確認しよう。','単独ではMP伸展を積極的に補助しない。指まで引き上げるトーマス型と比較。','wrist',2.31,'thomas','静的','手背屈装具／カックアップ'],
+['night','夜間の手関節固定装具','手関節','手関節を掌屈・背屈の中間位に保つ。','手根管症候群で夜間にしびれが強い。就寝中に手首が大きく曲がることを避ける。','側面から手と前腕の並びを見る。手指は開放。','同じ手根管症候群でも「夜間のしびれ」なら手関節、「対立困難」なら母指に注目。','wrist',1.92,'short','静的','手根管症候群'],
+['thomas','トーマス型懸垂装具','手関節','手関節を背屈位に保ち、指の伸展を補助する。','橈骨神経麻痺で手関節とMP関節の伸展が難しく、握った物を離しにくい。','手背側の支持材から指のループへ伸びる牽引部をたどる。ここではMP伸展補助を備えた型を示す。','静的なコックアップとの違いは、指を引き上げる機構。原問では単なる手関節中間位固定としない。','mp',.73,'cock','動的','Thomas型／橈骨神経'],
+['opp','オッペンハイマー型装具','手関節','鋼線の弾性で手関節背屈・MP伸展・母指外転を助ける。','橈骨神経麻痺で手首と指が下がる。物を離すときに手を開く動きを補いたい。','前腕から手部にかけて走る線材を見る。模型では支持と牽引の方向を簡略化している。','母指の外転を助けることと、母指を示指と対立位に保つことを区別する。','mp',.51,'thomas','動的','Oppenheimer型'],
+['soft','手関節軟性装具','手関節','手関節の負担を減らし、作業中の痛みを軽くする。','関節リウマチで手関節に痛みや不安定性があるとき、作業に必要な動きと支持の兼ね合いを考える。','指を覆わず、手首をまたいで支える範囲を見る。素材の軟らかさは模型に反映していない。','疾患名や変形の写真だけで処方は決まらない。どの関節に、どの作業で負担がかかるかを読む。','wrist',2.56,'rest','支持','関節リウマチ／PEライト'],
+['short','短対立装具','母指','母指を示指・中指と向き合わせ、手首の自由を残す。','正中神経低位麻痺などで母指対立が難しい。手関節のコントロールは保たれている。','掌側と母指側から、手首をまたいでいないことを確認。指腹と他指のMP関節はつまみに使う。','写真では装具の近位端を見る。手首を越えて前腕まで続くものは長対立装具。','cmc',2.69,'long','静的','短対立スプリント／正中神経'],
+['long','長対立装具','母指','手関節を支えた状態で、母指を対立位に保つ。','正中神経高位麻痺などで、母指の位置に加え手関節の安定も必要な場面を考える。','手掌から前腕までの支持部と、母指の根元から基節部にかけての支持部に注目。','この例は固定型。背屈の動きを指の屈曲に変換する機構はない。高位・低位だけで決めず、残存機能も確認。','cmc',2.55,'short','静的','長対立スプリント／ランチョ型など'],
+['web','ウェブスペーサー','母指','母指と示指の間を開き、第1指間腔の狭小化を防ぐ。','母指が手掌側に閉じ込み、指間の清掃や太い物を握る準備が難しい。','母指と示指の間にある支持部を見る。母指の内転方向への短縮を防ぐ。','手を開くための間隔を保つことと、指腹同士を向き合わせる対立を区別。','cmc',2.89,'short','静的','第1指間腔／母指内転拘縮'],
+['sac','母指IP用サック型装具','母指','母指の先にあるIP関節を局所的に固定する。','母指IP関節の動揺や痛みがあり、つまむときに関節を安定させたい。','袋状の支持部が母指IP関節をまたぐ。手首や母指CM関節まで覆わない。','母指にはIP関節が一つ。対立装具で狙う母指の根元と区別する。','thumbip',.39,'short','静的','母指指節間関節／関節リウマチ'],
+['cuff','虫様筋カフ','手指','MPの過伸展を抑え、IPの自動伸展を助ける。','尺骨神経麻痺では環指・小指、正中神経麻痺も伴うと示指・中指にも鉤爪変形が現れることがある。この模型では低位麻痺を想定。カフの範囲は実際の変形や動きに応じて選ぶ。','基節部背側でMPの反り返りを止める。IP関節が装具から出ていることも確認。','IPを直接伸ばす装具とは作用点が違う。MPを屈曲方向へ引くナックルベンダーと比較。','mp',-.52,'kn','伸展制限','虫様筋バー／尺骨神経／鷲手'],
+['kn','ナックルベンダー','手指','MP関節を曲げる方向に力を加える。','MPの伸展拘縮や、MP過伸展が問題の鉤爪変形。指の付け根に着目する。','掌側に回して、手部から基節部へ向かう弾性部の位置を確認。伸展しすぎる付け根を曲げる。','「指用」がつくと対象がIP関節に移る。「逆」がつくと補助方向が反対になる。','mp',2.49,'ik','動的','MP屈曲補助／尺骨神経'],
+['rk','逆ナックルベンダー','手指','MP関節を伸ばす方向に力を加える。','MPが曲がったまま伸びにくいとき。手を開く動きを助けたい。','補助する部分は手部と基節部。背側にある牽引部を確かめる。','MPの過伸展を抑えたい症例で選ぶと方向が逆になる。','mp',.59,'kn','動的','MP伸展補助'],
+['ik','指用ナックルベンダー','手指','IP関節を曲げる方向に力を加える。図はPIP関節の例。','環指のPIP関節が伸びたまま曲がりにくい。指の付け根は動かせる。','「拡大」で、基節と中節をまたぐ小さな装具を見る。手掌や手首まで延びていない。','指用＝IP、逆なし＝屈曲。第52回午後36と第61回午前36を続けて確認。','pip',-.64,'ir','動的','IP屈曲補助／PIP'],
+['ir','指用逆ナックルベンダー','手指','IP関節を伸ばす方向に力を加える。図はPIP関節の例。','PIP関節の屈曲拘縮により、指をまっすぐ伸ばしにくい。','環指のPIP関節をはさんだ支持部と、伸展方向に働く弾性部の配置を確認。','拘縮名は固定された向き。屈曲拘縮なら、補いたいのは伸展方向。','pip',-.63,'ik','動的','IP伸展補助／PIP'],
+['ring','リングスプリント','手指','PIP関節の過伸展を制限し、屈曲を残す。','スワンネック変形でPIPが反り、DIPが曲がる。ここでは伸展を制限する型を取り上げる。','二つの輪がPIP関節の両側にかかる。手指を握るための屈曲を残すことが目的。','ボタン穴変形はPIP屈曲・DIP過伸展。関節リウマチでは装具製作と生活上の関節保護の優先順位も考える。','pip',-.46,'ir','伸展制限','環状装具／スワンネック'],
+['mallet','マレットスプリント','手指','DIP関節を伸展位に保持し、PIPの動きを残す。','槌指では指先が垂れ、DIPを自力で伸ばしにくい。装具による保存療法を選ぶ場合の例。','指先の関節だけに注目。PIP関節は装具の近位端より手前にある。','どの指節間関節を覆っているかで、指用ナックルベンダーの図と区別する。','dip',-.38,'ring','静的','槌指／DIP伸展'],
+['hinge','手関節駆動式把持装具','把持・保護','自力での手関節背屈を、示指・中指の屈曲に変える。','頸髄損傷などで手指を曲げる力が弱く、手関節背屈が残る。つまみを作ることが目標。','スライダーで手関節を背屈。連結部を介して、示指・中指が対立位の母指に近づく。方向を示す模型で、実寸の接触は再現していない。','短・長対立装具は母指の位置を保つ。こちらは手関節の動きをつまみに変える。','wrist',1.88,'long','動的','フレクサーヒンジ／RIC型など'],
+['cake','パンケーキ型装具','把持・保護','手掌と手指を広く支え、握り込みを軽減する。','痙縮などで手指が曲がり込み、手掌の清潔を保ちにくい。残る可動域を考慮する。','手掌側から見ると支持部が手指まで続いている。手首だけを支える装具との違いに注目。','固定した拘縮を無理に押し伸ばすものではない。目的が衛生管理か、把持の補助かを読む。','pip',2.65,'rest','静的','手指伸展保持／痙縮'],
+['rest','安静用スプリント','把持・保護','前腕から手指を支えて、負担の少ない肢位を保つ。','関節リウマチなどで安静・除痛・変形予防を目指す。どの関節を休ませるかで形が変わる。','手関節と指を一緒に支える範囲を見る。この例では指を軽く曲げて保持する。','指を使う作業用の手関節装具とは覆う範囲が違う。筋力増強は装着自体の目的ではない。','mp',1.99,'soft','静的','安静保持／関節リウマチ'],
+['burn','手背熱傷の抗変形スプリント','把持・保護','手関節は伸展、MPは屈曲、IPは伸展の方向に保つ。','手背熱傷で起こりやすいMP過伸展・IP屈曲を予防する。母指は外転・対立方向も意識する。','側面から、指の付け根で曲がり、その先が伸びていることを確認。内在筋プラス肢位につなげる。','手掌熱傷や植皮直後に同じ条件を当てはめない。角度・開始時期は創部や腱、生着の状態に依存する。','mp',1.39,'rest','静的','熱傷／良肢位／内在筋プラス'],
+['kleinert','Kleinert法の背側ブロック装具','把持・保護','保護した範囲で自動伸展し、ゴムの力で他動屈曲する。','手指屈筋腱の修復後。原法にみられる早期運動の機序を学ぶ例で、実施手順ではない。','手関節とMPの過度の伸展を背側から制限。指先から掌側へ回るゴムの向きを見る。','自動と他動の組合せに注意。変法や別の運動療法もあり、術後の運動範囲は術者の指示に従う。','mp',1.83,'burn','牽引・保護','クライナート法／屈筋腱縫合'],
+['bfo','BFO（前腕支持装具）','肩・前腕','前腕の重さを支え、残った筋力で手を運びやすくする。','食具を持てても、食事の後半に腕を口まで持ち上げられない。手指より近位の運動に注目。','前腕受けの下にある支柱と可動アームを見る。机や車椅子への取付部は簡略化した。','食具を握れないときのホルダーや、つまみを作る把持装具とは役割が違う。','forearm',.55,'hinge','上肢支持','食事動作補助器'],
+['sling','アームスリング','肩・前腕','上肢の重みを受け、肩への牽引を軽減する。','片麻痺で腕を支えにくく、立位や歩行中に上肢を保護したい。肘屈曲型の例。','前腕を胸の前で支え、反対側の肩へ帯を回す。肩と体幹の間の隙間に注目。','肩関節を外転位で保つ枕はない。長時間の固定に伴う拘縮にも注意。','elbow',.37,'shoulder','上肢支持','三角巾／肩亜脱臼'],
+['shoulder','肩外転装具','肩・前腕','体幹と上腕の間に支持部を置き、肩の外転位を保つ。','腱板修復術後などで修復部を保護する。必要な肢位は術式によって異なる。','正面から、腋の下にある厚いパッドを見る。前腕を吊るす帯だけで識別しない。','肘を曲げるタイプのアームスリングとは、肩を体幹から離して支える点が異なる。','shoulder',.28,'sling','肢位保持','外転枕／腱板']
+];
+const names={wrist:'手関節',styloid:'尺骨茎状突起',cmc:'母指CM関節',thumbip:'母指IP関節',mp:'MP関節',pip:'PIP関節',dip:'DIP関節',elbow:'肘関節',shoulder:'肩関節',forearm:'前腕'};
+// Each entry has a short retrieval prompt before the explanatory text.
+const basics={
+cock:['橈骨神経系','長・短橈側手根伸筋と尺側手根伸筋','手関節を背屈する','手首が垂れると、複数の関節をまたぐ手指屈筋は手首側でも短くなり、強く握りにくくなる。手首を支えると指屈筋が力を発揮しやすい。','長橈側手根伸筋は背屈に加えて、手関節をどちらへ動かすか。','橈屈','尺屈','第2中手骨底に停止し、母指側へ引く。尺側手根伸筋は背屈と尺屈に働く。'],
+night:['正中神経','手根管を通る神経と9本の屈筋腱','手関節の掌屈・背屈を抑える','手根骨と屈筋支帯で囲まれた空間に正中神経が通る。夜間の手首の曲がりを抑える目的と、弱くなった母指対立の補助を区別する。','浅・深指屈筋の腱8本に加え、手根管を通る1本はどれか。','長母指屈筋腱','長掌筋腱','長掌筋腱は屈筋支帯の表層を通る。'],
+thomas:['橈骨神経・後骨間神経','指伸筋と手関節背屈筋群','MP関節を伸ばし、手首を支える','指伸筋は主にMP伸展に働く。指を伸ばして物を離すには、手首だけを支える場合と指の基節部まで引き上げる場合を見比べる。','指伸筋を支配する神経はどちらか。','後骨間神経','前骨間神経','後骨間神経は橈骨神経の深枝の続き。前骨間神経は正中神経の枝。'],
+opp:['橈骨神経系','手関節背屈筋群・指伸筋など','背屈とMP伸展を補う','手首を反らせても、指を自力で開けるとは限らない。手首の運動と、物を離す指の運動を別々に評価する。','MPを主に伸ばす筋はどれか。','指伸筋','虫様筋','虫様筋はMPを曲げ、伸筋腱膜を介してIPを伸ばす。'],
+short:['正中神経反回枝','母指対立筋','母指CM関節で対立する','母指対立筋は第1中手骨に付く。対立は、母指を掌側へ開き、屈曲と回旋を組み合わせて指腹を向ける運動。小さなボタンをつまむときに使う。','母指対立筋が直接動かす骨はどちらか。','第1中手骨','母指末節骨','母指末節骨に停止してIPを曲げるのは長母指屈筋。'],
+long:['正中神経とその枝','母指対立筋・長母指屈筋など','対立と母指IP屈曲を区別する','正中神経の障害が近位であれば前腕の筋まで影響し得る。手首を保持できるか、母指を向けられるか、指先を曲げられるかを順に見る。','長母指屈筋まで弱い所見は、典型的な手根管部だけの障害で説明できるか。','説明しにくい','説明できる','長母指屈筋の支配枝である前骨間神経は前腕で分岐する。'],
+web:['正中神経反回枝・尺骨神経深枝','短母指外転筋と母指内転筋','母指と示指の間を広げる','短母指外転筋は母指を手掌面から離す。母指内転筋は母指を引き寄せる。指間を保つと、太いコップに手をかけやすくなる。','母指内転筋の支配はどちらか。','尺骨神経','正中神経','短母指外転筋は正中神経支配。母指球付近にあっても神経はすべて同じではない。'],
+sac:['正中神経の枝・前骨間神経','長母指屈筋','母指IP関節を曲げる','母指の指骨は基節骨と末節骨の2本。印を付けた関節の両側に何があるか、透過させて確かめる。','母指IP関節を伸ばす筋はどれか。','長母指伸筋','短母指伸筋','長母指伸筋は末節骨に、短母指伸筋は主に基節骨に停止する。'],
+cuff:['正中神経は第1・2虫様筋','尺骨神経は第3・4虫様筋と骨間筋','いずれもMP屈曲とIP伸展を助ける','内在筋が弱まると、指伸筋のMP伸展と長い屈筋のIP屈曲が優位になりやすい。MPの過伸展を止めると、指を開く際に伸筋の力がIPへ伝わりやすい。','環指・小指へ向かう第3・4虫様筋の支配神経はどちらか。','尺骨神経','正中神経','典型的には第1・2虫様筋が正中神経、第3・4虫様筋が尺骨神経支配。'],
+kn:['正中神経・尺骨神経','虫様筋と骨間筋','MP関節を屈曲する','MPは中手骨頭と基節骨の間。虫様筋はMPの掌側を通り、伸筋腱膜に付くため、MPを曲げながらIPは伸ばせる。','第1・2虫様筋の典型的な支配神経はどちらか。','正中神経','橈骨神経','示指と中指へ向かう虫様筋。運動はMP屈曲とIP伸展。'],
+rk:['橈骨神経の枝・後骨間神経','指伸筋','MP関節を伸展する','手の甲を走る腱がMP関節の背側を通る。握ったコップから指を離すとき、MPを伸ばす方向に動く。','MP関節はどの骨の間にあるか。','中手骨と基節骨','基節骨と中節骨','基節骨と中節骨の間はPIP関節。'],
+ik:['正中神経','浅指屈筋','PIP関節を屈曲する','浅指屈筋腱は二股に分かれて中節骨に停止する。深指屈筋腱はその間を通って末節骨へ届く。物を握るときにどの関節が曲がるかを見る。','浅指屈筋の停止部はどちらか。','中節骨','末節骨','浅指屈筋はDIPをまたがない。深指屈筋はDIPを曲げる。'],
+ir:['正中神経・尺骨神経など','虫様筋・骨間筋と伸筋腱膜','PIP関節を伸展する','伸筋腱の中央索は中節骨に付く。内在筋も伸筋腱膜へ力を伝え、指の付け根を曲げながらIPを伸ばす動きに関わる。','PIP伸展に関与し、中節骨に付く部分はどちらか。','中央索','終末腱','終末腱は末節骨に付いてDIP伸展に関わる。'],
+ring:['指の伸展機構','PIP関節の掌側板・伸筋腱膜','PIPの過伸展を抑える','掌側板は過伸展を制限する組織。スワンネック変形ではPIPが反ってDIPが曲がる。環状の支持で反り過ぎを抑える。','ボタン穴変形でのPIPの向きはどちらか。','屈曲','過伸展','スワンネック変形とPIP・DIPの関係が逆になる。'],
+mallet:['伸筋腱の末梢部','終末腱','DIPを伸展する','終末腱は末節骨底の背側に付く。損傷すると一番先の関節が自力で伸びにくくなる。PIPとの間にある中節骨も確認する。','DIPを曲げる筋はどちらか。','深指屈筋','浅指屈筋','末節骨の掌側に付く深指屈筋がDIPを曲げる。'],
+hinge:['橈骨神経系','橈側手根伸筋など','手関節を背屈し、つまみに利用する','手関節を背屈すると、手関節をまたぐ長い指屈筋群が伸張され、指が受動的に曲がりやすい。これが腱固定効果。図の装具では連結機構を介して指を曲げる。','腱固定効果で指が曲がるとき、指屈筋の自動収縮は必須か。','必須ではない','必須','手関節の自動背屈と指の受動屈曲を分ける。関節の可動域や腱の張力も影響する。'],
+cake:['前腕の屈筋群','浅指屈筋と深指屈筋','PIP・DIPの曲がりを見分ける','浅指屈筋はPIPを、深指屈筋はDIPも曲げる。手関節と複数の指関節を同時に伸ばすと長い屈筋の張力が高まる。清掃には指と掌の間の空間が必要。','末節骨まで届くのはどちらか。','深指屈筋','浅指屈筋','DIPを越える腱を末節骨から近位にたどると理解しやすい。'],
+rest:['多関節筋の長さ','手関節と指をまたぐ屈筋腱','手首と指の位置を合わせて考える','指を曲げる長い筋の多くは手関節もまたぐ。手と指を同時に強く伸ばすと張力が高まるため、安静用では支持する範囲と肢位の両方を見る。','手関節を背屈し、さらに指を伸ばすと長い指屈筋はどうなるか。','伸ばされる','短くなる','手関節と指関節で同時に伸張される。'],
+soft:['手関節にかかる力','荷重と回転モーメント','手首の負担を減らす','手関節から荷重の作用線までの垂直距離が大きいほど、同じ重さでも外力によるモーメントは増える。荷物を手元で安定させる方法も考える。','力が同じで、回転軸から作用線までの垂直距離が半分になるとモーメントはどうなるか。','半分','2倍','モーメントの大きさは力と垂直距離の積。'],
+burn:['手内在筋','虫様筋と骨間筋','MP屈曲・IP伸展','MPの側副靱帯のうち固有側副靱帯は屈曲で張る。手背の瘢痕短縮で起こりやすいMPの反り返りとIPの曲がりを防ぐ方向を考える。','内在筋プラス肢位でIPはどちらを向くか。','伸展','屈曲','鉤爪状の肢位はMP過伸展・IP屈曲。逆の組合せになる。'],
+kleinert:['手指屈筋腱・伸筋腱','浅指屈筋腱・深指屈筋腱と指伸筋','自動伸展と他動屈曲を区別する','背側で過伸展を制限する。指伸筋の収縮で伸ばしたあと、弾性牽引が指を曲げる。修復腱にかかる張力を管理しながら滑走を促す考え方。','原法でゴムが補う方向はどちらか。','屈曲','伸展','ゴムの力による他動屈曲と、自分の筋力による伸展を組み合わせる。'],
+bfo:['筋皮神経','上腕二頭筋・上腕筋','肘を屈曲し、口元へ運ぶ','食具を握る指の筋と、腕を運ぶ肩・肘の筋の役割は異なる。前腕の重みを支えると、重力に抗するための負担を減らせる。','上腕二頭筋が肘屈曲以外に行う前腕の運動はどちらか。','回外','回内','橈骨粗面に停止し、前腕の回外にも働く。BFOは使用者自身の運動を生かす。'],
+sling:['肩周囲の支持機構','三角筋・腱板と関節包','上腕骨頭を支える','上肢の重みは肩に下向きの力を加える。前腕を外から支えるとその負担を減らせる。肩の位置と、肘の曲がりを別々に観察する。','三角筋を支配する神経はどちらか。','腋窩神経','肩甲上神経','肩甲上神経は棘上筋と棘下筋を支配する。'],
+shoulder:['肩甲上神経・腋窩神経','棘上筋と三角筋','肩関節を外転する','棘上筋と三角筋は外転に関与する。体幹と上腕の間に入るパッドは、筋力を発揮しなくても必要な外転位を保てるように支える。','腱板を構成する筋はどちらか。','棘上筋','三角筋','腱板は棘上筋・棘下筋・小円筋・肩甲下筋の4筋。']
+};
+const root=document.getElementById('otv2');
+const $=id=>root.querySelector('#'+id),$$=s=>Array.from(root.querySelectorAll(s));
+const map=Object.fromEntries(lessons.map((l,i)=>[l[0],i])), letname=id=>lessons[map[id]][1];
+const topic=id=>lessons[map[id]][2],fmt=q=>'第'+q[0]+'回 '+(q[1]==='a'?'午前':'午後')+q[2],key=q=>q.slice(0,3).join('');
+const btn=(title,data,cls='')=>'<button type="button" class="'+cls+'" '+data+'>'+title+'</button>';
+const modelLink=(id,text)=>btn('<span>'+text+'</span><i>›</i>','data-model="'+id+'"','blocklink');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const A=(url,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+t+' ↗</a>';
+const nameList=lessons.map(l=>l[0]),groups=[...new Set(lessons.map(l=>l[2]))];
+let historyOt={},storeOk=true;
+const localKey='otbook2-splints-202612-r1';
+try{historyOt=JSON.parse(localStorage.getItem(localKey)||'{}')||{};localStorage.setItem(localKey,JSON.stringify(historyOt))}catch{storeOk=false}
+function save(){try{localStorage.setItem(localKey,JSON.stringify(historyOt))}catch{storeOk=false}}
+function log(k,ok){let old=historyOt[k]||{};historyOt[k]={ok:!!ok,n:(old.n||0)+1};save()}
+let current='cock',tab='atlas',cfg={},mode=1,cache=null,dirty=false,raf=0,timer,drag=null,viewID=0,deck=null,fromProblem=false;
+let activeQ=-1,filter='全問',results=[],answered=false,originalDone=false,selected=[],picked=-1,lastTop=0;
+const cv=$('hand');
+function topOfPage(){if(standalone){document.getElementById("tabs").scrollIntoView({block:"start"})}else{root.scrollIntoView({block:'start',behavior:'instant'})}}
+function go(t,opts={}){
+ if(tab==='motion'&&t!=='motion')haltMotion();
+ tab=t;$$('main>section').forEach(e=>e.hidden=e.id!==tab);
+ $$('#tabs button').forEach(e=>e.setAttribute('aria-selected',String(e.dataset.tab===t)));
+ if(t==='atlas'){repaint();if(!opts.keep)$('toQuestion').hidden=true}
+ if(t==='pairs')drawPairs();
+ if(t==='motion')initMotion(current);
+ if(t==='past'&&!opts.keep)showList();
+ if(t==='cards'&&!opts.keep&&!deck)startCards('all');
+ if(!opts.initial)topOfPage()
+}
+$('tabs').onclick=e=>{let b=e.target.closest('[data-tab]');if(b){fromProblem=false;go(b.dataset.tab)}};
+function torso(id){return ['bfo','shoulder','sling'].includes(id)}
+function defaultCfg(id){
+ let a=lessons[map[id]],t=torso(id);
+ return {cuff:id==='cuff'?cuffState:null,path:id==='cuff'?cuffRoute():routeList(id)[0],mask:15,pin:0,ghost:true,single:false,last:3,yaw:a[8],pitch:t?.1:-.16,roll:t?0:-.47,zoom:1,alpha:1,solo:false,show:true,fast:false,panX:0,panY:0,target:a[7],caption:names[a[7]],drive:.74}
+}
+function createViews(){
+ let t=torso(current);
+ $('views').innerHTML=(t?['斜め','正面','背面','側面']:['斜め','手背','手掌','側面']).map((s,i)=>btn(s,'data-view="'+i+'"')).join('');
+ markViews()
+}
+function markViews(){$$('#views button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.view===viewID)))}
+function preset(n){
+ const d=defaultCfg(current);viewID=n;
+ cfg.yaw=[d.yaw,0,Math.PI,torso(current)?1.57:1.43][n];cfg.pitch=n===0?d.pitch:0;cfg.roll=n===0?d.roll:0;
+ cfg.panX=cfg.panY=0;markViews();repaint()
+}
+function repaint(fast=false){
+ if(tab!=='atlas'||!cv.clientWidth)return;
+ if(!cache||dirty){cache=HandModel.build(current,mode!==0,cfg.drive,cfg);dirty=false}
+ cfg.fast=fast;HandModel.draw(cv,cache,cfg)
+}
+function schedule(rebuild=false){
+ if(rebuild)dirty=true;
+ if(!raf)raf=requestAnimationFrame(()=>{raf=0;repaint(true)});
+ clearTimeout(timer);timer=setTimeout(()=>repaint(),170)
+}
+function bar(){
+ $$('#modes button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.mode)===mode)));
+ $('fade').disabled=$('labels').disabled=$('skin').disabled=mode===2;
+ $('labels').setAttribute('aria-pressed',String(cfg.show&&mode!==2));
+ $('skin').textContent=tissueMode()?'皮膚に戻す':'解剖表示';
+ $('skin').setAttribute('aria-pressed',String(tissueMode()));
+ $('zoom').textContent=cfg.zoom>1?'縮小 −':'拡大 ＋';
+ $('fade').value=Math.round(100*(1-cfg.alpha));$('pct').textContent=mode===2?'－':$('fade').value+'%';
+ $('state').textContent=(torso(current)?'右上肢':'右手')+'  /  '+['装具なし','装着例','装具単体'][mode];
+ $('hand').parentNode.classList.toggle('bones',cfg.alpha<.61&&mode!==2);
+ root.querySelector('.touch').textContent=cfg.zoom>1?'ドラッグで移動':'ドラッグで回転';
+ $('drive-row').hidden=!['hinge','kleinert'].includes(current)||mode!==1;
+ $('drive-title').textContent=current==='hinge'?'手関節背屈':'自動伸展';
+ $('drive').value=Math.round(cfg.drive*100);$('drive-val').textContent=$('drive').value+'%';
+ $('anatomy-panel').hidden=mode===2||cfg.alpha>=.999||cfg.mask!==8;
+ cv.setAttribute('aria-label',letname(current)+'の立体模式図。'+$('state').textContent+'。'+(cfg.show&&mode!==2?'注目部位は'+cfg.caption:''));refreshPaths()
+}
+function switchMode(m){mode=m;cfg.solo=m===2;dirty=true;cfg.panX=cfg.panY=0;if(m===2)unpin();bar();repaint()}
+function changeSkin(a){
+ let prev=tissueMode();cfg.alpha=a;
+ if(prev!==tissueMode()){
+   unpin();dirty=true;
+   if(!prev){if(!cfg.mask)cfg.mask=15;naturalAngle()}
+   else{let c=defaultCfg(current);cfg.yaw=c.yaw;cfg.roll=c.roll;cfg.pitch=c.pitch;viewID=0;markViews()}
+ }
+ bar();schedule()
+}
+$('views').onclick=e=>{let b=e.target.closest('[data-view]');if(b)preset(+b.dataset.view)};
+$('modes').onclick=e=>{let b=e.target.closest('[data-mode]');if(b)switchMode(+b.dataset.mode)};
+$('fade').oninput=()=>changeSkin(1-Number($('fade').value)/100);
+$('skin').onclick=()=>{if(tissueMode())changeSkin(1);else{cfg.single=false;setLayers(15,true)}};
+$('labels').onclick=()=>{cfg.show=!cfg.show;bar();repaint()};
+$('drive').oninput=()=>{cfg.drive=+$('drive').value/100;bar();schedule(true)};
+$('zoom').onclick=()=>{cfg.pin=0;cfg.zoom=cfg.zoom===1?(torso(current)?1.55:['pip','dip','thumbip'].includes(cfg.target)?2.25:1.67):1;cfg.panX=cfg.panY=0;bar();repaint()};
+$('reset').onclick=()=>reset();
+cv.onpointerdown=e=>{if(drag)return;cv.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:cfg.yaw,pitch:cfg.pitch,panX:cfg.panX,panY:cfg.panY}};
+cv.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ let dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(cfg.zoom>1){let limit=Math.min(cv.clientWidth,cv.clientHeight)*.52;cfg.panX=Math.min(limit,Math.max(-limit,drag.panX+dx));cfg.panY=Math.min(limit,Math.max(-limit,drag.panY+dy))}
+ else{cfg.yaw=drag.yaw+dx*.012;cfg.pitch=Math.max(-1.25,Math.min(1.25,drag.pitch+dy*.012));if(viewID!==-1){viewID=-1;markViews()}}
+ schedule()
+};
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(drag&&e.pointerId===drag.id){drag=null;repaint()}};
+const landNotes={wrist:'橈骨遠位端と手根骨の位置を確認。尺骨頭と手根骨の間には関節円板がある。',cmc:'第1中手骨と大菱形骨の間。母指を向かい合わせる運動の中心。',mp:'中手骨頭と基節骨の間。ここでは環指を示す。',pip:'基節骨と中節骨の間。浅指屈筋腱が中節骨に停止する。',dip:'中節骨と末節骨の間。深指屈筋腱はこの関節をまたぐ。',styloid:'手首の小指側の骨性隆起。背側型の型紙で確認する目印。',thumbip:'母指の基節骨と末節骨の間。母指には中節骨がない。',forearm:'橈骨・尺骨を含む前腕を下面から支える。',shoulder:'肩甲骨の関節窩と上腕骨頭が向き合う位置。',elbow:'上腕と前腕の間。曲げる動きと前腕を回す動きを分けて考える。'};
+function landmark(name){
+ cfg.target=name;cfg.caption=(current==='cuff'&&['mp','pip','dip'].includes(name)?cuffDigits[cuffState.finger]+'の':'')+names[name];cfg.panX=cfg.panY=0;cfg.show=true;
+ $('landnote').textContent=current==='cuff'?landNotes[name].replace('環指',cuffDigits[cuffState.finger]):landNotes[name];$('landmark').value=name;
+ bar();repaint()
+}
+$('landmark').onchange=()=>landmark($('landmark').value);
+function reset(){
+ cfg=defaultCfg(current);mode=1;dirty=true;viewID=0;drag=null;createViews();initPaths();
+ let ls=torso(current)?['shoulder','elbow',...(current==='bfo'?['forearm']:[])]:['wrist','styloid','cmc','thumbip','mp','pip','dip'];
+ $('landmark').innerHTML=ls.map(k=>'<option value="'+k+'">'+names[k]+'</option>').join('');
+ landmark(cfg.target)
+}
+function setDevice(id,land=false){
+ let preserve=tissueMode()?{mask:cfg.mask,alpha:cfg.alpha,ghost:cfg.ghost,single:cfg.single,last:cfg.last}:null;
+ current=id;cuffControls('a',id);let i=map[id],l=lessons[i],a=basics[id];
+ $('count').textContent=String(i+1).padStart(2,'0')+' / '+lessons.length+'　'+l[2]+'　・　装具を選ぶ';
+ $('deviceTitle').textContent=l[1];$('device').value=id;
+ let related=questions.map((q,k)=>[q,k]).filter(([q])=>q[7]===id||q[7]===l[9]&&q[5]==='主題');
+ related.sort(([q],[r])=>Number(r[7]===id)-Number(q[7]===id)||Number(r[5]==='主題')-Number(q[5]==='主題'));
+ $('about').innerHTML='<div class="badgebar"><span class="tag">'+l[10]+'</span><small>'+l[11]+'</small></div><div class="lead">'+l[3]+'</div><p>'+l[4]+'</p>'+
+ '<div class="lesson-block"><h3>模型で見るポイント</h3><p>'+l[5]+'</p></div>'+
+ '<div class="basis"><h3>解剖・運動学に戻る</h3><div class="chain">'+(id==='cuff'?'第1・2虫様筋は正中神経。第3・4虫様筋と骨間筋は尺骨神経。':a.slice(0,3).join(' <span>→</span> '))+'</div><p>'+a[3]+'</p><button type="button" class="link" id="anatomyShow">骨と関節の位置を確かめる ↑</button><div class="prompt">'+a[4]+'</div><div class="actions" id="basis-answers">'+(i%2?[5,6]:[6,5]).map(k=>btn(a[k],'data-check="'+k+'"')).join('')+'</div><div id="basis-fb" aria-live="polite" class="feedback"></div></div>'+
+ '<button type="button" class="blocklink" id="bioShow">関連する筋・腱・神経を重ねる ↑</button><div class="hint"><h3>間違えやすい点</h3>'+l[6]+'</div>'+modelLink(l[9],letname(l[9])+'と比べる')+
+ '<div class="minihead">この装具と周辺の出題</div>'+related.slice(0,4).map(([q,k])=>btn('<span><small>'+fmt(q)+'　'+(q[7]===id?q[5]:'比較')+'</small><br>'+q[8]+'</span><i>›</i>','data-quest="'+k+'"','blocklink')).join('')+
+ (related.length?'':btn('この部位の過去問を見る','id="fieldLink"','link'));
+ $('bioShow').onclick=()=>{if(mode===2)switchMode(1);cfg.single=false;cfg.ghost=true;setLayers(15,true);topOfPage()};
+ $('anatomyShow').onclick=()=>{if(mode===2)switchMode(1);boneView(l[7]);topOfPage()};
+ if($('fieldLink'))$('fieldLink').onclick=()=>{resetFilter();$('field').value=l[2];go('past')};
+ $('basis-answers').onclick=e=>{let b=e.target.closest('[data-check]');if(!b)return;let success=b.dataset.check==='5';log('anat'+id,success);$$('#basis-answers button').forEach(t=>{t.disabled=true;if(t.dataset.check==='5')t.classList.add('good');else if(t===b)t.classList.add('bad')});$('basis-fb').textContent=(success?'正解。':'正解は「'+a[5]+'」。')+a[7]};
+ reset();
+ if(land){boneView(land);preset(1)}else if(preserve){Object.assign(cfg,preserve);naturalAngle();dirty=true;bar();repaint()}
+ $('toQuestion').hidden=!fromProblem;
+ if(fromProblem)$('toQuestion').innerHTML=btn('‹ '+fmt(questions[activeQ])+' に戻る','id="returnQ"','link');
+}
+$('device').innerHTML=groups.map(g=>'<optgroup label="'+g+'">'+lessons.filter(l=>l[2]===g).map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('')+'</optgroup>').join('');
+$('device').onchange=()=>setDevice($('device').value);
+$('prev').onclick=()=>setDevice(nameList[(map[current]+lessons.length-1)%lessons.length]);
+$('forward').onclick=()=>setDevice(nameList[(map[current]+1)%lessons.length]);
+root.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.id==='returnQ'){fromProblem=false;go('past',{keep:true});$('toQuestion').hidden=true}
+ if(b.id==='returnCard'){go('cards',{keep:true});$('toQuestion').hidden=true}
+ if(b.dataset.model){let fromCard=tab==='cards';if(tab==='past'&&activeQ>=0)fromProblem=true;go('atlas',{keep:true});setDevice(b.dataset.model,b.dataset.land);if(fromCard){$('toQuestion').hidden=false;$('toQuestion').innerHTML=btn('‹ 復習問題に戻る','id="returnCard"','link')}}
+ if(b.dataset.quest!=null){if(tab!=='past'){resetFilter();go('past')}openQ(+b.dataset.quest)}
+});
+if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{if(tab==='atlas')repaint();else if(tab==='pairs')paintPairs()}).observe(root)}
+const bioTone=(i)=>i===6?'#cedce3':'#'+tissueColor(cfg.path,i).toString(16).padStart(6,'0');
+const badgeBio=i=>'<span aria-hidden="true" class="bio-dot" style="background:'+bioTone(i)+'">'+(i===6?'':i-2)+'</span>';
+const onLayer=i=>!!(cfg.mask&(1<<(i-3)));
+const tissueMode=()=>cfg.alpha<.999&&mode!==2;
+function initPaths(){
+ $('layers').innerHTML=['筋肉','腱','神経','骨'].map((txt,k)=>btn(badgeBio(k+3)+txt,'data-part="'+(k+3)+'" aria-label="'+['筋肉','腱・付着部','末梢神経','骨'][k]+'"')).join('');
+ let all=routeList(current);
+ $('choosePath').hidden=all.length<2;
+ $('pathName').innerHTML=all.map(k=>'<option value="'+k+'">'+routes[k][0]+'</option>').join('');
+ $('pathName').value=cfg.path;
+ let descriptions=routes[cfg.path];
+ $('pathLegend').innerHTML=[3,4,5].map(i=>btn(badgeBio(i)+'<span>'+descriptions[i-2]+'</span><small>拡大 ＋</small>','data-pin="'+i+'"')).join('');
+ $('bioRole').textContent='◎ '+lessonPaths[current][1];
+ $('bioExplain').textContent=current==='cuff'?cuffRouteNote(cfg.path):lessonPaths[current][2];
+ $('pathNote').textContent=descriptions[5]
+}
+function refreshPaths(){
+ let show=tissueMode(),body=show&&(cfg.mask&7),r=routes[cfg.path];
+ $('tissueBody').hidden=!show;
+ for(let b of $$('#layers button')){
+  b.disabled=mode===2;
+  b.setAttribute('aria-pressed',String(show&&onLayer(+b.dataset.part)))
+ }
+ $('allParts').setAttribute('aria-pressed',String(cfg.mask===15));
+ $('isolate').setAttribute('aria-pressed',String(cfg.single));
+ $('ghost').disabled=!body;
+ $('ghost').setAttribute('aria-pressed',String(!!body&&cfg.ghost));
+ $('pathLegend').hidden=$('pathNote').hidden=$('bioRole').parentNode.hidden=!body;
+ $('choosePath').hidden=!body||routeList(current).length<2;
+ for(let b of $$('#pathLegend button')){
+  let i=+b.dataset.pin,sel=cfg.pin===i;
+  b.hidden=!onLayer(i);b.setAttribute('aria-pressed',String(sel));
+  b.querySelector('small').textContent=sel?'全体へ':'拡大 ＋'
+ }
+ $('biohelp').textContent=(cfg.single?'単独表示中。見たい組織を選択。':!body?'骨を表示中。筋肉・腱・神経を押すと重ねられる。':'')+(body?(cfg.ghost?'装具や骨の奥を透視。神経は最前面。':'手前の骨や装具が奥を隠す。')+'色は関連する組織を示し、損傷の有無は示さない。':'');
+ if(body){
+   if(cfg.show)$('state').textContent='◎ '+lessonPaths[current][1];
+   cv.setAttribute('aria-label',letname(current)+'。'+['装具なし','装着例'][mode]+'。'+lessonPaths[current][1]+'。'+[3,4,5].filter(onLayer).map(i=>r[i-2]).join('、'))
+ }
+}
+function naturalAngle(){
+ let i=routes[cfg.path][6];
+ cfg.yaw=i===1?0:Math.PI;cfg.roll=0;cfg.pitch=0;viewID=i;markViews()
+}
+function unpin(){cfg.pin=0;cfg.zoom=1;cfg.panX=cfg.panY=0}
+function setLayers(bits,skin=false){
+ unpin();cfg.mask=bits||8;
+ if(skin||cfg.alpha>.55){cfg.alpha=.10;naturalAngle()}
+ cfg.show=true;dirty=true;bar();repaint()
+}
+function boneView(pt){
+ cfg.mask=8;cfg.single=false;cfg.alpha=.1;unpin();dirty=true;landmark(pt)
+}
+$('layers').onclick=e=>{
+ let b=e.target.closest('[data-part]');if(!b||mode===2)return;
+ let i=+b.dataset.part,bit=1<<(i-3),first=!tissueMode();
+ cfg.last=i;let next=(first||cfg.single)?bit:cfg.mask^bit;
+ if(!next){changeSkin(1);return}
+ setLayers(next,first)
+};
+$('allParts').onclick=()=>{cfg.single=false;setLayers(15)};
+$('isolate').onclick=()=>{
+ cfg.single=!cfg.single;
+ setLayers(cfg.single?1<<((onLayer(cfg.last)?cfg.last:[3,4,5,6].find(onLayer))-3):15)
+};
+$('ghost').onclick=()=>{cfg.ghost=!cfg.ghost;bar();repaint()};
+$('pathName').onchange=()=>{
+ cfg.path=$('pathName').value;
+ if(current==='cuff'){alignCuffRoute(cfg.path);cuffControls('a',current);landmark(cfg.target)}
+ unpin();naturalAngle();initPaths();dirty=true;bar();repaint()
+};
+$('pathLegend').onclick=e=>{
+ let b=e.target.closest('[data-pin]');if(!b)return;
+ let i=+b.dataset.pin,was=cfg.pin===i;
+ unpin();
+ if(!was){cfg.pin=i;cfg.show=true;cfg.zoom=torso(current)?2.05:longPaths.includes(cfg.path)?(i===4?2.95:2.15):2.4}
+ bar();repaint();
+ if(standalone&&typeof cv.getBoundingClientRect==='function'&&cv.getBoundingClientRect().top<0)cv.parentNode.scrollIntoView({block:'start'})
+};
+const questionsById=Object.fromEntries(questions.map((q,i)=>[key(q),i]));
+$('year').innerHTML='<option value="">全ての回</option>'+[...new Set(questions.map(q=>q[0]))].map(n=>'<option value="'+n+'">第'+n+'回</option>').join('');
+$('field').innerHTML='<option value="">全ての部位</option>'+groups.map(t=>'<option>'+t+'</option>').join('');
+function status(q){let keys=['p','q'].map(prefix=>historyOt[prefix+key(q)]).filter(Boolean);return !keys.length?'未回答':keys.some(x=>!x.ok)?'再挑戦':'正解'}
+function scoreHtml(done,total,extra){
+ return '<div class="between"><small>'+done+' / '+total+' 問</small><small>'+extra+'</small></div><div class="progressot" role="progressbar" aria-label="進捗" aria-valuenow="'+done+'" aria-valuemax="'+total+'"><div style="width:'+(100*done/total)+'%"></div></div>'
+}
+let pageIx=0,perPage=8;
+function buildList(keep=false){
+ if(keep!==true)pageIx=0;
+ const search=$('query').value.trim().toLowerCase().normalize('NFKC').split(/[\s　]+/),y=$('year').value,field=$('field').value;
+ $$('#filter button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+ results=[];let out=[],done=0,retry=0;
+ questions.forEach((q,i)=>{
+  let state=status(q);if(state!=='未回答')done++;if(state==='再挑戦')retry++;
+  let l=lessons[map[q[7]]];let s=[fmt(q),q[8],q[9],q[12],l[1],l[11],...basics[q[7]].slice(0,3)].join(' ').toLowerCase().normalize('NFKC');
+  if((y&&+y!==q[0])||(field&&field!==l[2])||(filter!=='全問'&&filter!==q[5]&&filter!==state)||search.some(k=>!s.includes(k)))return;
+  results.push(i);let p=historyOt['p'+key(q)],r=historyOt['q'+key(q)];
+  let tag=(p&&r?'両方':p?'原問':r?'3択':'')+(state==='未回答'?'解く ›':state==='再挑戦'?' 復習':' ✓');
+  out.push(btn('<span><small>'+fmt(q)+'　'+q[5]+(q[6]?' ・ 図あり':'')+'</small>'+q[8]+'</span><span class="'+(state==='正解'?'good':state==='再挑戦'?'bad':'')+'">'+tag+'</span>','data-quest="'+i+'"','qrow'));
+ });
+ let countOriginal=questions.filter(q=>historyOt['p'+key(q)]).length;
+ $('scoreline').innerHTML=scoreHtml(done,questions.length,'原問に回答 '+countOriginal+'　再挑戦 '+retry);
+ $('hit').textContent=results.length+' 件';
+ let pages=Math.ceil(out.length/perPage);pageIx=Math.min(pageIx,Math.max(0,pages-1));
+ let nav=pages<2?'':'<div class="between">'+btn('‹ 前へ','id="pPrev"'+(pageIx?'':' disabled'))+'<small>'+(pageIx+1)+' / '+pages+'</small>'+btn('次へ ›','id="pNext"'+(pageIx+1<pages?'':' disabled'))+'</div>';
+ $('list').innerHTML=out.length?out.slice(pageIx*perPage,(pageIx+1)*perPage).join('')+nav:'<p>この条件に合う問題はない。検索条件を解除すると全問に戻る。</p>';
+ if(nav){$('pPrev').onclick=()=>{pageIx--;buildList(true);topOfPage()};$('pNext').onclick=()=>{pageIx++;buildList(true);topOfPage()}}
+}
+function resetFilter(){filter='全問';$('query').value=$('year').value=$('field').value='';buildList()}
+function showList(back=false){$('problem').hidden=true;$('indexPage').hidden=false;activeQ=-1;buildList(back);if(back){if(standalone)window.scrollTo(0,lastTop);else topOfPage()}}
+$('query').oninput=buildList;$('year').onchange=$('field').onchange=buildList;$('clear').onclick=resetFilter;
+$('filter').onclick=e=>{let b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;buildList()}};
+const sourceLinks=q=>{
+ let [n,t,no,ans,page]=q,L=links[n],s=t==='a'?0:1,doc=L[s]+(page?'#page='+page:''),direct=q[13],booklet=booklets[key(q)];
+ let more=direct?A(direct,'掲載ページ（解説あり）'):'';
+ let official=page?A(doc,'原問 PDF・'+page+'頁'):A(doc,'原問 PDF');
+ return '<div class="refrow">'+official+(booklet?A(booklet,'別冊の図'):'')+more+(!page&&L[5]?A(L[5],'厚労省の一覧'):'')+'</div>'
+};
+function openQ(ix){
+ if(activeQ<0)lastTop=window.scrollY||0;
+ activeQ=ix;let q=questions[ix],k=key(q),L=links[q[0]],pos=results.indexOf(ix);if(pos>=0)pageIx=Math.floor(pos/perPage);
+ let n=q[3].split('・').length;
+ selected=[];answered=false;originalDone=false;picked=-1;
+ let oldP=historyOt['p'+k],oldQ=historyOt['q'+k];
+ $('indexPage').hidden=true;$('problem').hidden=false;
+ let txt='<div class="between">'+btn('‹ 問題一覧','id="backList"','link')+'<small>'+(pos>=0?(pos+1)+' / '+results.length:'')+'</small></div><div class="badgebar"><span class="tag">'+fmt(q)+'</span><small>'+q[5]+(q[6]?'　原問に図・写真あり':'')+'</small></div><h2>'+q[8]+'</h2>';
+ txt+='<div class="book"><h3>原問で解く</h3><p class="sub">資料を開き、問題番号を確認。戻って選択肢の番号を'+n+'つ選ぶ。'+(oldP?' 前回は'+(oldP.ok?'正解。':'誤答。'):'')+'</p>'+sourceLinks(q)+
+ '<div class="num">'+[1,2,3,4,5].map(i=>btn(i,'data-num="'+i+'" aria-pressed="false"')).join('')+'</div><div class="between">'+btn('原問を採点','id="markOriginal" disabled','primary')+btn('正答を見る','id="showOriginal"','link')+'</div><div class="feedback" id="rawFeedback" aria-live="polite"></div></div>';
+ txt+='<div class="badgebar"><span class="tag">自作3択</span><small>原問とは問題文・選択肢が異なる'+(oldQ?'　前回 '+(oldQ.ok?'正解':'誤答'):'')+'</small></div><p class="titleline">'+q[9]+'</p><div class="answers" id="answers">'+q[10].map((ans,i)=>btn('<span class="mark">'+'ABC'[i]+'</span><span>'+ans+'</span>','data-answer="'+i+'"')).join('')+'</div><div id="qfb" class="feedback" aria-live="polite"></div>';
+ txt+='<div id="why" hidden><div class="basis"><h3>解剖・運動学とのつながり</h3><div class="chain">'+basics[q[7]].slice(0,3).join(' → ')+'</div>'+basics[q[7]][3]+'</div>'+modelLink(q[7],'関連模型　'+letname(q[7]))+(k==='53b34'||k==='41a18'?btn('尺骨茎状突起を3Dで見る','data-model="cock" data-land="styloid"','link'):'')+'</div>';
+ txt+='<div class="nextrow">'+btn('解き直す','id="repeat"')+btn(pos===results.length-1?'一覧に戻る':'次の問題へ ›','id="nextQ"','primary')+'</div>';
+ $('problem').innerHTML=txt;
+ $('backList').onclick=()=>showList(true);
+ $('repeat').onclick=()=>openQ(ix);
+ $('nextQ').onclick=()=>{if(pos<0||pos+1>=results.length)showList(true);else openQ(results[pos+1])};
+ const reveal=grade=>{
+   if(originalDone)return;originalDone=true;
+   let hit=selected.sort().join('・')===q[3];
+   if(grade)log('p'+k,hit);
+   $$('#problem .num button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed','false');b.classList.toggle('good',q[3].split('・').includes(b.dataset.num));if(selected.includes(+b.dataset.num)&&!q[3].split('・').includes(b.dataset.num))b.classList.add('bad')});
+   $('rawFeedback').innerHTML='<strong>'+(grade?(hit?'正解　':'再確認　'):'採点なし　')+'公式正答 '+q[3]+'</strong><br>'+A(L[2],'厚労省の正答表')+(k==='55b8'?'<br>協会は③も該当し得ると指摘。'+A('https://www.jaot.or.jp/files/page/kankobutsu/pdf/ot-news2020/2020-04.pdf#page=37','協会の見解'):'')+'<p class="sub">下の3択で考え方を確認しよう。</p>';
+   $('why').hidden=false;
+   $('markOriginal').disabled=$('showOriginal').disabled=true;
+ };
+ $('markOriginal').onclick=()=>reveal(true);$('showOriginal').onclick=()=>reveal(false);
+ $$('#problem [data-num]').forEach(b=>b.onclick=()=>{if(originalDone)return;let v=+b.dataset.num;
+  if(selected.includes(v))selected=selected.filter(i=>i!==v);else {if(selected.length>=n)selected.shift();selected.push(v)}
+  $$('#problem [data-num]').forEach(t=>t.setAttribute('aria-pressed',String(selected.includes(+t.dataset.num))));
+  $('markOriginal').disabled=selected.length!==n
+ });
+ $('answers').onclick=e=>{
+   let b=e.target.closest('[data-answer]');if(!b||answered)return;answered=true;
+   picked=+b.dataset.answer;let ok=picked===q[11];log('q'+k,ok);
+   $$('#answers button').forEach((a,i)=>{a.disabled=true;if(i===q[11])a.classList.add('good');else if(a===b)a.classList.add('bad')});
+   $('qfb').innerHTML='<h3>'+(ok?'正解':'再確認')+'　答えは '+'ABC'[q[11]]+'</h3>'+q[12];$('why').hidden=false
+ };
+ topOfPage()
+}
+const numMain=questions.filter(q=>q[5]==='主題').length;
+$('tot').textContent='主題 '+numMain+' 問　関連 '+(questions.length-numMain)+' 問';
+const compareSets=[
+['手首を越えるのはどちらか','short','母指を対立位に保ち、手首を動かせる。','long','前腕まで伸びた支持部が手首も支える。'],
+['物を離すとき、指まで引くのはどちらか','cock','手関節を背屈位で支える。指は自由。','thomas','手関節の支持に加え、ループで指を引き上げる型。'],
+['「指用」が付くとどこが変わるか','kn','中手骨と基節骨の間。MPの屈曲を補助。','ik','指節骨の間。図はPIPの屈曲を補助。'],
+['「逆」はどこを伸ばすか','rk','MPを伸ばす。手部から基節部へ力を伝える。','ir','IPを伸ばす。図は基節部と中節部に作用。'],
+['反り返りを止める場所はどこか','cuff','MP。図は環指・小指を支える例。IPは動かせる。','ring','スワンネック変形のPIP。屈曲は残す。'],
+['手掌を開くか、指の付け根を曲げるか','cake','握り込みを軽減し、手掌の清掃を助ける。','burn','手背熱傷の例。MP屈曲・IP伸展で保持する。'],
+['食具をつまむか、口元へ運ぶか','hinge','残存する手関節の動きを指の屈曲に利用。','bfo','前腕の重さを支え、腕を動かしやすくする。'],
+['上腕と体幹の間に何があるか','sling','前腕を受け、肩への牽引を軽減。','shoulder','厚い支持部で肩の外転位を保つ。']
+];
+const lookAt=(id,land,label)=>btn('<span>'+label+'</span><i>›</i>','data-land="'+land+'" data-model="'+id+'"','blocklink');
+function drawPairs(){
+ if(!$('pairs').innerHTML){
+ let body='<h2>見分ける前に、動きを考える</h2><p class="sub">動かしにくい関節を選び、骨の位置を確かめよう。赤い印が目印。</p>'+
+ '<div class="basis"><h3>どの動きが弱くなるか</h3>'+
+ lookAt('cock','wrist','橈骨神経系　手関節の背屈が弱い')+
+ lookAt('short','cmc','正中神経　母指を向かい合わせにくい')+
+ lookAt('cuff','mp','尺骨神経　環指・小指のMPが反る')+
+ '<p class="sub">典型例。障害の高さによって残る機能は異なる。指を伸ばす力、手首の動き、母指の向きを別々に読む。</p></div>'+
+ '<details class="how"><summary>MP・PIP・DIPを骨からたどる</summary>'+
+ lookAt('cuff','mp','MP（中手指節）　中手骨と基節骨')+
+ lookAt('ik','pip','PIP（近位指節間）　基節骨と中節骨')+
+ lookAt('mallet','dip','DIP（遠位指節間）　中節骨と末節骨')+
+ lookAt('sac','thumbip','母指IP（指節間）　基節骨と末節骨')+
+ lookAt('short','cmc','母指CM（手根中手）　大菱形骨と第1中手骨')+
+ '<p>母指以外の4指にあるPIPとDIPを総称してIPと呼ぶ。母指の指節間関節は1つ。</p></details>'+
+ '<p class="sub">下の模型をタップすると、3D図鑑で裏側まで確認できる。</p>';
+ compareSets.forEach(([title,a,ad,b,bd],idx)=>{
+  let card=(id,cap)=>btn('<canvas data-thumb="'+id+'" aria-hidden="true"></canvas><strong>'+letname(id)+'</strong>'+cap,'data-model="'+id+'"');
+  body+='<div class="pair"><h3>'+String(idx+1).padStart(2,'0')+'　'+title+'</h3><div class="pairgrid">'+card(a,ad)+card(b,bd)+'</div></div>'
+ });
+ $('pairs').innerHTML=body
+ }
+ paintPairs()
+}
+function paintPairs(){
+ for(let c of $$('#pairs [data-thumb]')){
+  let w=c.clientWidth;if(!w||+c.dataset.was===w)continue;
+  let id=c.dataset.thumb,conf=defaultCfg(id);conf.show=false;
+  if(['ik','ir','ring'].includes(id))conf.zoom=1.72;
+  if(['kn','rk','cuff'].includes(id))conf.zoom=1.2;
+  HandModel.draw(c,HandModel.build(id,true,.74),conf);c.dataset.was=String(w)
+ }
+}
+const tf=[
+['cock','コックアップ型は、手関節を支持して手指で握りやすくする。',1,'手関節が掌屈すると指屈筋が短くなる。手関節を支え、指は動かせるようにする。'],
+['short','短対立装具の特徴は、母指の対立に加えて手関節を固定することだ。',0,'手関節をまたぐのは長対立装具。短対立装具は手部で終わる。'],
+['cuff','虫様筋カフはIPを直接固定し、MPを自由にする。',0,'MPの過伸展を止め、IPを動かせるようにする。'],
+['kn','ナックルベンダーはMP関節の屈曲を補助する。',1,'手部と基節部を結び、指の付け根を曲げる方向へ力を加える。'],
+['ik','指用ナックルベンダーはIP関節の屈曲を補助する。',1,'「指用」で作用部位がMPからIPに変わる。'],
+['rk','逆ナックルベンダーで補助する方向はMP屈曲である。',0,'「逆」が付くと伸展方向。どの関節をまたぐかも見る。'],
+['ir','PIP屈曲拘縮で伸展を補助したいとき、指用逆ナックルベンダーが候補になる。',1,'曲がった位置から伸ばす。IPの伸展補助を選ぶ。'],
+['ring','スワンネック変形では、PIPが屈曲し、DIPが過伸展する。',0,'記述はボタン穴変形。スワンネック変形はPIP過伸展・DIP屈曲。'],
+['mallet','槌指で保存療法を選んだ場合、装具で伸展位に保つ主な関節はPIPである。',0,'末節骨に付く終末腱に着目する。伸展を保持するのはDIP。'],
+['night','手根管症候群で夜間の手首の曲がりを抑えるため、手関節を中間位で支持する。',1,'手根管を通る正中神経への圧迫を減らすことが目的。'],
+['long','長対立装具の固定型では、手首の背屈運動が機械的に指の屈曲に変換される。',0,'その機能があるのは手関節駆動式把持装具。手関節を固定する型と区別する。'],
+['hinge','手関節駆動式把持装具では、自力での手関節背屈をつまみに利用する。',1,'連結部を介して示指・中指が曲がる。腱の張力を利用した腱固定効果とは仕組みが異なる。'],
+['kleinert','古典的なKleinert法では、指を自動で伸ばし、ゴムの力で他動的に曲げる。',1,'背側ブロックで伸展範囲を制限し、修復腱を保護する。'],
+['burn','手背熱傷の抗変形肢位の基本は、MP伸展・IP屈曲である。',0,'MP屈曲・IP伸展が基本。内在筋プラス肢位と対応させる。'],
+['rest','安静用スプリントは関節リウマチの疼痛軽減や変形予防に用いられる。',1,'炎症や変形の状態を踏まえ、休ませたい範囲を支える。'],
+['soft','手関節軟性装具を装着する主な目的は、手関節の筋力を直接増強することだ。',0,'作業中に関節を支持し、疼痛や負担を軽減する。'],
+['opp','オッペンハイマー型装具では、指のMP屈曲を補助して物を離しやすくする。',0,'物を離すときには指を開く。鋼線の弾性でMP伸展を補う。'],
+['thomas','手首を支えるだけでは物を離せない場合、指の伸展も補助するトーマス型が候補となる。',1,'指伸筋の弱さに着目し、指まで続く牽引部を確認する。'],
+['web','ウェブスペーサーは母指と示指の間隔を保つために用いる。',1,'第1指間腔が狭くなると太い物を握る準備が難しくなる。'],
+['sac','母指IP関節の固定だけが目的でも、必ず手関節まで覆う必要がある。',0,'母指の基節骨と末節骨の間を局所的に支持する型がある。'],
+['cake','手指の握り込みで手掌の清掃が難しいとき、手を開いて支えるパンケーキ型を検討する。',1,'残存可動域の範囲で手掌に空間を確保する。無理な伸張は避ける。'],
+['bfo','食具を持てる人にBFOを用いる主な目的は、母指の対立位を固定することだ。',0,'前腕の重さを支え、手を運ぶ動きを補う。つまみの問題とは分けて考える。'],
+['sling','片麻痺で下垂する上肢を、歩行中にアームスリングで支持する場合がある。',1,'肩への牽引を軽減する目的。使用場面や関節の状態によって調整する。'],
+['shoulder','肩外転装具のパッドは、上腕を体幹に密着させて内転位に保つためのものだ。',0,'上腕と体幹の間に厚みを作り、肩を外転位で支持する。']
+];
+const cardBank=tf.map(([id,q,v,why])=>({id,q,ans:['○　正しい','×　誤り'],correct:v?0:1,why,k:'tf'+id})).concat(nameList.map((id,i)=>{
+ let a=basics[id],flip=([1,3,4,7,9,10,11,14,17,19,20,23].includes(i));
+ return {id,q:a[4],ans:flip?[a[6],a[5]]:[a[5],a[6]],correct:flip?1:0,why:a[7],k:'anat'+id}
+}));
+const wrongCard=c=>historyOt[c.k]&&!historyOt[c.k].ok;
+function startCards(kind){
+ deck={kind,idx:0,hits:0,done:false,items:kind==='retry'?cardBank.filter(wrongCard):kind==='all'?cardBank.slice(0,24):cardBank.slice(24)};
+ for(let i=deck.items.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck.items[i],deck.items[j]]=[deck.items[j],deck.items[i]]}
+ paintCard()
+}
+function paintCard(){
+ let {kind,idx,hits,items}=deck,c=items[idx],n=items.length;
+ let body='<h2>思い出す練習</h2><p class="sub">装具の○×と、図鑑の解剖・運動学2択を順不同で復習。</p><div class="controls">'+[['all','装具 ○× 24'],['basis','基礎 2択 24'],['retry','誤答 '+cardBank.filter(wrongCard).length]].map(([k,t])=>btn(t,'data-deck="'+k+'" aria-pressed="'+(kind===k)+'"')).join('')+'</div>';
+ if(!c){$('cards').innerHTML=body+'<div class="basis"><h3>'+(n?n+'問中 '+hits+'問正解':'復習する誤答はない')+'</h3><p>'+(n&&n!==hits?'「誤答」を選ぶと、直近で間違えた問題を解き直せる。':'上のボタンで、新しい順番の練習を始めよう。')+'</p></div>';return}
+ deck.done=false;
+ body+='<div class="book">'+scoreHtml(idx+1,n,'正解 '+hits+' 問')+'<div class="minihead">'+(c.k.startsWith('tf')?'装具の使い分け':'解剖・運動学')+'</div><p class="titleline">'+c.q+'</p><div class="answers">'+c.ans.map((a,i)=>btn(a,'data-cardans="'+i+'"')).join('')+'</div><div id="cardfb" class="feedback" aria-live="polite"></div></div>';
+ $('cards').innerHTML=body
+}
+$('cards').onclick=e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.deck){startCards(b.dataset.deck);topOfPage();return}
+ if(b.id==='cardNext'){deck.idx++;paintCard();topOfPage();return}
+ if(b.dataset.cardans==null||deck.done)return;
+ deck.done=true;let c=deck.items[deck.idx],ok=+b.dataset.cardans===c.correct;
+ log(c.k,ok);if(ok)deck.hits++;
+ $$('#cards [data-cardans]').forEach((v,i)=>{v.disabled=true;if(i===c.correct)v.classList.add('good');else if(b===v)v.classList.add('bad')});
+ $('cardfb').innerHTML='<h3>'+(ok?'正解':'再確認')+'　'+c.ans[c.correct]+'</h3><p>'+c.why+'</p><div class="nextrow">'+btn(deck.idx+1===deck.items.length?'結果を見る':'次の問題へ ›','id="cardNext"','primary')+'</div>'+lookAt(c.id,lessons[map[c.id]][7],letname(c.id)+'を透過して見る');
+ $$('#cards [data-deck]')[2].textContent='誤答 '+cardBank.filter(wrongCard).length
+};
+// Task, focus, observation without/with, clinical reasoning, viewing direction, lesson type.
+const moves={
+ cuff:['手を開こうとする','claw','MPが反り、IPは曲がったまま','MPの反りが止まり、IPが伸びる','MPの過伸展を止めると、残っている指伸筋の力が伸筋腱膜を介してIPに伝わりやすくなる。カフが指先を直接引くわけではない。',-.78,'伸展制限'],
+ cock:['指を曲げて握る','wrist','握ると手首が垂れる','手首を反らした位置で支える','手関節の背屈筋が弱い例。両側で指は同じように曲げ、手首の安定だけを比べる。手首と指の両方で屈筋が短くなると、握る力を発揮しにくい。',-1.1,'肢位保持'],
+ night:['眠っている間の手首の位置','wrist','手首が掌側に曲がる例','掌背屈の中間位を保つ','手根管症候群で就寝中の強い掌屈を抑える例。手関節の角度を保つ仕組みを示し、手根管内圧やしびれの程度は推定しない。',1.13,'安静・保護'],
+ thomas:['握った手を開く','mp','手首と指の付け根が下がる','手首を支え、MPを伸ばす','橈骨神経麻痺を想定。手関節を支えたうえで、背側の牽引部と指のループがMP伸展も補う型の例。',-1.06,'伸展補助'],
+ opp:['指を伸ばして物を離す','mp','MPが曲がったまま残る','鋼線の力でMPが伸びる','手首の下垂と指の開きにくさがある例。手首の位置、母指の開き、指の付け根を順に比べる。',-1.04,'伸展補助'],
+ soft:['手を握るときの手首の支え','wrist','手首が大きく曲がる例','曲がり過ぎを抑える','関節リウマチで手関節を支えたい例。軟性装具では動きが一部残る。実際の支持性は材質や適合によって変わる。',1.15,'関節支持'],
+ short:['指腹を向かい合わせる','oppose','母指が手掌面に近い','母指を対立位で支える','母指対立が弱い例。示指を曲げたときの母指の向きに注目。短対立装具は手首をまたがないので、左右とも手関節が動く。',2.2,'対立保持'],
+ long:['母指と手首を安定させる','oppose','母指が向き合わず、手首も不安定','対立位と手首を同時に支える','母指対立と手関節の安定が両方必要な例。固定型は手首をまたぐ。指を閉じる力を生む機構はない。',2.18,'対立保持'],
+ web:['母指が手掌側に寄るとき','web','第1指間腔が狭くなる','母指と示指の間を保つ','母指が内転方向に偏る力に対し、間隔を保つ役割を示す。母指の対立運動を再現する装具とは役割が異なる。',2.97,'間隔保持'],
+ sac:['母指の先に力がかかったとき','thumb','母指IPが曲がる例','母指IPの動きを抑える','母指IPに動揺がある例。母指の基節骨と末節骨の間を支持し、より近位の関節は覆わない。',2.12,'局所固定'],
+ kn:['指の付け根を曲げる','mp','MPの曲がりが小さい','弾性力がMP屈曲を助ける','MP屈曲が弱く、他動的には動く例。ナックルベンダーは屈曲方向に力を加える。虫様筋カフはMPの過伸展を止める。',-1.07,'屈曲補助'],
+ rk:['指の付け根を伸ばす','mp','MPが曲がった位置で残る','MPがより伸びる','伸展が弱い例。手部から基節部に力を伝える。逆型はMP伸展を補う。',-1.07,'伸展補助'],
+ ik:['環指の真ん中を曲げる','ip','PIPの屈曲が小さい','PIP屈曲を補助する','環指のPIPに屈曲方向の力が加わる例。「指用」の作用部位はIP。MPは同じ位置に保ち、どこで折れ曲がるかを見る。',-.96,'屈曲補助'],
+ ir:['環指の真ん中を伸ばす','ip','PIPの曲がりが残る','PIPを伸展方向へ誘導','PIPに伸展方向の力が加わる例。可動性が残る範囲の変化を誇張している。固定した拘縮がその場で解消することを示すものではない。',-.96,'伸展補助'],
+ ring:['曲げた指を開く','ip','PIPが反り、DIPが曲がる','PIPの反り過ぎを制限','スワンネック変形の例。環状の支持でPIP過伸展を止めながら、屈曲する余地は残す。DIPを直接固定していない。',-1.04,'伸展制限'],
+ mallet:['PIPを伸ばすときの指先','ip','DIPが垂れる参考像','DIPは伸展位で動かない','槌指の例。PIPは両側で動かし、DIPの位置を比べる。左は受傷時の参考像。治療中に装具を外して試す動作ではない。',-1.08,'局所固定'],
+ hinge:['手首を反らしてつまむ','hinge','腱固定効果で指が少し曲がる','連結部を介して指が近づく','手関節の背屈は両側で同じ。装具なしでも長い指屈筋群の張力で指は受動的に曲がり得る。装着時は連結機構を使って示指・中指を母指へ近づける。',1.89,'残存機能の利用'],
+ cake:['手を握り込む力に対する支持','hand','指が手掌へ曲がり込む','手を開いた位置で支える','指の曲がり込みで手掌を洗いにくい例。手指と手掌の間に空間を残す。痙縮や関節の硬さによって実際の肢位は変わる。',-1.1,'肢位保持'],
+ rest:['安静時に手と指が曲がる傾向','hand','手首と指の屈曲が増える例','前腕から指までを支える','安静が必要な関節をまとめて支える。一定の肢位を保つ役割を観察する。角度は装具の種類と目的によって異なる。',1.18,'安静・保護'],
+ burn:['手背熱傷で防ぎたい変形','claw','MP伸展とIP屈曲の傾向','MP屈曲とIP伸展を保持','左は瘢痕が短縮する方向を時間を縮めて示したもの。右は抗変形肢位の例。実際に装具を外した直後の変化や、術後の練習手順を示していない。',-1.06,'拘縮予防'],
+ kleinert:['自動伸展から他動屈曲へ','hand','牽引のない参考静止像','自力で伸ばし、ゴムで曲がる','古典的Kleinert法の機構。背側で伸展を制限し、指伸筋で指を伸ばした後、ゴムが他動屈曲を助ける。左は比較用の静止像。術後に外して試す動作ではない。',1.98,'修復腱の保護'],
+ bfo:['食具を持つ手を手元へ運ぶ','bfo','前腕が下がり移動が小さい','重さを受けて水平に動ける','重力に抗して腕を支え続けにくい例。前腕受けが下から支え、可動アームが追従する。自分で腕を動かす力と食具を握る力は別に考える。',.48,'重量支持'],
+ sling:['前腕の重さがかかるとき','arm','上肢が下垂する','前腕を吊って肘屈曲位を保つ','腕を自分で保持しにくい例。スリングが上肢の重みを受ける。肩の牽引力や亜脱臼の程度は測定していない。',.3,'重量支持'],
+ shoulder:['上腕と体幹の間隔を比べる','arm','上腕が体側に近づく参考像','外転枕で間隔を保つ','外転位での保護を示す。左は支えのない場合の位置関係を表す模型で、術後に装具を外して行う運動ではない。',.15,'術後保護']
+};
+const movePhase=id=>id==='cuff'?['指を曲げた状態','MPの制動が始まる','開こうとした結果']:id==='kleinert'?['屈曲位','自動伸展','他動屈曲']:id==='burn'?['基準肢位','変形の方向','保持する肢位']:['開始','途中','終点'];
+const phaseP=id=>id==='cuff'?.4:.5;
+const moveQuiz={
+ cuff:['カフが直接止めているのはどの動きか。','支えた指のMP過伸展','支えた指のIP屈曲','MPの反りを止めると指伸筋の力を生かしやすい。IPは直接固定しない。'],
+ cock:['握るときに装具が保っているのはどこか。','手関節の背屈位','指のMP伸展位','指は自力で曲げられるように残す。'],
+ night:['寝ている間に保つ手首の位置はどちらか。','中間位','最大背屈位','掌屈にも背屈にも偏らない位置を保つ。'],
+ thomas:['指のループで補っているのはどちらか。','MP伸展','DIP屈曲','指を開くときに基節部を引き上げる。'],
+ opp:['橈骨神経麻痺で、物を離すために補う動きはどちらか。','MP伸展','MP屈曲','指伸筋の作用を思い出す。'],
+ soft:['手首の支持で主に期待するのはどちらか。','作業中の負担軽減','指屈筋の筋力増強','軟性装具は関節にかかる負担を和らげる。'],
+ short:['短対立装具を着けても自由に動くのはどこか。','手関節','母指CM関節の対立方向','手首をまたがず、母指の向きを支える。'],
+ long:['短対立装具と比べて追加される支持部はどこか。','手関節','示指のDIP関節','前腕に伸びる近位端を探そう。'],
+ web:['母指と示指の間を狭める母指の動きはどちらか。','内転','外転','スペーサーは指間を開いて内転方向への短縮を防ぐ。'],
+ sac:['母指のどの関節を固定しているか。','IP関節','CM関節','基節骨と末節骨の間を局所で安定させる。'],
+ kn:['手部と基節部に力がかかる。補助する方向はどちらか。','MP屈曲','MP伸展','逆ナックルベンダーでは伸展方向になる。'],
+ rk:['逆ナックルベンダーが直接助けるのはどちらか。','MP伸展','PIP伸展','PIPに注目するのは「指用」の型。'],
+ ik:['曲がる関節と主に対応するのはどちらか。','浅指屈筋が付く中節骨','長母指屈筋が付く母指末節骨','環指のPIPに注目。浅指屈筋は中節骨に付く。'],
+ ir:['この例ではどこを伸ばす力が働くか。','PIP関節','MP関節','「指用逆」はIP伸展を補う。'],
+ ring:['この型のリングが止めるのはどちらか。','PIPの過伸展','PIPの屈曲','反り返りを抑え、握る動きを残す。'],
+ mallet:['固定したまま動かせるのはどこか。','PIP関節','DIP関節','末節骨に付く終末腱を保護するため、DIPは伸展位で保つ。'],
+ hinge:['つまみを作るために本人が使う動きはどちらか。','手関節背屈','手関節掌屈','背屈を連結部が示指・中指の屈曲に変える。'],
+ cake:['握り込みを軽減すると、何がしやすくなるか。','手掌の清掃','屈筋に抵抗を加える運動','手指と手掌の間に空間を保つことが目的の一つ。'],
+ rest:['この型で一緒に支えるのはどこか。','手関節と手指','肩関節と肘関節','休めたい関節がどこまで含まれるかに注目。'],
+ burn:['手背熱傷で予防したい変形はどちらか。','MP過伸展とIP屈曲','MP屈曲とIP伸展','手背側の短縮による変形と反対の方向に保つ。'],
+ kleinert:['後半、ゴムで指が戻るときの運動はどちらか。','他動屈曲','自動屈曲','原法では自動伸展と、弾性牽引による他動屈曲を組み合わせる。'],
+ bfo:['前腕受けが直接助けるのはどちらか。','腕の重さを支えて移動する','食具を握って保持する','握る工程と運ぶ工程を切り分ける。'],
+ sling:['前腕を下から支えると、どの負担を減らせるか。','肩にかかる下方への牽引','手指の屈曲抵抗','スリングで上肢の重みを受ける。'],
+ shoulder:['外転枕は上腕と体幹の間で何をしているか。','肩の外転位を保つ','三角筋を抵抗下で鍛える','外転位を保ち、修復部の保護に用いる例。']
+};
+const jointColors=['#fcac42','#44dbe3','#c6acff'];
+const jointGuide={
+ claw:['MP','PIP','DIP'],mp:['MP','PIP','DIP'],ip:['MP','PIP','DIP'],hand:['MP','PIP','DIP'],
+ wrist:['手関節','MP'],hinge:['手関節','示指','母指'],oppose:['手関節','示指','母指'],web:['母指CM','示指','母指'],thumb:['母指MP','母指IP'],
+ bfo:['肘','前腕','手関節'],arm:['肩','肘','手関節']
+};
+function compareCfg(id,side,pos,S,fast){
+ let selectBio=S.surface>=2,layer=S.surface===3?12:selectBio?11:8;
+ return {cuff:cuffState,pose:motionPose(id,side,pos,S.limited),compare:true,fast,mask:layer,alpha:S.surface===0?1:selectBio?.05:0,ghost:true,path:S.path||routeList(id)[0],pin:0,zoom:1,panX:0,panY:0,pitch:S.pitch,yaw:S.yaw,roll:0,show:false,guides:S.guides,solo:false,close:S.close,subject:side,stage:pos}
+}
+function movementPoints(m){
+ let f=m.pivots,kind=moves[m.id][1];
+ if(kind==='arm')return {track:f.slice(0,3),mark:f.slice(0,3)};
+ if(kind==='bfo')return {track:[f[1],f[2]],mark:[f[1],f[3],f[2]]};
+ if(kind==='thumb')return {track:f.thumb,mark:f.thumb.slice(1,3)};
+ if(kind==='wrist')return {track:[[0,-55,0],f.carpus,f.palm],mark:[f.carpus,f.hand[2][0]]};
+ if(['hinge','oppose','web'].includes(kind))return {track:[],mark:[kind==='web'?f.thumb[0]:f.carpus,f.hand[0][3],f.thumb[3]]};
+ let digit=f.hand[m.id==='cuff'?cuffState.finger:2];
+ return {track:[f.carpus,...digit],mark:digit.slice(0,3)}
+}
+function drawGuides(ctx,m,cfg,project,d,W,H){
+ let {track,mark}=movementPoints(m),pts=track.map(project);
+ ctx.save();ctx.scale(d,d);ctx.lineJoin=ctx.lineCap='round';
+ const line=(list,color,sz)=>{
+  if(list.length<2)return;
+  ctx.beginPath();ctx.moveTo(...list[0]);for(let i=1;i<list.length;i++)ctx.lineTo(...list[i]);ctx.lineWidth=sz;ctx.strokeStyle=color;ctx.stroke()
+ };
+ if(pts.length>0){
+  line(pts,'rgba(14,36,49,.84)',4.3);line(pts,'rgba(255,255,255,.97)',1.65)
+ }else{
+  ctx.setLineDash([3,4]);let gap=mark.slice(1).map(project);
+  line(gap,'#273f4f',2.7);line(gap,'#fff',1.35);ctx.setLineDash([])
+ }
+ for(let [i,p] of mark.entries()){
+  let [x,y]=project(p);if(x<0||x>W||y<0||y>H)continue;
+  let rad=W<188?4.1:5.3;
+  if(m.id==='cuff'&&i===0&&cfg.subject&&cfg.stage>=.4&&cuffCovered(cuffState.finger)){
+    ctx.beginPath();ctx.arc(x,y,rad+3.5,0,Math.PI*2);ctx.lineWidth=4;ctx.strokeStyle='#193346';ctx.stroke();
+    ctx.lineWidth=2;ctx.strokeStyle=jointColors[0];ctx.stroke()
+  }
+  ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle=jointColors[i];ctx.fill();ctx.strokeStyle='#142c3c';ctx.lineWidth=1.45;ctx.stroke()
+ }
+ ctx.restore()
+}
+// The shared frame covers both hands across all phases to prevent drift and automatic resizing.
+function motionFrame(id,S){
+ let key=[id,S.surface,S.path,S.close,S.limited,cuffState.wide,cuffState.combined,cuffState.finger].join('/');
+ if(S.frameID!==key){
+  let cloud=[];
+  for(let k of [0,phaseP(id),1])for(let side of [false,true]){
+   let cfg=compareCfg(id,side,k,S,true);
+   let model=HandModel.build(id,side,k,cfg);
+   if(S.close){
+    let f=model.pivots,kind=moves[id][1];
+    let pts=kind==='arm'?f.slice(0,2):kind==='bfo'?f.slice(1,3):kind==='wrist'?[[0,-32,0],f.carpus,f.palm]:kind==='thumb'?f.thumb:kind==='hinge'||kind==='oppose'||kind==='web'?[...f.thumb,...f.hand[0]]:f.hand[id==='cuff'?cuffState.finger:2];
+    for(let v of pts)cloud.push(v)
+   }else{
+    for(let i=0;i<model.v.length;i+=6)cloud.push(model.v[i].slice(0,3))
+   }
+  }
+  S.frameID=key;S.cloud=cloud;S.frameDir=null
+ }
+ let currentDir=S.yaw+','+S.pitch;
+ if(S.frameDir!==currentDir){
+  const ca=Math.cos(S.yaw),sa=Math.sin(S.yaw),cb=Math.cos(S.pitch),sb=Math.sin(S.pitch);
+  let left=1e6,right=-1e6,top=1e6,bottom=-1e6;
+  for(let [x,y,z] of S.cloud){
+    let a=x*ca+z*sa,b=-y*cb+(z*ca-x*sa)*sb;
+    left=Math.min(left,a);right=Math.max(right,a);top=Math.min(top,b);bottom=Math.max(bottom,b)
+  }
+  let margin=S.close?(torso(id)?24:id==='cuff'?19:16):3;
+  S.frameDir=currentDir;S.bounds=[left-margin,right+margin,top-margin,bottom+margin]
+ }
+ return S.bounds
+}
+function drawMotionPair(id,S,fast=false){
+ let frame=motionFrame(id,S);
+ for(let index=0;index<2;index++){
+  let cv=S.canvases[index],cfg=compareCfg(id,index===1,S.t,S,fast);
+  cfg.frame=frame;
+  let m=HandModel.build(id,index===1,S.t,cfg);
+  HandModel.draw(cv,m,cfg)
+ }
+}
+const S={
+ id:null,limited:false,t:1,playing:false,speed:1,yaw:0,pitch:0,close:false,guides:true,surface:0,path:null,
+ cameras:0,canvases:[$('motionA'),$('motionB')],frameID:null,lastTick:0,frameReq:0,renderReq:0,drag:null,table:'',phase:''
+};
+const mDot=i=>'<i class="keydot" style="background:'+jointColors[i]+'"></i>';
+function mHeaders(){
+ let ref=['kleinert','shoulder','mallet','burn'].includes(S.id);
+ return [ref?(S.id==='kleinert'?'参考・静止':'参考肢位'):'装具なし','装着あり']
+}
+function mVisuals(){
+ let a=moves[S.id],k=a[1],r=routes[S.path],x=S.surface;
+ $('mStage').classList.toggle('xray',x!==0);
+ $('mTissue').hidden=x<2;$('mPath').hidden=routeList(S.id).length<2;
+ $('mTissueText').textContent=x===2?'赤は'+r[1]+'、水色は'+r[2]+'。':x===3?'表示中の神経は'+r[3]+'。代表的な走行の一部。':'';
+ if(S.id==='cuff'&&x>=2)$('mTissueText').textContent+=cuffRouteNote(S.path);
+ $('mKey').innerHTML=S.guides?(['mp','ip','claw','hand'].includes(k)?'<span>'+(S.id==='cuff'?cuffDigits[cuffState.finger]:'環指')+'</span>':'')+jointGuide[k].map((label,i)=>'<span>'+mDot(i)+label+'</span>').join(''):'目印はオフ';
+ $$('#mSurfaces button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.surf===S.surface)));
+ $('mClose').setAttribute('aria-pressed',String(S.close));$('mClose').textContent=S.close?'全体へ':'拡大';
+ $('mGuide').setAttribute('aria-pressed',String(S.guides));
+ $('mCam').textContent=(torso(S.id)?['斜め','側面','正面','背面']:['斜め','側面','手背','手掌'])[S.cameras]||'視点';
+ $('mCam').setAttribute('aria-label','視点を順に切り替える。現在は'+$('mCam').textContent);
+ $('speed').textContent=S.speed+'倍';
+ $('speed').setAttribute('aria-pressed',String(S.speed<1));
+ $('playBoth').textContent=S.playing?'Ⅱ 停止':'▶ 再生'
+}
+function mReport(){
+ let id=S.id,t=S.t,a=moves[id],middle=phaseP(id),phase=movePhase(id),isFinger=['claw','ip','mp','hand'].includes(a[1]);
+ let caption=t<.002?phase[0]:t>.998?phase[2]:phase[1];
+ let prompt;
+ if(id==='cuff'){
+   prompt=cuffPhase(t);
+ }else if(id==='kleinert')prompt=t<.01?'右のゴムと指先に注目。左は動かさない参考像。':t<.49?'前半は自動伸展。ゴムが伸び、指は保護された範囲で開く。':t<.52?'自動伸展の終点。ここからゴムの力で指が戻る。':'後半は他動屈曲。ゴムの牽引で指が曲がる。';
+ else prompt=(t<.012?'これから見る違い　':t<.98?'観察のポイント　':'終点で比較　')+'左は'+a[2]+'。右は'+a[3]+'。';
+ if(prompt!==S.phase){$('mPhase').textContent=S.phase=prompt}
+ $('mRange').value=Math.round(t*1000);$('mRange').setAttribute('aria-valuetext',Math.round(t*100)+'%　'+caption);
+ let checkpoints=[0,middle,1];
+ $$('#mStops button').forEach((b,i)=>b.setAttribute('aria-pressed',String(Math.abs(t-checkpoints[i])<.008)));
+ let headers=mHeaders(),row=(cells)=>'<div class="mCell'+(cells.length===3?' triple':'')+'">'+cells.map(x=>'<span>'+x+'</span>').join('')+'</div>',html;
+ if(isFinger){
+  let finger=id==='cuff'?cuffState.finger:2;let d=[motionPose(id,false,t).digs[finger],motionPose(id,true,t,S.limited).digs[finger]];
+  let pos=(n,j)=>n< -4?'過伸展':n<=5?'ほぼ伸展位':n<26?'軽い屈曲':n<46?'屈曲':'大きく屈曲';
+  let label=(n,i,j)=>{
+   if(id==='cuff'&&cuffCovered(finger)&&i===1&&j===0&&t>=.4)return '軽い屈曲で停止';
+   if(id==='cuff'&&j>0&&t>.95)return n<=5?'ほぼ伸展位':'屈曲が残る';
+   if(id==='mallet'&&i===1&&j===2)return '伸展位で固定';
+   return pos(n,j)
+  };
+  html=row([cuffDigits[finger],...headers])+['MP','PIP','DIP'].map((x,j)=>row([mDot(j)+x,...d.map((v,i)=>label(v[j],i,j))])).join('');
+ }else html=row(headers)+row(a.slice(2,4));
+ if(S.table!==html){$('mTable').innerHTML=S.table=html}
+}
+function paintMotion(fast=false){
+ if(tab!=='motion'||!S.id||!S.canvases[0].clientWidth)return;
+ drawMotionPair(S.id,S,fast);mReport()
+}
+function haltMotion(){
+ if(S.frameReq&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(S.frameReq);
+ if(S.renderReq&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(S.renderReq);
+ S.frameReq=S.renderReq=0;S.playing=false;S.lastTick=null;
+ $('playBoth').textContent='▶ 再生'
+}
+function moveTick(now){
+ if(!S.playing||tab!=='motion')return;
+ S.frameReq=0;
+ if(S.lastTick==null)S.lastTick=now;
+ let dt=now-S.lastTick;
+ if(dt>=1000/32-1){
+  S.t=Math.min(1,S.t+Math.min(100,dt)*S.speed/3650);S.lastTick=now;
+  if(S.t>=1){haltMotion();paintMotion(false);return}
+  paintMotion(true)
+ }
+ S.frameReq=requestAnimationFrame(moveTick)
+}
+function seekMotion(t,fast=false){
+ haltMotion();S.t=Math.max(0,Math.min(1,t));paintMotion(fast)
+}
+$('playBoth').onclick=()=>{
+ if(S.playing){haltMotion();paintMotion();return}
+ if(S.t>=.999)S.t=0;
+ S.lastTick=null;S.playing=true;mVisuals();paintMotion(true);S.frameReq=requestAnimationFrame(moveTick)
+};
+$('speed').onclick=()=>{S.speed=S.speed===1?.5:1;mVisuals()};
+$('mRange').oninput=()=>{let t=+$('mRange').value/1000;seekMotion(t,true)};
+$('mRange').onchange=()=>seekMotion(+$('mRange').value/1000);
+$('mStops').onclick=e=>{let b=e.target.closest('[data-stop]');if(b)seekMotion(+b.dataset.stop)};
+$('mOptions').onclick=e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.id==='mGuide')S.guides=!S.guides;
+ if(b.id==='mClose')S.close=!S.close;
+ if(b.id==='mCam'){S.cameras=(S.cameras+1)%4;S.pitch=0;S.yaw=[moves[S.id][5],torso(S.id)?1.48:-1.45,0,Math.PI][S.cameras]}
+ if(b.id==='mReset'){if(S.id==='cuff'){Object.assign(cuffState,{combined:false,wide:false,finger:2,limited:false});S.path=cuffRoute();updateAtlasCuff()}initMotion(S.id,true);seekMotion(0);return}
+ mVisuals();paintMotion(S.playing)
+};
+$('mSurfaces').onclick=e=>{let b=e.target.closest('[data-surf]');if(!b)return;S.surface=+b.dataset.surf;mVisuals();paintMotion(S.playing)};
+$('mPath').onchange=()=>{S.path=$('mPath').value;if(S.id==='cuff'){alignCuffRoute(S.path);updateAtlasCuff();describeCuff()}mVisuals();paintMotion(S.playing)};
+for(let cv of S.canvases){
+ cv.onpointerdown=e=>{
+  if(S.drag)return;cv.setPointerCapture(e.pointerId);
+  S.drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,yaw:S.yaw,pitch:S.pitch}
+ };
+ cv.onpointermove=e=>{
+  let d=S.drag;if(!d||e.pointerId!==d.pointer)return;
+  S.cameras=-1;S.yaw=d.yaw+(e.clientX-d.x)*.016;
+  S.pitch=Math.max(-1.15,Math.min(1.15,d.pitch+(e.clientY-d.y)*.013));
+  if(!S.playing&&!S.renderReq)S.renderReq=requestAnimationFrame(()=>{S.renderReq=0;paintMotion(true)})
+ };
+ cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{
+   if(S.drag&&e.pointerId===S.drag.pointer){S.drag=null;mVisuals();if(!S.playing){haltMotion();paintMotion()}}
+ }
+}
+function initMotion(id,force=false){
+ haltMotion();cuffControls('m',id);if(!force&&S.id===id){if(id==='cuff'){S.path=cfg.path;$('mPath').value=S.path;describeCuff();mVisuals()}paintMotion();return}
+ const a=moves[id],i=map[id],quiz=moveQuiz[id];
+ Object.assign(S,{id,limited:false,t:1,frameID:null,drag:null,yaw:a[5],pitch:0,cameras:0,close:false,guides:true,surface:0,speed:1,phase:'',table:'',path:routeList(id)[0]});
+ if(id==='cuff'){S.limited=cuffState.limited;S.path=cfg.path||cuffRoute();}
+ $('mCount').textContent=String(i+1).padStart(2,'0')+' / '+lessons.length+'　'+topic(id)+'　・　装具を選ぶ';
+ $('mName').textContent=letname(id);$('mDevice').value=id;
+ $('mTask').textContent=a[0];$('mCategory').textContent=a[6];
+ [$('mLeft').textContent,$('mRight').textContent]=mHeaders();
+ S.canvases.forEach((v,j)=>v.setAttribute('aria-label',letname(id)+'、'+mHeaders()[j]+'。'+a[2+j]));
+ $('mStops').innerHTML=movePhase(id).map((x,j)=>btn(x,'data-stop="'+[0,phaseP(id),1][j]+'"')).join('');
+ $('mPath').innerHTML=routeList(id).map(k=>'<option value="'+k+'">'+routes[k][0]+'</option>').join('');
+ $('mPath').value=S.path;
+ $('mNow').textContent=['claw','mp','ip','hand'].includes(a[1])?'環指の今の肢位':'見比べるポイント';
+ $('mNote').textContent=['burn','shoulder','kleinert','mallet'].includes(id)?'保護の仕組みを示す模式図。治療中に装具を外して動作を試さない。':'運動の方向を比較する模式図。角度・速さ・装着による変化は一例で、効果の測定値ではない。';
+ $('mWhy').textContent=a[4];
+ $('casesBox').hidden=id!=='cuff';
+ if(id==='cuff')describeCuff();
+ $('mPrompt').textContent=quiz[0];$('mFeedback').textContent='';
+ $('mChoices').innerHTML=(i%2?[1,2]:[2,1]).map(j=>btn(quiz[j],'data-manswer="'+j+'"')).join('');
+ let qix=questions.findIndex(q=>q[7]===id&&q[5]==='主題');
+ if(id==='cuff')qix=questionsById['44a71'];
+ if(qix<0)qix=questions.findIndex(q=>q[7]===id);
+ $('mGo').innerHTML=(id==='cuff'?btn('<span>第60回 午前4　'+questions[questionsById['60a4']][8]+'</span><i>›</i>','data-quest="'+questionsById['60a4']+'"','blocklink'):'')+(qix>=0?btn('<span>'+fmt(questions[qix])+'　'+questions[qix][8]+'</span><i>›</i>','data-quest="'+qix+'"','blocklink'):'')+
+ (id!=='cuff'?btn('虫様筋カフの比較に戻る','id="toCuff"','link'):'');
+ if($('toCuff'))$('toCuff').onclick=()=>chooseMotion('cuff');
+ mVisuals();paintMotion()
+}
+function cuffRoute(){return cuffState.finger<2?'lum12':'lum34'}
+function alignCuffRoute(path){
+ if(path==='lum12'&&cuffState.finger>=2)cuffState.finger=0;
+ if((path==='lum34'||path==='inter')&&cuffState.finger<2)cuffState.finger=2
+}
+function cuffRouteNote(path){
+ if(path==='lum12')return cuffState.combined?'正中神経も障害された設定。示指・中指に向かう虫様筋も弱くなる。':'正中神経支配の第1・2虫様筋は働く設定。示指・中指では鉤爪変形が目立ちにくい。';
+ if(path==='ed')return 'この例では指伸筋の働きが残る。伸筋腱膜を介してIPへ伝わる力を考えよう。';
+ if(path==='inter')return '骨間筋は尺骨神経支配。ここでは環指・小指へ向かう筋を抜粋。';
+ return '尺骨神経支配の第3・4虫様筋が弱くなり、環指・小指に鉤爪変形が出る設定。'
+}
+function cuffSummary(){
+ const c=cuffState;
+ const situation=c.combined?'第2〜5指に鉤爪変形。':'第4・5指に鉤爪変形。';
+ const span=c.wide?'カフは第2〜5指を支える。':'カフは第4・5指を支える。';
+ const extra=c.combined===c.wide?'':c.wide?'鉤爪変形のない示指・中指もMPの伸展が制限される。':'示指・中指は支えがなく、変形が残る。';
+ return situation+span+extra
+}
+function cuffPhase(t){
+ const i=cuffState.finger,name=cuffDigits[i],held=cuffCovered(i),affected=cuffInvolved(i);
+ if(t<.02)return name+'のMP（橙）を追おう。右の図でカフが支える指には、ボタンに緑の線が付く。';
+ if(t<.4)return name+'のMPが左右とも伸び始める。右の図でどの指がカフに当たるか見よう。';
+ if(!held&&t<.65)return name+'はカフの範囲外。MPが左右とも伸びていく。カフで支えた環指とも比べよう。';
+ if(!held)return name+'はカフの範囲外。'+(affected?'左右ともMPが反り、IPの曲がりが残る。':'左右ともMPとIPが伸びる。第1・2虫様筋の働きが残る例。');
+ if(t<=.425)return '右の'+name+'で、ここからMPの伸展が止まる。次はPIPとDIPに注目。';
+ if(t<.65)return name+'のMPが左では伸び続け、右では軽く曲げた位置で止まる。';
+ if(!affected)return name+'は鉤爪変形のない指。左右ともIPが伸びるが、右ではカフがMPの伸展を制限する。';
+ if(cuffState.limited)return name+'のMPの反り返りは右で止まるが、IPの曲がりは両側に残る。';
+ return name+'は左でMPが反り、IPの曲がりが残る。右ではMPの反りが止まり、PIP・DIPが伸びる。'
+}
+function cuffControls(prefix,id){
+ let block=$(prefix+'Cuff'),fingers=$(prefix+'Finger'),summary=$(prefix+'Summary');
+ block.hidden=fingers.hidden=summary.hidden=id!=='cuff';
+ if(id!=='cuff')return;
+ if(!block.innerHTML){
+  let row=(title,k,labels)=>'<div class="cuffRow" role="group" aria-label="'+title+'の選択"><span>'+title+'</span>'+labels.map((x,i)=>btn(x,'data-copt="'+k+'" data-value="'+i+'"')).join('')+'</div>';
+  block.innerHTML=row('麻痺','combined',['尺骨神経','正中＋尺骨神経'])+row('カフ','wide',['第4・5指','第2〜5指']);
+  fingers.innerHTML='<span>注目</span>'+cuffDigits.map((x,i)=>btn('<i aria-hidden="true"></i>'+x,'data-copt="finger" data-value="'+i+'"')).join('');
+  fingers.setAttribute('role','group');fingers.setAttribute('aria-label','注目する指。緑の線はカフで支える指');
+  block.onclick=fingers.onclick=e=>{
+   const b=e.target.closest('[data-copt]');if(!b)return;
+   const opt=b.dataset.copt;
+   cuffState[opt]=opt==='finger'?+b.dataset.value:b.dataset.value==='1';
+   if(tab==='motion'){
+    haltMotion();
+    if(opt==='finger'){S.path=cuffRoute();$('mPath').value=S.path;S.guides=true}
+
+    updateAtlasCuff();describeCuff();mVisuals();paintMotion()
+   }else updateAtlasCuff(opt!=='finger')
+  }
+ }
+ for(let b of block.querySelectorAll('button'))b.setAttribute('aria-pressed',String(+cuffState[b.dataset.copt]===+b.dataset.value));
+ for(let b of fingers.querySelectorAll('button')){
+  let i=+b.dataset.value;
+  b.setAttribute('aria-pressed',String(cuffState.finger===i));b.querySelector('i').classList.toggle('pad',cuffCovered(i));
+  b.setAttribute('aria-label',cuffDigits[i]+'、'+(cuffInvolved(i)?'鉤爪変形あり':'鉤爪変形なし')+'、'+(cuffCovered(i)?'カフの範囲内':'カフの範囲外'))
+ }
+ summary.textContent=cuffSummary()+' 緑の線はカフで支える指。'+(prefix==='a'?(cuffState.limited?'「伸びにくい例」を表示中。':''):'橙の二重丸はMPの伸展を制限中。')
+}
+function updateAtlasCuff(keepPath=false){
+ if(current!=='cuff')return;
+ cuffControls('a','cuff');
+ if(!keepPath)cfg.path=tab==='motion'?S.path:cuffRoute();
+ unpin();initPaths();dirty=true;
+ landmark(['pip','dip'].includes(cfg.target)?cfg.target:'mp')
+}
+function describeCuff(){
+ cuffControls('m','cuff');
+ $$('#caseChoice button').forEach(b=>b.setAttribute('aria-pressed',String(S.limited===(b.dataset.case==='1'))));
+ let digit=cuffDigits[cuffState.finger],level=cuffState.combined?'低位の正中・尺骨神経合併麻痺':'低位尺骨神経麻痺';
+ $('mNow').textContent=digit+'の今の肢位';
+ $('mTask').textContent=moves.cuff[0];$('mCategory').textContent=S.limited?'IPが伸びにくい例':'MP伸展を制限';
+ $('mNote').textContent=level+'の模式例。'+(S.limited?'鉤爪変形のある指のMPを支えても、IPの自動伸展が不十分な場合（Bouvierテスト陰性）。':'鉤爪変形のある指のMPを支えると、IPを自力で伸ばせる場合（Bouvierテスト陽性）。')+'変化は一例で、装具の範囲は実際の変形や動きに応じて選ぶ。';
+ $('mWhy').textContent=cuffRouteNote(cuffRoute())+(S.limited?'MPを支えてもIPの自動伸展が不十分なら、IPの他動可動域や伸筋腱膜の働きも確認する。':moves.cuff[4]);
+ $('motionA').setAttribute('aria-label',level+'。装具なし。'+digit+'に注目。'+(cuffInvolved(cuffState.finger)?'MPが反り、IPが曲がる。':'MPもIPも伸びる。'));
+ $('motionB').setAttribute('aria-label',level+'。装着あり。'+cuffSummary()+cuffPhase(1))
+}
+
+$('caseChoice').onclick=e=>{
+ let b=e.target.closest('[data-case]');if(!b)return;
+ S.limited=cuffState.limited=b.dataset.case==='1';updateAtlasCuff(true);describeCuff();seekMotion(1);$('mFeedback').textContent='';
+ $$('#mChoices button').forEach(x=>{x.disabled=false;x.classList.toggle('good',false);x.classList.toggle('bad',false)});
+ if(standalone&&typeof $('motion').scrollIntoView==='function')$('motion').scrollIntoView({block:'start'})
+};
+$('mChoices').onclick=e=>{
+ let b=e.target.closest('[data-manswer]');if(!b||b.disabled)return;
+ let ok=b.dataset.manswer==='1';$$('#mChoices button').forEach(t=>{t.disabled=true;if(t.dataset.manswer==='1')t.classList.add('good');else if(b===t)t.classList.add('bad')});
+ $('mFeedback').textContent=(ok?'正解。':'再確認。')+(S.limited?'MPの反りを止めてもIPの伸展は保証されない。':moveQuiz[S.id][3])
+};
+function chooseMotion(id){setDevice(id);initMotion(id,true)}
+$('mDevice').innerHTML=$('device').innerHTML;
+$('mDevice').onchange=()=>chooseMotion($('mDevice').value);
+$('mPrev').onclick=()=>chooseMotion(nameList[(map[S.id]+lessons.length-1)%lessons.length]);
+$('mNext').onclick=()=>chooseMotion(nameList[(map[S.id]+1)%lessons.length]);
+$('mFromAtlas').onclick=()=>go('motion');
+$('mAnatomy').onclick=()=>{
+ const id=S.id,path=S.path;go('atlas');setDevice(id);cfg.path=path;initPaths();cfg.single=false;cfg.ghost=true;setLayers(15,true)
+};
+if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.playing)haltMotion()});
+if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{if(tab==='motion'&&!S.playing&&S.id)paintMotion()}).observe($('mStage'))}
+const readings=[
+ ['深指屈筋の起始・停止と支配神経','https://teachmeanatomy.info/encyclopaedia/f/flexor-digitorum-profundus/'],
+ ['虫様筋と深指屈筋腱の位置関係','https://www.kenhub.com/en/library/anatomy/lumbrical-muscles-of-the-hand'],
+ ['Kleinert法の背側ブロックとゴム牽引の例','https://orlandohandsurgery.com/wp-content/uploads/2023/11/Flexor-Tendon-Repair-Kleinert.pdf'],
+ ['MSDマニュアル　スリングで上肢を支える肢位','https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-a-shoulder-sling-and-swathe'],
+ ['虫様筋バーの定義　JIS T 0101:2015（3 3 01 08）','https://kikakurui.com/t0/T0101-2015-01.html'],
+ ['尺骨神経損傷の症例で使い分けた2種類の装具（図3）','https://pmc.ncbi.nlm.nih.gov/articles/PMC10879349/'],
+ ['鉤爪変形に対する2指・4指の装着例（製品資料）','https://www.ncmedical.com/images/pdf/hook_splint_max_ifu.pdf#page=3'],
+ ['手指の運動学と鉤爪変形の力学','https://pmc.ncbi.nlm.nih.gov/articles/PMC3193629/'],
+ ['Bouvierテストと単純・複雑鉤爪変形','https://pmc.ncbi.nlm.nih.gov/articles/PMC7458847/'],
+ ['厚生労働省　手指装具の構造と機能','https://www.mhlw.go.jp/content/12200000/000307895.pdf#page=165'],
+ ['英国手外科学会　槌指とDIPの保護','https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/7%20Mallet%20Injuries.pdf'],
+ ['手内在筋と支配神経の超音波解剖','https://pmc.ncbi.nlm.nih.gov/articles/PMC10508329/'],
+ ['指の屈筋腱・伸筋腱の走行と付着','https://pmc.ncbi.nlm.nih.gov/articles/PMC7418857/'],
+ ['前腕の掌側の筋と神経','https://pmc.ncbi.nlm.nih.gov/articles/PMC6704193/'],
+ ['橈骨神経の筋枝と分岐の個人差','https://pmc.ncbi.nlm.nih.gov/articles/PMC8531769/'],
+ ['正中神経反回枝の走行と個人差','https://pmc.ncbi.nlm.nih.gov/articles/PMC11559924/'],
+ ['上腕二頭筋と筋皮神経','https://www.ncbi.nlm.nih.gov/books/NBK519538/'],
+ ['腋窩神経と三角筋','https://www.ncbi.nlm.nih.gov/sites/books/NBK493212/'],
+ ['肩関節周囲の超音波解剖','https://pmc.ncbi.nlm.nih.gov/articles/PMC3553044/'],
+ ['外転枕と棘上筋腱修復部の張力','https://pubmed.ncbi.nlm.nih.gov/29983651/'],
+ ['厚生労働省　補装具ガイドブック','https://www.mhlw.go.jp/file/06-Seisakujouhou-12200000-Shakaiengokyokushougaihokenfukushibu/0000070150.pdf#page=26'],
+
+ ['正中・尺骨神経麻痺と手の機能','https://pmc.ncbi.nlm.nih.gov/articles/PMC2741332/'],
+ ['NCBI Bookshelf　虫様筋','https://www.ncbi.nlm.nih.gov/books/NBK534876/'],
+ ['NCBI Bookshelf　長母指屈筋','https://www.ncbi.nlm.nih.gov/books/NBK538490/'],
+ ['頸髄損傷と腱固定効果','https://pmc.ncbi.nlm.nih.gov/articles/PMC11609964/'],
+ ['手指屈筋腱の修復と早期運動','https://pmc.ncbi.nlm.nih.gov/articles/PMC7202156/'],
+ ['手の熱傷と拘縮予防','https://pmc.ncbi.nlm.nih.gov/articles/PMC3341872/'],
+ ['日本整形外科学会　マレット変形','https://www.joa.or.jp/public/sick/condition/mallet_finger.html'],
+ ['埼玉県理学療法士会　アームスリング','https://sougu.saitama-pt.or.jp/column/arm-sling/'],
+ ['NHS　手根管症候群','https://www.sfh-tr.nhs.uk/patients-and-visiting/patient-information-leaflets/musculoskeletal-msk/carpal-tunnel-syndrome/'],
+ ['トーマス型の製品例','https://gishisougu.com/introduction/cat/orthosis-upper-004/'],
+ ['日本作業療法士協会　第55回の疑義','https://www.jaot.or.jp/files/page/kankobutsu/pdf/ot-news2020/2020-04.pdf#page=37']
+];
+$('refs').innerHTML='<h3>過去問の範囲</h3><p>第41〜61回の作業療法士国家試験から計'+questions.length+'問を選定。装具の選択・作用・形状が中心の「主題」'+numMain+'問と、選択肢や基礎知識で関わる「関連」'+(questions.length-numMain)+'問に編集上分類した。全設問の網羅や出題頻度の推定を目的とした集計ではない。</p>'+
+ '<p>原問の問題文・写真は厚生労働省のPDFを参照。頁はPDFの先頭から数える。指定頁が開かない場合は午前・午後と問題番号で探す。第47回と第51〜57回は公開過去問サイトも使って内容を確認した。掲載ページには正答や解説が見えることがある。採点は厚生労働省の正答値表に従う。</p>'+
+ '<p>各問の見出し、3択と解説、図鑑の2択、動作比較の確認問題、○×は学習用に作成。3択は原問と正答番号が対応しない。模型は設問と同系統の装具や、比較対象を示す場合がある。図の細部は原問で確認する。</p>'+
+ '<h3>主な参考資料</h3><div class="refslist">'+readings.map(([title,url])=>A(url,title)).join('')+'</div>'+
+ '<h3>学習記録</h3><p>'+(storeOk?'直近の正誤と解答回数をこのブラウザ内に保存する。別の端末には同期しない。':'この表示環境では、記録は開いている間のみ有効。')+'「過去問」は原問・3択のいずれかに回答すれば回答済み。どちらかの直近の解答が誤りなら再挑戦に残る。図鑑の2択と「○×復習」の基礎2択は同じ問題と記録を使う。</p>'+
+ '<p>原問・参考資料などの外部リンクを開くには通信が必要。'+(standalone?'':'埋め込み画面でリンクが開かない場合は、HTMLファイルをブラウザで開く。')+'</p>'+
+ '<details><summary>このノートの解答記録を消去</summary>'+btn('全ての解答記録を消す','id="wipeOt"')+'<span id="wiped" role="status"></span></details>';
+$('wipeOt').onclick=()=>{historyOt={};save();deck=null;fromProblem=false;resetFilter();showList();setDevice(current);go('atlas');$('wiped').textContent='　消去した。'};
+setDevice('cuff');go('motion',{initial:true});
+})();
+</script>
+</body></html>
